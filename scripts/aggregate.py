@@ -70,33 +70,52 @@ def dedupe(rows):
     return list(best.values())
 
 def sort_key(r):
-    # 带宽第一, 来源数(多源共识)第二, 延迟第三; 无测速排最后
-    return (-(r["speed"] if r["speed"] is not None else -1),
-            -len(r["sources"]),
-            r["lat"] if r["lat"] is not None else 9999)
+    # 不信源站标注的速度/延迟(2026-12-30 主人明确要求): 候选阶段只看多源共识,
+    # 最终排名一律以实际下载实测 probe_speed 为准
+    return (-len(r["sources"]), r["host"])
+
+def probe_key(r):
+    # 实际测试排名: 实测下载带宽第一, 实测耗时(延迟)第二, 多源共识第三
+    return (-(r.get("probe_speed") or 0),
+            r.get("probe_ms") or 999999,
+            -len(r["sources"]))
+
+def round_robin(rows, limit):
+    by_source = {}
+    for r in rows:
+        by_source.setdefault(r["source"], []).append(r)
+    cand, idx = [], 0
+    while len(cand) < limit:
+        added = False
+        for lst in by_source.values():
+            if idx < len(lst) and len(cand) < limit:
+                cand.append(lst[idx]); added = True
+        if not added:
+            break
+        idx += 1
+    return cand
 
 def fmt(r, label=None):
     label = label or ("反代优选" if r.get("kind")=="proxy" else "视频优选")
     bits = [b for b in [r["isp"],
-                        f'{r["lat"]:.0f}ms' if r["lat"] else "",
-                        f'{r["speed"]:.1f}mb/s' if r["speed"] else "",
                         f'{len(r["sources"])}源共识' if len(r["sources"]) > 1 else "",
                         f'实测{r["probe_speed"]}mb/s' if r.get("probe_speed") else "",
                         r["source"]] if b]
     return f'{r["host"]}:{r["port"]}#{label} | ' + " | ".join(bits)
 
 def probe(r):
-    """实测通断+下载: 直连IP做TLS(SNI=speed.cloudflare.com)并下载2MB测速。
-    在GitHub runner(国外)上跑, 只作通断门槛与参考, 国内速度以源站三网实测为准。"""
+    """实际测试通断+带宽+延迟: 直连IP做TLS(SNI=speed.cloudflare.com)并真实下载5MB,
+    以实测下载速度排名, 不看源站标注。GitHub runner在国外, 实测值是相对排名而非
+    主人家联通的绝对带宽; 国内流畅度最终由客户端策略组实时延迟+实际播放决定。"""
     try:
         t0=time.time()
         sock=socket.create_connection((r["host"], int(r["port"])), timeout=4)
         ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
         tls=ctx.wrap_socket(sock, server_hostname="speed.cloudflare.com")
         tls.settimeout(6)
-        tls.sendall(b"GET /__down?bytes=2000000 HTTP/1.1\r\nHost: speed.cloudflare.com\r\nUser-Agent: bestcf-video\r\nConnection: close\r\n\r\n")
+        tls.sendall(b"GET /__down?bytes=5000000 HTTP/1.1\r\nHost: speed.cloudflare.com\r\nUser-Agent: bestcf-video\r\nConnection: close\r\n\r\n")
         got=0; head=b""
-        while got<2000000 and time.time()-t0<8:
+        while got<5000000 and time.time()-t0<10:
             chunk=tls.recv(65536)
             if not chunk: break
             if len(head)<200: head+=chunk[:200]
@@ -114,8 +133,8 @@ def probe_all(rows, limit=80):
     cand=rows[:limit]
     with ThreadPoolExecutor(max_workers=16) as ex:
         list(ex.map(probe, cand))
-    passed=[r for r in cand if r.get("probe_ok")]
-    print(f"实测通断: 候选{len(cand)} 通过{len(passed)}")
+    passed=sorted([r for r in cand if r.get("probe_ok")], key=probe_key)
+    print(f"实际测试: 候选{len(cand)} 通过{len(passed)}")
     return passed if len(passed)>=10 else rows
 
 def main():
@@ -153,7 +172,7 @@ def main():
     (ROOT / "ip").mkdir(exist_ok=True); (ROOT / "domain").mkdir(exist_ok=True)
     (ROOT / "ip/all.txt").write_text("\n".join(map(fmt, ips)) + "\n", encoding="utf-8")
     proxy = sorted(dedupe(proxy_rows), key=sort_key)
-    combined = probe_all(sorted(ips + proxy, key=sort_key))
+    combined = probe_all(round_robin(ips + proxy, 160), limit=160)
     picked, seen, per_source = [], set(), {}
     for cap in (8, 30):
         for r in combined:
@@ -164,10 +183,10 @@ def main():
                 continue
             picked.append(r); seen.add(k)
             per_source[r["source"]] = per_source.get(r["source"], 0) + 1
-    picked.sort(key=sort_key)
+    picked.sort(key=probe_key)
     unicom = [r for r in ips if r["isp"] in ("联通", "多线")][:30]
     (ROOT / "ip/unicom.txt").write_text("\n".join(map(fmt, unicom)) + "\n", encoding="utf-8")
-    ips_probed = probe_all(ips)
+    ips_probed = probe_all(round_robin(ips, 120), limit=120)
     cfonly, cseen, cper = [], set(), {}
     for cap in (8, 30):
         for r in ips_probed:
@@ -175,23 +194,11 @@ def main():
             k = (r["host"], r["port"])
             if k in cseen or cper.get(r["source"], 0) >= cap: continue
             cfonly.append(r); cseen.add(k); cper[r["source"]] = cper.get(r["source"], 0) + 1
-    cfonly.sort(key=sort_key)
+    cfonly.sort(key=probe_key)
     (ROOT / "ip/cf.txt").write_text("\n".join(map(fmt, cfonly)) + "\n", encoding="utf-8")
     (ROOT / "ip/video.txt").write_text("\n".join(map(fmt, picked)) + "\n", encoding="utf-8")
-    # 反代候选按源轮转取样实测, 避免无测速标注的新源被老源挤出候选池
-    by_source = {}
-    for r in proxy:
-        by_source.setdefault(r["source"], []).append(r)
-    cand, idx = [], 0
-    while len(cand) < 160:
-        added = False
-        for lst in by_source.values():
-            if idx < len(lst) and len(cand) < 160:
-                cand.append(lst[idx]); added = True
-        if not added:
-            break
-        idx += 1
-    proxy_probed = probe_all(cand, limit=160)
+    # 反代候选按源轮转取样实测, 避免任一源挤占候选池
+    proxy_probed = probe_all(round_robin(proxy, 160), limit=160)
     ppicked, pseen, pper = [], set(), {}
     for cap in (8, 16, 24, 80):
         for r in proxy_probed:
@@ -199,8 +206,8 @@ def main():
             k = (r["host"], r["port"])
             if k in pseen or pper.get(r["source"], 0) >= cap: continue
             ppicked.append(r); pseen.add(k); pper[r["source"]] = pper.get(r["source"], 0) + 1
-    # 反代榜按多源共识+实测下载速度排, 快的靠前
-    ppicked.sort(key=lambda r: (-len(r["sources"]), -(r.get("probe_speed") or 0)))
+    # 反代榜按实际测试带宽排名
+    ppicked.sort(key=probe_key)
     (ROOT / "ip/proxy.txt").write_text("\n".join(fmt(r, "反代优选") for r in ppicked) + "\n", encoding="utf-8")
     (ROOT / "domain/all.txt").write_text("\n".join(map(fmt, domains)) + "\n", encoding="utf-8")
     print(f"完成: IP {len(ips)} / 域名 {len(domains)} / video Top {len(picked)}")
