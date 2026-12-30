@@ -25,6 +25,7 @@ cf.legspcpd.top:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 cf78z1.yx.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
 cfip-ct.stoeaves.us.ci:443#视频优选 | VPS789-TOP50域名
+cfyx.qdqqd.com:443#视频优选 | VPS789-TOP50域名
 china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 chrono24.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-ech.com:443#视频优选 | BestCF-优选域名全量
@@ -47,7 +48,6 @@ da.mfa.gov.ua:443#视频优选 | VPS789-TOP50域名
 deepin.org:443#视频优选 | BestCF-优选域名全量
 dianomi.com:443#视频优选 | VPS789-TOP50域名
 digitalocean.com:443#视频优选 | BestCF-优选域名全量
-dongbanghong.com:443#视频优选 | VPS789-TOP50域名
 engage.cloudflareclient.com:443#视频优选 | BestCF-优选域名全量
 for.edu.sg:443#视频优选 | BestCF-优选域名全量
 fw8je9.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
