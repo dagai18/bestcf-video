@@ -178,11 +178,11 @@ def main():
     cfonly.sort(key=sort_key)
     (ROOT / "ip/cf.txt").write_text("\n".join(map(fmt, cfonly)) + "\n", encoding="utf-8")
     (ROOT / "ip/video.txt").write_text("\n".join(map(fmt, picked)) + "\n", encoding="utf-8")
-    proxy_probed = probe_all(proxy, limit=50)
+    proxy_probed = probe_all(proxy, limit=120)
     ppicked, pseen, pper = [], set(), {}
-    for cap in (8, 50):
+    for cap in (8, 80):
         for r in proxy_probed:
-            if len(ppicked) >= 50: break
+            if len(ppicked) >= 80: break
             k = (r["host"], r["port"])
             if k in pseen or pper.get(r["source"], 0) >= cap: continue
             ppicked.append(r); pseen.add(k); pper[r["source"]] = pper.get(r["source"], 0) + 1
