@@ -1,5 +1,6 @@
 china.mfa.gov.ua:443#视频优选 | 2源共识 | VPS789-TOP50域名
 cloudflare.182682.xyz:443#视频优选 | 2源共识 | VPS789-TOP50域名
+jobsdb.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 store.ubi.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.wto.org:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
@@ -13,7 +14,6 @@ bluehost.com:443#视频优选 | BestCF-优选域名全量
 cd.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 cdn.2x.nz:443#视频优选 | VPS789-TOP50域名
 cdn.jsdelivr.net:443#视频优选 | BestCF-优选域名全量
-cdn1.jwcmdr.top:443#视频优选 | VPS789-TOP50域名
 cdnjs.com:443#视频优选 | BestCF-优选域名全量
 cf-cname.xingpingcn.top:443#视频优选 | VPS789-TOP50域名
 cf.090227.xyz:443#视频优选 | BestCF-优选域名全量
@@ -58,7 +58,6 @@ ikankeji.com:443#视频优选 | VPS789-TOP50域名
 img.css.sd:443#视频优选 | VPS789-TOP50域名
 investor.apple.com:443#视频优选 | BestCF-优选域名全量
 ip.skk.moe:443#视频优选 | VPS789-TOP50域名
-jobsdb.com:443#视频优选 | BestCF-优选域名全量
 jp.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 kinsta.com:443#视频优选 | VPS789-TOP50域名
 linear.app:443#视频优选 | VPS789-TOP50域名
