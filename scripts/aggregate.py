@@ -7,7 +7,8 @@
 3. video 榜单单源最多 8 条, 避免一家霸榜。
 格式与 BestCF 一致: host:port#备注。只用标准库。
 """
-import ipaddress, json, re, sys, urllib.request
+import ipaddress, json, re, socket, ssl, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,8 +81,42 @@ def fmt(r, label=None):
                         f'{r["lat"]:.0f}ms' if r["lat"] else "",
                         f'{r["speed"]:.1f}mb/s' if r["speed"] else "",
                         f'{len(r["sources"])}源共识' if len(r["sources"]) > 1 else "",
+                        f'实测{r["probe_speed"]}mb/s' if r.get("probe_speed") else "",
                         r["source"]] if b]
     return f'{r["host"]}:{r["port"]}#{label} | ' + " | ".join(bits)
+
+def probe(r):
+    """实测通断+下载: 直连IP做TLS(SNI=speed.cloudflare.com)并下载2MB测速。
+    在GitHub runner(国外)上跑, 只作通断门槛与参考, 国内速度以源站三网实测为准。"""
+    try:
+        t0=time.time()
+        sock=socket.create_connection((r["host"], int(r["port"])), timeout=4)
+        ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
+        tls=ctx.wrap_socket(sock, server_hostname="speed.cloudflare.com")
+        tls.settimeout(6)
+        tls.sendall(b"GET /__down?bytes=2000000 HTTP/1.1\r\nHost: speed.cloudflare.com\r\nUser-Agent: bestcf-video\r\nConnection: close\r\n\r\n")
+        got=0; head=b""
+        while got<2000000 and time.time()-t0<8:
+            chunk=tls.recv(65536)
+            if not chunk: break
+            if len(head)<200: head+=chunk[:200]
+            got+=len(chunk)
+        tls.close()
+        dt=max(time.time()-t0,0.01)
+        ok = b"200" in head.split(b"\r\n")[0] and got>100000
+        r["probe_ok"]=ok; r["probe_speed"]=round(got/1048576/dt,1) if ok else None
+        r["probe_ms"]=round(dt*1000)
+    except Exception:
+        r["probe_ok"]=False; r["probe_speed"]=None; r["probe_ms"]=None
+    return r
+
+def probe_all(rows, limit=80):
+    cand=rows[:limit]
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        list(ex.map(probe, cand))
+    passed=[r for r in cand if r.get("probe_ok")]
+    print(f"实测通断: 候选{len(cand)} 通过{len(passed)}")
+    return passed if len(passed)>=10 else rows
 
 def main():
     if "--self-test" in sys.argv:
@@ -118,7 +153,7 @@ def main():
     (ROOT / "ip").mkdir(exist_ok=True); (ROOT / "domain").mkdir(exist_ok=True)
     (ROOT / "ip/all.txt").write_text("\n".join(map(fmt, ips)) + "\n", encoding="utf-8")
     proxy = sorted(dedupe(proxy_rows), key=sort_key)
-    combined = sorted(ips + proxy, key=sort_key)
+    combined = probe_all(sorted(ips + proxy, key=sort_key))
     picked, seen, per_source = [], set(), {}
     for cap in (8, 30):
         for r in combined:
@@ -132,10 +167,21 @@ def main():
     picked.sort(key=sort_key)
     unicom = [r for r in ips if r["isp"] in ("联通", "多线")][:30]
     (ROOT / "ip/unicom.txt").write_text("\n".join(map(fmt, unicom)) + "\n", encoding="utf-8")
+    ips_probed = probe_all(ips)
+    cfonly, cseen, cper = [], set(), {}
+    for cap in (8, 30):
+        for r in ips_probed:
+            if len(cfonly) >= 30: break
+            k = (r["host"], r["port"])
+            if k in cseen or cper.get(r["source"], 0) >= cap: continue
+            cfonly.append(r); cseen.add(k); cper[r["source"]] = cper.get(r["source"], 0) + 1
+    cfonly.sort(key=sort_key)
+    (ROOT / "ip/cf.txt").write_text("\n".join(map(fmt, cfonly)) + "\n", encoding="utf-8")
     (ROOT / "ip/video.txt").write_text("\n".join(map(fmt, picked)) + "\n", encoding="utf-8")
+    proxy_probed = probe_all(proxy, limit=50)
     ppicked, pseen, pper = [], set(), {}
     for cap in (8, 50):
-        for r in proxy:
+        for r in proxy_probed:
             if len(ppicked) >= 50: break
             k = (r["host"], r["port"])
             if k in pseen or pper.get(r["source"], 0) >= cap: continue
