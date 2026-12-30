@@ -22,3 +22,8 @@ jobs:
           git add ip domain
           git diff --cached --quiet || git commit -m "chore: refresh preferred IPs $(date -u +%F' '%H:%M) UTC"
           git push
+      - name: Purge jsDelivr CDN cache
+        run: |
+            for f in ip/proxy.txt ip/cf.txt ip/video.txt ip/all.txt ip/unicom.txt domain/all.txt; do
+            curl -s "https://purge.jsdelivr.net/gh/dagai18/bestcf-video@main/$f" > /dev/null || true
+            done
