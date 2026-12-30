@@ -11,7 +11,6 @@ bluehost.com:443#视频优选 | BestCF-优选域名全量
 cd.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 cdn.jsdelivr.net:443#视频优选 | BestCF-优选域名全量
 cdn.jwcmdr.top:443#视频优选 | VPS789-TOP50域名
-cdn1.jwcmdr.top:443#视频优选 | VPS789-TOP50域名
 cdnjs.com:443#视频优选 | BestCF-优选域名全量
 cf-cname.xingpingcn.top:443#视频优选 | VPS789-TOP50域名
 cf.090227.xyz:443#视频优选 | BestCF-优选域名全量
@@ -121,4 +120,5 @@ www.wilshire.com:443#视频优选 | BestCF-优选域名全量
 www.xiaoshuofen.com:443#视频优选 | VPS789-TOP50域名
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg12.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
+yg9.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 youxuan.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
