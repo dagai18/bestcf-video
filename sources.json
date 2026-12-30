@@ -1,11 +1,6 @@
 {
- "comment": "2026-12-30 全网源逐个验证: 优选榜只收CF官方网段; 反代源单独成 ip/proxy.txt 榜(主人确认反代可用, 只要快能通); 失效源已剔除",
+ "comment": "2026-12-30 主人反馈麒麟IP用不了, 已移除麒麟源; 其余14源混排按速度",
  "sources": [
-  {
-   "kind": "ip",
-   "name": "麒麟优选-三网带测速",
-   "url": "https://bestcf.pages.dev/uouin/all.txt"
-  },
   {
    "kind": "ip",
    "name": "vvHan-三网带测速",
