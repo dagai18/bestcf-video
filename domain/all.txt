@@ -1,5 +1,4 @@
 china.mfa.gov.ua:443#视频优选 | 2源共识 | VPS789-TOP50域名
-jobsdb.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.wto.org:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 3.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
@@ -43,7 +42,6 @@ da.mfa.gov.ua:443#视频优选 | VPS789-TOP50域名
 deepin.org:443#视频优选 | BestCF-优选域名全量
 digitalocean.com:443#视频优选 | BestCF-优选域名全量
 dongbanghong.com:443#视频优选 | VPS789-TOP50域名
-down.anycast.mom:443#视频优选 | VPS789-TOP50域名
 engage.cloudflareclient.com:443#视频优选 | BestCF-优选域名全量
 fn.130519.xyz:443#视频优选 | VPS789-TOP50域名
 for.edu.sg:443#视频优选 | BestCF-优选域名全量
@@ -54,9 +52,9 @@ glassdoor.com:443#视频优选 | BestCF-优选域名全量
 hk.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 homecare.stryker.com:443#视频优选 | BestCF-优选域名全量
 ikankeji.com:443#视频优选 | VPS789-TOP50域名
-img.css.sd:443#视频优选 | VPS789-TOP50域名
 investor.apple.com:443#视频优选 | BestCF-优选域名全量
 ip.skk.moe:443#视频优选 | VPS789-TOP50域名
+jobsdb.com:443#视频优选 | BestCF-优选域名全量
 jp.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 linear.app:443#视频优选 | VPS789-TOP50域名
 ln.edu.hk:443#视频优选 | BestCF-优选域名全量
@@ -87,14 +85,15 @@ visit.honeywell.com:443#视频优选 | BestCF-优选域名全量
 woodsbagot.com:443#视频优选 | BestCF-优选域名全量
 wppaunz.com:443#视频优选 | VPS789-TOP50域名
 www.affirm.com:443#视频优选 | BestCF-优选域名全量
-www.akasantech.com:443#视频优选 | VPS789-TOP50域名
 www.allianz.com:443#视频优选 | BestCF-优选域名全量
 www.asda.com:443#视频优选 | BestCF-优选域名全量
 www.bangbenjiaju.com:443#视频优选 | VPS789-TOP50域名
+www.bis.gov:443#视频优选 | VPS789-TOP50域名
 www.blibli.com:443#视频优选 | VPS789-TOP50域名
 www.broadcom.com:443#视频优选 | BestCF-优选域名全量
 www.carousell.sg:443#视频优选 | VPS789-TOP50域名
 www.decathlon.com:443#视频优选 | BestCF-优选域名全量
+www.deepl.com:443#视频优选 | VPS789-TOP50域名
 www.doordash.com:443#视频优选 | BestCF-优选域名全量
 www.emerson.com:443#视频优选 | BestCF-优选域名全量
 www.hongkongairport.com:443#视频优选 | BestCF-优选域名全量
@@ -123,3 +122,5 @@ www.zendesk.com:443#视频优选 | BestCF-优选域名全量
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg12.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg6.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
+yg8.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
+youxuan.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
