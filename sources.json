@@ -85,6 +85,21 @@
    "name": "LZ-联通反代",
    "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
    "kind": "proxy"
+  },
+  {
+   "name": "辣子鸡-反代",
+   "url": "https://bestcf.pages.dev/lzj/all.txt",
+   "kind": "proxy"
+  },
+  {
+   "name": "天诚2-反代",
+   "url": "https://bestcf.pages.dev/tiancheng2/all.txt",
+   "kind": "proxy"
+  },
+  {
+   "name": "IPDB-优选反代",
+   "url": "https://ipdb.api.030101.xyz/?type=bestproxy&country=true",
+   "kind": "proxy"
   }
  ]
 }
