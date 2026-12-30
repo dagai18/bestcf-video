@@ -1,105 +1,130 @@
 {
- "comment": "2026-12-30 主人反馈麒麟IP用不了, 已移除麒麟源; 其余14源混排按速度",
- "sources": [
-  {
-   "kind": "ip",
-   "name": "vvHan-三网带测速",
-   "url": "https://bestcf.pages.dev/vvhan/ipv4.txt"
-  },
-  {
-   "kind": "ip",
-   "name": "Gslege-带测速",
-   "url": "https://bestcf.pages.dev/gslege/Cfxyz.txt"
-  },
-  {
-   "kind": "ip",
-   "name": "WeTest-三网",
-   "url": "https://bestcf.pages.dev/wetest/ipv4.txt"
-  },
-  {
-   "kind": "ip",
-   "name": "CFYes-三网",
-   "url": "https://bestcf.pages.dev/cfyes/ipv4.txt"
-  },
-  {
-   "kind": "ip",
-   "name": "IPDB-官方优选",
-   "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt"
-  },
-  {
-   "kind": "ip",
-   "name": "Yuanxiawan-分地区",
-   "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt"
-  },
-  {
-   "kind": "ip",
-   "name": "LancelotRar-扫描Top50",
-   "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/main/best-cf-ip-scanned-top50.txt"
-  },
-  {
-   "kind": "ip",
-   "name": "NiREvil-海外延迟",
-   "url": "https://bestcf.pages.dev/nirevil/ipv4.txt"
-  },
-  {
-   "kind": "domain",
-   "name": "VPS789-TOP50域名",
-   "url": "https://bestcf.pages.dev/vps789/top50.txt"
-  },
-  {
-   "kind": "domain",
-   "name": "BestCF-优选域名全量",
-   "url": "https://bestcf.pages.dev/domain/all.txt"
-  },
-  {
-   "name": "MJZ-联通反代带测速",
-   "url": "https://cf.junzhen.qzz.io/best_ips.txt",
-   "kind": "proxy"
-  },
-  {
-   "name": "CM-反代",
-   "url": "https://bestcf.pages.dev/cmliu/all.txt",
-   "kind": "proxy"
-  },
-  {
-   "name": "天诚-反代",
-   "url": "https://bestcf.pages.dev/tiancheng/all.txt",
-   "kind": "proxy"
-  },
-  {
-   "name": "Mia-反代",
-   "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-   "kind": "proxy"
-  },
-  {
-   "name": "JieChaoCC-自动优选",
-   "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
-   "kind": "ip"
-  },
-  {
-   "name": "ZhiXuan-优选",
-   "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
-   "kind": "ip"
-  },
-  {
-   "name": "LZ-联通反代",
-   "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
-   "kind": "proxy"
-  },
-  {
-   "name": "辣子鸡-反代",
-   "url": "https://bestcf.pages.dev/lzj/all.txt",
-   "kind": "proxy"
-  },
-  {
-   "name": "天诚2-反代",
-   "url": "https://bestcf.pages.dev/tiancheng2/all.txt",
-   "kind": "proxy"
-  },
-  {
-   "name": "IPDB-优选反代",
-   "url": "https://ipdb.api.030101.xyz/?type=bestproxy&country=true",
-   "kind": "proxy"
-  }
- ]
+  "comment": "2026-12-30 晚主人需求以反代为主, 新增5个验证过的新反代源(GuardSkill/SS/MJZ电信/Cdngogo/Bigshark), 反代源共13个",
+  "sources": [
+    {
+      "kind": "ip",
+      "name": "vvHan-三网带测速",
+      "url": "https://bestcf.pages.dev/vvhan/ipv4.txt"
+    },
+    {
+      "kind": "ip",
+      "name": "Gslege-带测速",
+      "url": "https://bestcf.pages.dev/gslege/Cfxyz.txt"
+    },
+    {
+      "kind": "ip",
+      "name": "WeTest-三网",
+      "url": "https://bestcf.pages.dev/wetest/ipv4.txt"
+    },
+    {
+      "kind": "ip",
+      "name": "CFYes-三网",
+      "url": "https://bestcf.pages.dev/cfyes/ipv4.txt"
+    },
+    {
+      "kind": "ip",
+      "name": "IPDB-官方优选",
+      "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt"
+    },
+    {
+      "kind": "ip",
+      "name": "Yuanxiawan-分地区",
+      "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt"
+    },
+    {
+      "kind": "ip",
+      "name": "LancelotRar-扫描Top50",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/main/best-cf-ip-scanned-top50.txt"
+    },
+    {
+      "kind": "ip",
+      "name": "NiREvil-海外延迟",
+      "url": "https://bestcf.pages.dev/nirevil/ipv4.txt"
+    },
+    {
+      "kind": "domain",
+      "name": "VPS789-TOP50域名",
+      "url": "https://bestcf.pages.dev/vps789/top50.txt"
+    },
+    {
+      "kind": "domain",
+      "name": "BestCF-优选域名全量",
+      "url": "https://bestcf.pages.dev/domain/all.txt"
+    },
+    {
+      "name": "MJZ-联通反代带测速",
+      "url": "https://cf.junzhen.qzz.io/best_ips.txt",
+      "kind": "proxy"
+    },
+    {
+      "name": "CM-反代",
+      "url": "https://bestcf.pages.dev/cmliu/all.txt",
+      "kind": "proxy"
+    },
+    {
+      "name": "天诚-反代",
+      "url": "https://bestcf.pages.dev/tiancheng/all.txt",
+      "kind": "proxy"
+    },
+    {
+      "name": "Mia-反代",
+      "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
+      "kind": "proxy"
+    },
+    {
+      "name": "JieChaoCC-自动优选",
+      "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
+      "kind": "ip"
+    },
+    {
+      "name": "ZhiXuan-优选",
+      "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
+      "kind": "ip"
+    },
+    {
+      "name": "LZ-联通反代",
+      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
+      "kind": "proxy"
+    },
+    {
+      "name": "辣子鸡-反代",
+      "url": "https://bestcf.pages.dev/lzj/all.txt",
+      "kind": "proxy"
+    },
+    {
+      "name": "天诚2-反代",
+      "url": "https://bestcf.pages.dev/tiancheng2/all.txt",
+      "kind": "proxy"
+    },
+    {
+      "name": "IPDB-优选反代",
+      "url": "https://ipdb.api.030101.xyz/?type=bestproxy&country=true",
+      "kind": "proxy"
+    },
+    {
+      "kind": "proxy",
+      "name": "GuardSkill-反代精选",
+      "url": "https://raw.githubusercontent.com/GuardSkill/CFOpt/main/proxyip-best.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "SS-移动反代",
+      "url": "https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "MJZ-电信反代",
+      "url": "https://cf.junzhen.qzz.io/best_ips_bj.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "Cdngogo-反代",
+      "url": "https://raw.githubusercontent.com/cdngogo/CFIP/refs/heads/main/best_ips.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "Bigshark-反代",
+      "url": "https://raw.githubusercontent.com/bigshark1024/cfip/refs/heads/main/best_ips.txt"
+    }
+  ]
 }
