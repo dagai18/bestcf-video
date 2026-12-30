@@ -40,6 +40,16 @@ def parse(text, source_name, kind="ip"):
     for raw in text.splitlines():
         m = LINE.match(raw.strip())
         if not m:
+            # 小众源格式适配: CSV / IP:port:CC / 带标题行, 提取首个IPv4与端口
+            ipm = re.search(r"(\d{1,3}(?:\.\d{1,3}){3})(?:[:,,](\d{2,5}))?", raw)
+            if not ipm:
+                continue
+            host, port, remark = ipm.group(1), ipm.group(2) or "443", raw.strip()[:80]
+            if port not in ("443","8443","2053","2083","2087","2096","80","8080","8880","2052","2082","2086","2095"):
+                port = "443"
+            out.append(dict(host=host, port=port, remark=remark, speed=None, lat=None,
+                            isp="", source=source_name, sources={source_name},
+                            is_ip=True, kind=kind))
             continue
         host, port, remark = m.group(1), m.group(2) or "443", (m.group(3) or "").strip()
         is_ip = bool(IPV4.match(host))
@@ -160,7 +170,7 @@ def main():
     if not ok or not rows:
         print("全部数据源失败, 保留旧文件", file=sys.stderr); sys.exit(1)
     nets = cf_networks()
-    proxy_rows = [r for r in rows if r.get("kind") == "proxy"]
+    proxy_rows = [r for r in rows if r.get("kind") == "proxy" and not (r["is_ip"] and any(ipaddress.ip_address(r["host"]) in n for n in nets))]
     rows = [r for r in rows if r.get("kind") != "proxy"]
     before = len(rows)
     rows = [r for r in rows if not r["is_ip"] or
@@ -198,7 +208,7 @@ def main():
     cfonly.sort(key=probe_key)
     (ROOT / "ip/cf.txt").write_text("\n".join(map(fmt, cfonly)) + "\n", encoding="utf-8")
     # 反代候选按源轮转取样实测, 避免任一源挤占候选池
-    proxy_probed = probe_all(round_robin(proxy, 120), limit=120)
+    proxy_probed = probe_all(round_robin(proxy, 240), limit=240)
     ppicked, pseen, pper = [], set(), {}
     for cap in (8, 16, 24, 80):
         for r in proxy_probed:

@@ -1,5 +1,5 @@
 {
-  "comment": "2026-12-30 晚主人需求以反代为主, 新增5个验证过的新反代源(GuardSkill/SS/MJZ电信/Cdngogo/Bigshark), 反代源共13个",
+  "comment": "2026-12-30 晚深挖小众反代源, 主人说全部允许全收; 反代源扩至36个, 候选实测240, 只留实测>=4mb/s",
   "sources": [
     {
       "kind": "ip",
@@ -125,6 +125,121 @@
       "kind": "proxy",
       "name": "Bigshark-反代",
       "url": "https://raw.githubusercontent.com/bigshark1024/cfip/refs/heads/main/best_ips.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "burylove-亚洲反代",
+      "url": "https://raw.githubusercontent.com/burylove-baby/cf-ips/refs/heads/main/asia.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "PAzzxb-家宽反代",
+      "url": "https://raw.githubusercontent.com/PAzzxb/cf-residential-ips/refs/heads/main/%E5%AE%B6%E5%AE%BD%E5%85%A5%E5%8F%A3_%E5%B7%B2%E9%AA%8C%E8%AF%8121.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "sdfiuhwieuh-地区精选",
+      "url": "https://raw.githubusercontent.com/sdfiuhwieuh/cf-node-selector/main/out/regions_best.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "chris202010-反代",
+      "url": "https://raw.githubusercontent.com/chris202010/yxym/main/proxyip.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "KafeMars-美国反代",
+      "url": "https://raw.githubusercontent.com/KafeMars/best-ips-domains/main/BestProxyIPs_US"
+    },
+    {
+      "kind": "proxy",
+      "name": "love-ztm-小池",
+      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/best_ips.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "S5公益-反代",
+      "url": "https://bestcf.pages.dev/s5gy/mini.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "xgonce-实测池",
+      "url": "https://raw.githubusercontent.com/xgonce/Cloudflare_IP/main/result.csv"
+    },
+    {
+      "kind": "proxy",
+      "name": "LeilaoMi-美国精选",
+      "url": "https://raw.githubusercontent.com/LeilaoMi/cf-proxyip-us/main/docs/best.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "CB-X2-Jun-反代",
+      "url": "https://raw.githubusercontent.com/CB-X2-Jun/cf-proxyip-lists/main/proxyip.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "FarelRA-实测池",
+      "url": "https://raw.githubusercontent.com/FarelRA/proxyip-tracker/main/result/tested-ips.csv"
+    },
+    {
+      "kind": "proxy",
+      "name": "Wwuyi123-反代",
+      "url": "https://raw.githubusercontent.com/Wwuyi123/CF-Proxyip/main/ips_with_country/allowed_ips_with_country.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "千启-HK反代",
+      "url": "https://raw.githubusercontent.com/qianqikang900-lang/proxyip/main/proxyip-HK.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "千启-SG反代",
+      "url": "https://raw.githubusercontent.com/qianqikang900-lang/proxyip/main/proxyip-SG.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "qjt0409-HK反代",
+      "url": "https://raw.githubusercontent.com/qjt0409/CFcdn/main/by-region/HK.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "qjt0409-JP反代",
+      "url": "https://raw.githubusercontent.com/qjt0409/CFcdn/main/by-region/JP.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "万物社区-JP反代",
+      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/JP.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "万物社区-SG反代",
+      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/SG.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "RX-JP反代",
+      "url": "https://raw.githubusercontent.com/rxsweet/scan-proxyip/Master/proxy-scaner/proxy_list/proxyList_JP.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "RX-SG反代",
+      "url": "https://raw.githubusercontent.com/rxsweet/scan-proxyip/Master/proxy-scaner/proxy_list/proxyList_SG.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "wshdliu-美国住宅",
+      "url": "https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/main/output/add.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "Romaluo-混合池",
+      "url": "https://raw.githubusercontent.com/Romaluo/cf-ip/refs/heads/main/IP.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "xianyuyimu-家宽池",
+      "url": "https://raw.githubusercontent.com/xianyuyimu/cfip/refs/heads/main/results/ip.txt"
     }
   ]
 }
