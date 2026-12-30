@@ -1,22 +1,21 @@
 jobsdb.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 nexusmods.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
+serviceshub.samsclub.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.leics.police.uk:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.wto.org:443#视频优选 | 2源共识 | VPS789-TOP50域名
-www.zendesk.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 2.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-8.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 academy.7shifts.com:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
 bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
 bluehost.com:443#视频优选 | BestCF-优选域名全量
-cdn.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 cdn.jsdelivr.net:443#视频优选 | BestCF-优选域名全量
 cdnjs.com:443#视频优选 | BestCF-优选域名全量
 cf-cname.xingpingcn.top:443#视频优选 | VPS789-TOP50域名
 cf.090227.xyz:443#视频优选 | BestCF-优选域名全量
 cf.130519.xyz:443#视频优选 | VPS789-TOP50域名
 cf.3666888.xyz:443#视频优选 | BestCF-优选域名全量
+cf.777791.xyz:443#视频优选 | VPS789-TOP50域名
 cf.877774.xyz:443#视频优选 | BestCF-优选域名全量
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 cf.xreak.top:443#视频优选 | VPS789-TOP50域名
@@ -72,13 +71,13 @@ prompt.gzcrtw.com:443#视频优选 | VPS789-TOP50域名
 r2.dev:443#视频优选 | BestCF-优选域名全量
 ringcentral.com:443#视频优选 | BestCF-优选域名全量
 saas.sin.fan:443#视频优选 | BestCF-优选域名全量
-serviceshub.samsclub.com:443#视频优选 | BestCF-优选域名全量
 skk.moe:443#视频优选 | BestCF-优选域名全量
 static.cloudflareinsights.com:443#视频优选 | BestCF-优选域名全量
 staticdelivery.nexusmods.com:443#视频优选 | VPS789-TOP50域名
 store.epicgames.com:443#视频优选 | BestCF-优选域名全量
 store.ubi.com:443#视频优选 | BestCF-优选域名全量
 test.509666.xyz:443#视频优选 | VPS789-TOP50域名
+use.fontawesome.com:443#视频优选 | VPS789-TOP50域名
 visa.com:443#视频优选 | BestCF-优选域名全量
 visit.honeywell.com:443#视频优选 | BestCF-优选域名全量
 woodsbagot.com:443#视频优选 | BestCF-优选域名全量
@@ -93,10 +92,10 @@ www.blibli.com:443#视频优选 | VPS789-TOP50域名
 www.broadcom.com:443#视频优选 | BestCF-优选域名全量
 www.carousell.sg:443#视频优选 | VPS789-TOP50域名
 www.decathlon.com:443#视频优选 | BestCF-优选域名全量
-www.deepl.com:443#视频优选 | VPS789-TOP50域名
 www.doordash.com:443#视频优选 | BestCF-优选域名全量
 www.emerson.com:443#视频优选 | BestCF-优选域名全量
 www.funko.com:443#视频优选 | VPS789-TOP50域名
+www.galgamex.net:443#视频优选 | VPS789-TOP50域名
 www.giannidelprete.it:443#视频优选 | VPS789-TOP50域名
 www.hongkongairport.com:443#视频优选 | BestCF-优选域名全量
 www.jimdo.com:443#视频优选 | BestCF-优选域名全量
@@ -118,6 +117,7 @@ www.udacity.com:443#视频优选 | BestCF-优选域名全量
 www.visa.cn:443#视频优选 | BestCF-优选域名全量
 www.wilshire.com:443#视频优选 | BestCF-优选域名全量
 www.xiaoshuofen.com:443#视频优选 | VPS789-TOP50域名
+www.zendesk.com:443#视频优选 | BestCF-优选域名全量
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg12.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 youxuan.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
