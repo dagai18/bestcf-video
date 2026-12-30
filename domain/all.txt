@@ -11,6 +11,7 @@ bluehost.com:443#视频优选 | BestCF-优选域名全量
 cd.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 cdn.jsdelivr.net:443#视频优选 | BestCF-优选域名全量
 cdn.jwcmdr.top:443#视频优选 | VPS789-TOP50域名
+cdn1.jwcmdr.top:443#视频优选 | VPS789-TOP50域名
 cdnjs.com:443#视频优选 | BestCF-优选域名全量
 cf-cname.xingpingcn.top:443#视频优选 | VPS789-TOP50域名
 cf.090227.xyz:443#视频优选 | BestCF-优选域名全量
@@ -93,7 +94,6 @@ www.bis.gov:443#视频优选 | VPS789-TOP50域名
 www.broadcom.com:443#视频优选 | BestCF-优选域名全量
 www.carousell.sg:443#视频优选 | VPS789-TOP50域名
 www.decathlon.com:443#视频优选 | BestCF-优选域名全量
-www.deepl.com:443#视频优选 | VPS789-TOP50域名
 www.doordash.com:443#视频优选 | BestCF-优选域名全量
 www.emerson.com:443#视频优选 | BestCF-优选域名全量
 www.funko.com:443#视频优选 | VPS789-TOP50域名
