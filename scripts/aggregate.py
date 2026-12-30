@@ -178,15 +178,29 @@ def main():
     cfonly.sort(key=sort_key)
     (ROOT / "ip/cf.txt").write_text("\n".join(map(fmt, cfonly)) + "\n", encoding="utf-8")
     (ROOT / "ip/video.txt").write_text("\n".join(map(fmt, picked)) + "\n", encoding="utf-8")
-    proxy_probed = probe_all(proxy, limit=120)
+    # 反代候选按源轮转取样实测, 避免无测速标注的新源被老源挤出候选池
+    by_source = {}
+    for r in proxy:
+        by_source.setdefault(r["source"], []).append(r)
+    cand, idx = [], 0
+    while len(cand) < 160:
+        added = False
+        for lst in by_source.values():
+            if idx < len(lst) and len(cand) < 160:
+                cand.append(lst[idx]); added = True
+        if not added:
+            break
+        idx += 1
+    proxy_probed = probe_all(cand, limit=160)
     ppicked, pseen, pper = [], set(), {}
-    for cap in (8, 80):
+    for cap in (8, 16, 24, 80):
         for r in proxy_probed:
             if len(ppicked) >= 80: break
             k = (r["host"], r["port"])
             if k in pseen or pper.get(r["source"], 0) >= cap: continue
             ppicked.append(r); pseen.add(k); pper[r["source"]] = pper.get(r["source"], 0) + 1
-    ppicked.sort(key=sort_key)
+    # 反代榜按多源共识+实测下载速度排, 快的靠前
+    ppicked.sort(key=lambda r: (-len(r["sources"]), -(r.get("probe_speed") or 0)))
     (ROOT / "ip/proxy.txt").write_text("\n".join(fmt(r, "反代优选") for r in ppicked) + "\n", encoding="utf-8")
     (ROOT / "domain/all.txt").write_text("\n".join(map(fmt, domains)) + "\n", encoding="utf-8")
     print(f"完成: IP {len(ips)} / 域名 {len(domains)} / video Top {len(picked)}")
