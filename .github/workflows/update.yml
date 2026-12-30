@@ -1,0 +1,24 @@
+name: update-bestcf-video
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Aggregate public speed-tested sources (no local speedtest: runner is not in CN)
+        run: python scripts/aggregate.py
+      - name: Commit if changed
+        run: |
+          git config user.name "bestcf-video-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ip domain
+          git diff --cached --quiet || git commit -m "chore: refresh preferred IPs $(date -u +%F' '%H:%M) UTC"
+          git push
