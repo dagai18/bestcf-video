@@ -207,6 +207,9 @@ def main():
             if k in pseen or pper.get(r["source"], 0) >= cap: continue
             ppicked.append(r); pseen.add(k); pper[r["source"]] = pper.get(r["source"], 0) + 1
     # 反代榜按实际测试带宽排名
+    # 反代榜只留实测持续带宽 >=4mb/s(2026-12-30 主人确认): 低带宽条目会被
+    # 手机 leastPing 策略组按延迟选中, 重演前面快后面缓冲; 宁缺毋滥
+    ppicked = [r for r in ppicked if (r.get("probe_speed") or 0) >= 4]
     ppicked.sort(key=probe_key)
     (ROOT / "ip/proxy.txt").write_text("\n".join(fmt(r, "反代优选") for r in ppicked) + "\n", encoding="utf-8")
     (ROOT / "domain/all.txt").write_text("\n".join(map(fmt, domains)) + "\n", encoding="utf-8")
