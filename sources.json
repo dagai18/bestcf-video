@@ -70,6 +70,21 @@
    "name": "Mia-反代",
    "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
    "kind": "proxy"
+  },
+  {
+   "name": "JieChaoCC-自动优选",
+   "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
+   "kind": "ip"
+  },
+  {
+   "name": "ZhiXuan-优选",
+   "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
+   "kind": "ip"
+  },
+  {
+   "name": "LZ-联通反代",
+   "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
+   "kind": "proxy"
   }
  ]
 }
