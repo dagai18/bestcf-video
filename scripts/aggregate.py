@@ -104,18 +104,18 @@ def fmt(r, label=None):
     return f'{r["host"]}:{r["port"]}#{label} | ' + " | ".join(bits)
 
 def probe(r):
-    """实际测试通断+带宽+延迟: 直连IP做TLS(SNI=speed.cloudflare.com)并真实下载5MB,
-    以实测下载速度排名, 不看源站标注。GitHub runner在国外, 实测值是相对排名而非
-    主人家联通的绝对带宽; 国内流畅度最终由客户端策略组实时延迟+实际播放决定。"""
+    """实际测试通断+持续带宽+延迟: 直连IP做TLS(SNI=speed.cloudflare.com)并真实下载25MB,
+    长下载测持续带宽(短下载测的是爆发速度, 看视频后面缓冲靠持续带宽), 以实测排名,
+    不看源站标注。GitHub runner在国外, 实测值是相对排名而非主人家联通的绝对带宽。"""
     try:
         t0=time.time()
         sock=socket.create_connection((r["host"], int(r["port"])), timeout=4)
         ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
         tls=ctx.wrap_socket(sock, server_hostname="speed.cloudflare.com")
         tls.settimeout(6)
-        tls.sendall(b"GET /__down?bytes=5000000 HTTP/1.1\r\nHost: speed.cloudflare.com\r\nUser-Agent: bestcf-video\r\nConnection: close\r\n\r\n")
+        tls.sendall(b"GET /__down?bytes=25000000 HTTP/1.1\r\nHost: speed.cloudflare.com\r\nUser-Agent: bestcf-video\r\nConnection: close\r\n\r\n")
         got=0; head=b""
-        while got<5000000 and time.time()-t0<10:
+        while got<25000000 and time.time()-t0<15:
             chunk=tls.recv(65536)
             if not chunk: break
             if len(head)<200: head+=chunk[:200]
@@ -131,7 +131,7 @@ def probe(r):
 
 def probe_all(rows, limit=80):
     cand=rows[:limit]
-    with ThreadPoolExecutor(max_workers=16) as ex:
+    with ThreadPoolExecutor(max_workers=24) as ex:
         list(ex.map(probe, cand))
     passed=sorted([r for r in cand if r.get("probe_ok")], key=probe_key)
     print(f"实际测试: 候选{len(cand)} 通过{len(passed)}")
@@ -172,7 +172,7 @@ def main():
     (ROOT / "ip").mkdir(exist_ok=True); (ROOT / "domain").mkdir(exist_ok=True)
     (ROOT / "ip/all.txt").write_text("\n".join(map(fmt, ips)) + "\n", encoding="utf-8")
     proxy = sorted(dedupe(proxy_rows), key=sort_key)
-    combined = probe_all(round_robin(ips + proxy, 160), limit=160)
+    combined = probe_all(round_robin(ips + proxy, 120), limit=120)
     picked, seen, per_source = [], set(), {}
     for cap in (8, 30):
         for r in combined:
@@ -184,6 +184,7 @@ def main():
             picked.append(r); seen.add(k)
             per_source[r["source"]] = per_source.get(r["source"], 0) + 1
     picked.sort(key=probe_key)
+    (ROOT / "ip/video.txt").write_text("\n".join(map(fmt, picked)) + "\n", encoding="utf-8")
     unicom = [r for r in ips if r["isp"] in ("联通", "多线")][:30]
     (ROOT / "ip/unicom.txt").write_text("\n".join(map(fmt, unicom)) + "\n", encoding="utf-8")
     ips_probed = probe_all(round_robin(ips, 120), limit=120)
@@ -196,9 +197,8 @@ def main():
             cfonly.append(r); cseen.add(k); cper[r["source"]] = cper.get(r["source"], 0) + 1
     cfonly.sort(key=probe_key)
     (ROOT / "ip/cf.txt").write_text("\n".join(map(fmt, cfonly)) + "\n", encoding="utf-8")
-    (ROOT / "ip/video.txt").write_text("\n".join(map(fmt, picked)) + "\n", encoding="utf-8")
     # 反代候选按源轮转取样实测, 避免任一源挤占候选池
-    proxy_probed = probe_all(round_robin(proxy, 160), limit=160)
+    proxy_probed = probe_all(round_robin(proxy, 120), limit=120)
     ppicked, pseen, pper = [], set(), {}
     for cap in (8, 16, 24, 80):
         for r in proxy_probed:
