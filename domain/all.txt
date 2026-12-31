@@ -58,7 +58,6 @@ glassdoor.com:443#视频优选 | BestCF-优选域名全量
 hfqek.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 hk.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 homecare.stryker.com:443#视频优选 | BestCF-优选域名全量
-img.css.sd:443#视频优选 | VPS789-TOP50域名
 investor.apple.com:443#视频优选 | BestCF-优选域名全量
 ip.skk.moe:443#视频优选 | VPS789-TOP50域名
 jobsdb.com:443#视频优选 | BestCF-优选域名全量
@@ -92,6 +91,7 @@ www.affirm.com:443#视频优选 | BestCF-优选域名全量
 www.allianz.com:443#视频优选 | BestCF-优选域名全量
 www.asda.com:443#视频优选 | BestCF-优选域名全量
 www.bis.gov:443#视频优选 | VPS789-TOP50域名
+www.blibli.com:443#视频优选 | VPS789-TOP50域名
 www.broadcom.com:443#视频优选 | BestCF-优选域名全量
 www.decathlon.com:443#视频优选 | BestCF-优选域名全量
 www.dentoncounty.gov:443#视频优选 | VPS789-TOP50域名
