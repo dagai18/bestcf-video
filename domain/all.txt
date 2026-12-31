@@ -30,6 +30,7 @@ china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 chrono24.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-ech.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-eth.com:443#视频优选 | BestCF-优选域名全量
+cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 cloudflare.dev:443#视频优选 | BestCF-优选域名全量
 cloudflare.net:443#视频优选 | BestCF-优选域名全量
 cm.cloudflare.byoip.top:443#视频优选 | 移动 | BestCF-优选域名全量
@@ -96,7 +97,6 @@ www.galgamex.net:443#视频优选 | VPS789-TOP50域名
 www.hongkongairport.com:443#视频优选 | BestCF-优选域名全量
 www.jimdo.com:443#视频优选 | BestCF-优选域名全量
 www.leics.police.uk:443#视频优选 | BestCF-优选域名全量
-www.maricopa.edu:443#视频优选 | VPS789-TOP50域名
 www.mastervolt.com:443#视频优选 | VPS789-TOP50域名
 www.mc.js.cool:443#视频优选 | VPS789-TOP50域名
 www.mlkj888.com:443#视频优选 | VPS789-TOP50域名
