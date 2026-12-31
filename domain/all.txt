@@ -1,12 +1,13 @@
 cf.3666888.xyz:443#视频优选 | 2源共识 | VPS789-TOP50域名
+nexusmods.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 serviceshub.samsclub.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.leics.police.uk:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.wto.org:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.zendesk.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
-5.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 6.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 adnjv.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
+avido.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
 bluehost.com:443#视频优选 | BestCF-优选域名全量
 cd.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
@@ -21,12 +22,10 @@ cf.130519.xyz:443#视频优选 | VPS789-TOP50域名
 cf.877774.xyz:443#视频优选 | BestCF-优选域名全量
 cf.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
-cf.v8.longsays.com:443#视频优选 | VPS789-TOP50域名
 cf78z1.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
 cfplus.255520.xyz:443#视频优选 | VPS789-TOP50域名
 cfsaas.080112.xyz:443#视频优选 | VPS789-TOP50域名
 cfvip.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 china.mfa.gov.ua:443#视频优选 | BestCF-优选域名全量
 chrono24.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-ech.com:443#视频优选 | BestCF-优选域名全量
@@ -57,6 +56,8 @@ for.edu.sg:443#视频优选 | BestCF-优选域名全量
 fw8je9.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 glassdoor.com:443#视频优选 | BestCF-优选域名全量
 greim.no:443#视频优选 | VPS789-TOP50域名
+guide.for.edu.sg:443#视频优选 | VPS789-TOP50域名
+hfqek.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 hk.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 homecare.stryker.com:443#视频优选 | BestCF-优选域名全量
 img.css.sd:443#视频优选 | VPS789-TOP50域名
@@ -64,14 +65,12 @@ investor.apple.com:443#视频优选 | BestCF-优选域名全量
 ip.skk.moe:443#视频优选 | VPS789-TOP50域名
 jobsdb.com:443#视频优选 | BestCF-优选域名全量
 jp.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-kickstarter.com:443#视频优选 | VPS789-TOP50域名
 linear.app:443#视频优选 | VPS789-TOP50域名
 ln.edu.hk:443#视频优选 | BestCF-优选域名全量
 m.iyf.tv:443#视频优选 | VPS789-TOP50域名
 markmonitor.com:443#视频优选 | BestCF-优选域名全量
 mfa.gov.ua:443#视频优选 | VPS789-TOP50域名
 mycareer.verizon.com:443#视频优选 | BestCF-优选域名全量
-nexusmods.com:443#视频优选 | BestCF-优选域名全量
 onetrust.com:443#视频优选 | BestCF-优选域名全量
 openai.com:443#视频优选 | BestCF-优选域名全量
 pages.dev:443#视频优选 | BestCF-优选域名全量
