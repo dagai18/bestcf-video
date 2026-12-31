@@ -5,9 +5,9 @@ www.udacity.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.wto.org:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 1.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
-10.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 5.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 53.fs1.hubspotusercontent-na1.net:443#视频优选 | VPS789-TOP50域名
+8.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
 bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
 bluehost.com:443#视频优选 | BestCF-优选域名全量
@@ -20,9 +20,9 @@ cf.090227.xyz:443#视频优选 | BestCF-优选域名全量
 cf.3666888.xyz:443#视频优选 | BestCF-优选域名全量
 cf.877774.xyz:443#视频优选 | BestCF-优选域名全量
 cf.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-cf.legspcpd.top:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 cfplus.255520.xyz:443#视频优选 | VPS789-TOP50域名
+cfvip.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 china.mfa.gov.ua:443#视频优选 | BestCF-优选域名全量
 chrono24.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-ech.com:443#视频优选 | BestCF-优选域名全量
