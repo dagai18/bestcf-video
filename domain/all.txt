@@ -28,6 +28,7 @@ china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 chrono24.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-ech.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-eth.com:443#视频优选 | BestCF-优选域名全量
+cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 cloudflare.dev:443#视频优选 | BestCF-优选域名全量
 cloudflare.net:443#视频优选 | BestCF-优选域名全量
 cm.cf.090902.xyz:443#视频优选 | VPS789-TOP50域名
@@ -54,7 +55,6 @@ homecare.stryker.com:443#视频优选 | BestCF-优选域名全量
 ikankeji.com:443#视频优选 | VPS789-TOP50域名
 img.css.sd:443#视频优选 | VPS789-TOP50域名
 investor.apple.com:443#视频优选 | BestCF-优选域名全量
-ip.skk.moe:443#视频优选 | VPS789-TOP50域名
 jp.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 kinsta.com:443#视频优选 | VPS789-TOP50域名
 linear.app:443#视频优选 | VPS789-TOP50域名
