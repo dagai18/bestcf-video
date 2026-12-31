@@ -48,10 +48,12 @@ da.mfa.gov.ua:443#视频优选 | VPS789-TOP50域名
 deepin.org:443#视频优选 | BestCF-优选域名全量
 dianomi.com:443#视频优选 | VPS789-TOP50域名
 digitalocean.com:443#视频优选 | BestCF-优选域名全量
+dongbanghong.com:443#视频优选 | VPS789-TOP50域名
 engage.cloudflareclient.com:443#视频优选 | BestCF-优选域名全量
 fn.130519.xyz:443#视频优选 | VPS789-TOP50域名
 for.edu.sg:443#视频优选 | BestCF-优选域名全量
 glassdoor.com:443#视频优选 | BestCF-优选域名全量
+hfqek.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 hk.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 homecare.stryker.com:443#视频优选 | BestCF-优选域名全量
 img.css.sd:443#视频优选 | VPS789-TOP50域名
@@ -76,6 +78,7 @@ r2.dev:443#视频优选 | BestCF-优选域名全量
 ringcentral.com:443#视频优选 | BestCF-优选域名全量
 saas.sin.fan:443#视频优选 | BestCF-优选域名全量
 sanwang.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
+sg.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 skk.moe:443#视频优选 | BestCF-优选域名全量
 static.cloudflareinsights.com:443#视频优选 | BestCF-优选域名全量
 staticdelivery.nexusmods.com:443#视频优选 | VPS789-TOP50域名
@@ -95,14 +98,13 @@ www.decathlon.com:443#视频优选 | BestCF-优选域名全量
 www.dentoncounty.gov:443#视频优选 | VPS789-TOP50域名
 www.doordash.com:443#视频优选 | BestCF-优选域名全量
 www.emerson.com:443#视频优选 | BestCF-优选域名全量
+www.giannidelprete.it:443#视频优选 | VPS789-TOP50域名
 www.hongkongairport.com:443#视频优选 | BestCF-优选域名全量
 www.jimdo.com:443#视频优选 | BestCF-优选域名全量
 www.jp.pima.gov:443#视频优选 | VPS789-TOP50域名
 www.mc.js.cool:443#视频优选 | VPS789-TOP50域名
-www.mfyx.cn:443#视频优选 | VPS789-TOP50域名
 www.mskcc.org:443#视频优选 | BestCF-优选域名全量
 www.nestle.com:443#视频优选 | BestCF-优选域名全量
-www.nexusmods.com:443#视频优选 | VPS789-TOP50域名
 www.ntu.edu.sg:443#视频优选 | BestCF-优选域名全量
 www.ox.ac.uk:443#视频优选 | BestCF-优选域名全量
 www.police.uk:443#视频优选 | BestCF-优选域名全量
@@ -118,7 +120,5 @@ www.vmware.com:443#视频优选 | VPS789-TOP50域名
 www.wilshire.com:443#视频优选 | BestCF-优选域名全量
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg11.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
-yg12.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg6.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
-yg8.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 youxuan.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
