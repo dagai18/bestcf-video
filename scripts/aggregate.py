@@ -21,7 +21,7 @@ HTTPS端口(非常规端口在国内常被限速/干扰, runner测不出), 排�
 历史文件version<2时自动换算。探针必须完整下满25MB正文才算通过
 (旧版下到100KB就算过, 提前断开的反而显得快)。
 """
-import ipaddress, json, re, socket, ssl, statistics, sys, time, urllib.request
+import ipaddress, json, os, re, socket, ssl, statistics, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -307,9 +307,120 @@ def panel_score(r):
         w = 1.3
     return (r.get("probe_speed") or 0) * w
 
+# ---- 国内视角重排(2026-12-31晚主人反馈panel节点仍卡/多条用不了后换方法) ----
+# runner在国外, 测出的速度预测不了联通线路。改用Globalping免费API(免key,
+# 未认证250 tests/小时/IP, 每measurement<=50探针): 从国内联通(AS4837
+# eyeball)探针向候选IP发HTTPS请求(Host=speed.cloudflare.com, /robots.txt
+# 免认证允许), 取TCP+TLS+首字节总耗时中位数。国内测不通/总耗时过高=
+# 线路丢包或绕路, 直接淘汰或大幅降权, 再叠加runner持续带宽排名。
+# 候选池反代/CF各30条 x 2探针=120 tests/轮, 每小时2轮=240<250限额;
+# 同一IP限额被占时自动降为1探针或跳过(回退旧排名), 不阻塞出榜。
+GP_POOL = 30
+GP_PROBES = 2
+GP_MAX_MS = 1500     # 国内联通探针总耗时中位数超过此值视为线路差, 优先淘汰
+GP_API = "https://api.globalping.io/v1"
+
+def gp_factor(cn_ms):
+    """国内耗时对排名的修正系数: 550ms为基准, 越慢惩罚越重(1.5次方)。"""
+    if not cn_ms:
+        return 1.0
+    return max(0.15, min(2.0, (550.0 / cn_ms) ** 1.5))
+
+def panel_rank_score(r):
+    return panel_score(r) * gp_factor(r.get("cn_ms"))
+
+def _gp_req(path, body=None):
+    req = urllib.request.Request(
+        GP_API + path,
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={"Content-Type": "application/json",
+                 "User-Agent": "bestcf-video/2.0 (github.com/dagai18/bestcf-video)"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+def globalping_cn(cands):
+    """给候选dict原地写入cn_ms/cn_ok(国内联通探针HTTPS总耗时中位数)。
+    失败/限额时静默跳过, 返回实际测到的条数。"""
+    if os.environ.get("BESTCF_NO_GLOBALPING"):
+        return 0
+    uniq, seen = [], set()
+    for r in cands:
+        k = f'{r["host"]}:{r["port"]}'
+        if k not in seen and r["port"] in PANEL_PORTS and k not in PANEL_DENY:
+            seen.add(k); uniq.append(r)
+    if not uniq:
+        return 0
+    probes = GP_PROBES
+    try:
+        lim = _gp_req("/limits")["rateLimit"]["measurements"]["create"]
+        remaining = lim.get("remaining", 0)
+        if remaining < len(uniq):
+            print(f"Globalping限额不足(剩{remaining}), 本轮跳过国内重排", file=sys.stderr)
+            return 0
+        if remaining < len(uniq) * GP_PROBES:
+            probes = 1
+    except Exception as e:
+        print(f"Globalping限额查询失败, 继续尝试: {e}", file=sys.stderr)
+    # 先建第一个measurement锁定同一组联通探针, 其余复用保证可比
+    ids, first_id = {}, None
+    for r in uniq:
+        body = {"type": "http", "target": r["host"], "timeout": 15,
+                "locations": ([{"country": "CN", "asn": 4837,
+                                "tags": ["eyeball-network"], "limit": probes}]
+                              if first_id is None else first_id),
+                "measurementOptions": {"protocol": "HTTPS", "port": int(r["port"]),
+                    "request": {"host": "speed.cloudflare.com",
+                                "method": "GET", "path": "/robots.txt"}}}
+        try:
+            mid = _gp_req("/measurements", body)["id"]
+        except urllib.error.HTTPError as e:
+            print(f"Globalping建测失败 HTTP{e.code}, 已建{len(ids)}条继续", file=sys.stderr)
+            break
+        except Exception as e:
+            print(f"Globalping建测失败 {e}, 已建{len(ids)}条继续", file=sys.stderr)
+            break
+        if first_id is None:
+            first_id = mid
+        ids[f'{r["host"]}:{r["port"]}'] = (r, mid)
+    if not ids:
+        return 0
+    def poll(item):
+        r, mid = item
+        deadline = time.time() + 45
+        while time.time() < deadline:
+            try:
+                d = _gp_req(f"/measurements/{mid}")
+            except Exception:
+                time.sleep(1.5); continue
+            if d.get("status") == "finished":
+                totals = [x["result"]["timings"]["total"] for x in d.get("results", [])
+                          if x.get("result", {}).get("status") == "finished"
+                          and x["result"].get("timings", {}).get("total")]
+                r["cn_ok"] = len(totals)
+                r["cn_ms"] = round(statistics.median(totals)) if totals else None
+                return bool(totals)
+            time.sleep(1.2)
+        r["cn_ok"] = 0; r["cn_ms"] = None
+        return False
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        done = sum(ex.map(poll, list(ids.values())))
+    print(f"Globalping国内联通探针: 候选{len(uniq)} 建测{len(ids)} 测通{done} (每条{probes}探针)")
+    return done
+
 def build_panel(ppicked, stable_picked, cf_picked):
-    """反代与纯CF各占一半名额交替排列: 纯按runner速度排CF会霸榜,
-    但国内线路哪类好要主人实测, 两类头部都排在前面方便单选对比。"""
+    """反代与纯CF各占一半名额交替排列。候选先经国内联通探针重排:
+    国内测不通/总耗时>GP_MAX_MS的优先淘汰(不够数才回填), 其余按
+    runner持续带宽 x 国内耗时系数排名。"""
+    proxy_pool = sorted(ppicked, key=lambda x: -panel_score(x))[:GP_POOL]
+    # 稳定榜成员若不在池内也纳入国内实测, 保证稳定标签条目同样过国内关
+    pool_keys = {f'{r["host"]}:{r["port"]}' for r in proxy_pool}
+    for r in (stable_picked or []):
+        if f'{r["host"]}:{r["port"]}' not in pool_keys:
+            proxy_pool.append(r)
+    cf_pool = sorted(cf_picked or [], key=lambda x: -panel_score(x))[:GP_POOL]
+    gp_done = globalping_cn(proxy_pool + cf_pool)
+    def rank(cands):
+        return sorted(cands, key=lambda x: -panel_rank_score(x))
     def collect(cands, quota, stable_first=()):
         picked, seen, per_source, per_24 = [], set(), {}, {}
         def try_add(r, stable=False):
@@ -322,32 +433,41 @@ def build_panel(ppicked, stable_picked, cf_picked):
             seen.add(k); picked.append((r, stable))
             per_source[r["source"]] = per_source.get(r["source"],0)+1
             per_24[net24] = per_24.get(net24,0)+1
-        for r in stable_first:
-            if len(picked) >= quota: break
-            try_add(r, stable=True)
-        for r in cands:
-            if len(picked) >= quota: break
-            try_add(r)
+        # 两遍: 第一遍只要国内测通且不超慢的; 不够配额第二遍才回填其余
+        for strict in (True, False):
+            for r in stable_first:
+                if len(picked) >= quota: break
+                if strict and gp_done and not (r.get("cn_ok") and (r.get("cn_ms") or 99999) <= GP_MAX_MS):
+                    continue
+                try_add(r, stable=True)
+            for r in cands:
+                if len(picked) >= quota: break
+                if strict and gp_done and not (r.get("cn_ok") and (r.get("cn_ms") or 99999) <= GP_MAX_MS):
+                    continue
+                try_add(r)
+            if len(picked) >= quota:
+                break
         return picked
     half = PANEL_MAX // 2
-    proxy_picked = collect(sorted(ppicked, key=lambda x: -panel_score(x)), half,
-                           stable_first=stable_picked or [])
-    cf_sorted = sorted(cf_picked or [], key=lambda x: -panel_score(x))
-    cf_sel = collect(cf_sorted, PANEL_MAX - len(proxy_picked))
+    stable_sorted = rank(stable_picked or [])
+    proxy_picked = collect(rank(proxy_pool), half, stable_first=stable_sorted)
+    cf_sel = collect(rank(cf_pool), PANEL_MAX - len(proxy_picked))
     if len(proxy_picked) + len(cf_sel) < PANEL_MAX:  # 一类不够另一类补
-        extra = collect(sorted(ppicked, key=lambda x: -panel_score(x)),
-                        PANEL_MAX - len(cf_sel), stable_first=stable_picked or [])
+        extra = collect(rank(proxy_pool), PANEL_MAX - len(cf_sel),
+                        stable_first=stable_sorted)
         if len(extra) > len(proxy_picked): proxy_picked = extra
+    def cn_tag(r):
+        return f' | 联通探针{r["cn_ms"]}ms' if r.get("cn_ms") else ""
     lines = []
     for i in range(max(len(proxy_picked), len(cf_sel))):
         if i < len(proxy_picked):
             r, stable = proxy_picked[i]
             sp = min(r["repeat_speeds"]) if stable and r.get("repeat_speeds") else r["probe_speed"]
             tag = " | 稳定" if stable else ""
-            lines.append(f'{r["host"]}:{r["port"]}#反代优选-面板{tag} | 实测{sp}mb/s | {r["source"]}')
+            lines.append(f'{r["host"]}:{r["port"]}#反代优选-面板{tag} | 实测{sp}mb/s{cn_tag(r)} | {r["source"]}')
         if i < len(cf_sel):
             r, _ = cf_sel[i]
-            lines.append(f'{r["host"]}:{r["port"]}#CF优选-面板 | 实测{r["probe_speed"]}mb/s | {r["source"]}')
+            lines.append(f'{r["host"]}:{r["port"]}#CF优选-面板 | 实测{r["probe_speed"]}mb/s{cn_tag(r)} | {r["source"]}')
     lines = lines[:PANEL_MAX]
     out = ROOT / "ip/panel.txt"
     if not lines and out.exists() and out.read_text(encoding="utf-8").strip():
@@ -378,6 +498,8 @@ def main():
         assert "前2" in stable_line(demo, 1) and "前2" not in stable_line(demo, 2)
         assert panel_score({"source":"LZ-联通反代","probe_speed":50}) > panel_score({"source":"x-美国","probe_speed":50})
         assert "64.49.28.173:443" in PANEL_DENY and PANEL_MAX <= 30
+        assert gp_factor(550) == 1.0 and gp_factor(1100) < 0.4 and gp_factor(300) > 1.5
+        assert GP_POOL * 2 * GP_PROBES * 2 <= 250  # 每小时2轮不超Globalping免key限额
         print("self-test ok"); return
     cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     rows, ok = [], 0
