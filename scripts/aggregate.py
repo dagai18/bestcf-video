@@ -6,8 +6,13 @@
 2. 多源交叉: 同一 IP 被越多源收录, 备注里标注来源数, 同速时来源多者靠前。
 3. video 榜单单源最多 8 条, 避免一家霸榜。
 格式与 BestCF 一致: host:port#备注。只用标准库。
+稳定榜(2026-12-31 主人反馈反代节点普遍容易断流、策略组尤其卡后新增):
+ip/proxy.txt 原榜(80条/实测>=4mb/s)保持不变; 另出 ip/proxy-stable.txt 供单选
+长视频, 入选必须在已发布反代榜连续存活多轮, 且本轮两次严格复测都完整下满
+25MB(提前断开/中途停滞直接淘汰), 按最差成绩排名, 宁缺毋滥不凑数。
 """
-import ipaddress, json, re, socket, ssl, sys, time, urllib.request
+import ipaddress, json, re, socket, ssl, statistics, sys, time, urllib.request
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -147,6 +152,120 @@ def probe_all(rows, limit=80):
     print(f"实际测试: 候选{len(cand)} 通过{len(passed)}")
     return passed if len(passed)>=10 else rows
 
+# ---- 稳定榜: 连活多轮 + 两次严格复测, 专供单选长视频(不用策略组) ----
+STABLE_MIN_STREAK = 8      # 连续出现在已发布反代榜的轮数(每轮约30分钟)
+STABLE_MIN_SPEED = 5.0     # 历史最低/当前/每次复测都必须达到(mb/s, 实测口径同原榜)
+STABLE_MIN_MEDIAN = 6.5    # 历史中位速度下限
+STABLE_MAX = 20
+STABLE_CANDIDATES = 36     # 进入严格复测的候选上限, 控制每轮耗时
+HISTORY_KEEP = 96          # ip/proxy-history.json 保留轮数(约48小时)
+
+def strict_probe(host, port):
+    """严格复测一次: 必须完整下载25MB正文(>=90%), 提前关闭/停滞5秒/超时都算断流淘汰。
+    原榜 probe() 只要求下到100KB, 提前断开反而显得快, 稳定榜不能用那个口径。"""
+    try:
+        t0 = time.time()
+        sock = socket.create_connection((host, int(port)), timeout=4)
+        ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+        tls = ctx.wrap_socket(sock, server_hostname="speed.cloudflare.com")
+        tls.settimeout(5)
+        tls.sendall(b"GET /__down?bytes=25000000 HTTP/1.1\r\nHost: speed.cloudflare.com\r\nUser-Agent: bestcf-video\r\nConnection: close\r\n\r\n")
+        body = 0; buf = b""; head_done = False; status_ok = False
+        while body < 25000000 and time.time() - t0 < 25:
+            chunk = tls.recv(65536)
+            if not chunk:
+                break
+            if not head_done:
+                buf += chunk
+                if b"\r\n\r\n" in buf:
+                    head, rest = buf.split(b"\r\n\r\n", 1)
+                    status_ok = b" 200" in head.split(b"\r\n")[0]
+                    body += len(rest); head_done = True
+                continue
+            body += len(chunk)
+        tls.close()
+        dt = max(time.time() - t0, 0.01)
+        if status_ok and body >= 22500000:
+            return round(body / 1048576 / dt, 1)
+    except Exception:
+        pass
+    return None
+
+def streak_stats(rounds, key):
+    """rounds: 旧->新; 返回(连续存活轮数, 历史速度列表 新->旧)"""
+    speeds = []
+    for rnd in reversed(rounds):
+        e = rnd.get("entries", {}).get(key)
+        if not e:
+            break
+        speeds.append(e["speed"])
+    return len(speeds), speeds
+
+def build_stable(ppicked):
+    hist_path = ROOT / "ip/proxy-history.json"
+    rounds = []
+    if hist_path.exists():
+        try:
+            rounds = json.loads(hist_path.read_text(encoding="utf-8")).get("rounds", [])
+        except Exception as e:
+            print(f"稳定榜历史读取失败, 从本轮重新累计: {e}", file=sys.stderr)
+    cur = {f'{r["host"]}:{r["port"]}': {"speed": r["probe_speed"], "source": r["source"]}
+           for r in ppicked}
+    rounds.append({"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "entries": cur})
+    rounds = rounds[-HISTORY_KEEP:]
+    hist_path.write_text(json.dumps({"version": 1, "rounds": rounds},
+                                     ensure_ascii=False, sort_keys=True) + "\n",
+                         encoding="utf-8")
+    cand = []
+    for r in ppicked:
+        key = f'{r["host"]}:{r["port"]}'
+        streak, speeds = streak_stats(rounds, key)
+        if (streak >= STABLE_MIN_STREAK and speeds
+                and min(speeds) >= STABLE_MIN_SPEED
+                and statistics.median(speeds) >= STABLE_MIN_MEDIAN
+                and (r.get("probe_speed") or 0) >= STABLE_MIN_SPEED):
+            cand.append(dict(r, streak=streak, hist_min=min(speeds),
+                             hist_median=round(statistics.median(speeds), 1)))
+    cand.sort(key=lambda r: (-min(r["hist_min"], 20), -r["streak"], -r["hist_median"]))
+    cand = cand[:STABLE_CANDIDATES]
+    print(f"稳定榜: 连活>={STABLE_MIN_STREAK}轮候选 {len(cand)} 条, 两次严格复测中")
+    alive = cand
+    for trial in (1, 2):
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            speeds = list(ex.map(lambda r: strict_probe(r["host"], r["port"]), alive))
+        nxt = []
+        for r, sp in zip(alive, speeds):
+            if sp is not None and sp >= STABLE_MIN_SPEED:
+                r.setdefault("repeat_speeds", []).append(sp); nxt.append(r)
+        alive = nxt
+        print(f"稳定榜复测{trial}/2: 通过 {len(alive)} 条")
+        if not alive:
+            break
+    for r in alive:
+        r["worst"] = min(r["hist_min"], min(r["repeat_speeds"]))
+    alive.sort(key=lambda r: (-min(r["worst"], 20), -r["streak"], -r["hist_median"]))
+    picked, per_source, per_24 = [], {}, {}
+    for r in alive:
+        if len(picked) >= STABLE_MAX:
+            break
+        net24 = ".".join(r["host"].split(".")[:3]) if IPV4.match(r["host"]) else r["host"]
+        if per_source.get(r["source"], 0) >= 4 or per_24.get(net24, 0) >= 3:
+            continue
+        picked.append(r)
+        per_source[r["source"]] = per_source.get(r["source"], 0) + 1
+        per_24[net24] = per_24.get(net24, 0) + 1
+    out = ROOT / "ip/proxy-stable.txt"
+    if not picked and out.exists() and out.read_text(encoding="utf-8").strip():
+        print("稳定榜本轮无通过者, 保留上一版不清空", file=sys.stderr)
+        return
+    lines = [f'{r["host"]}:{r["port"]}#反代优选-稳定 | 实测{min(r["repeat_speeds"])}mb/s | '
+             f'连活{r["streak"]}轮 | 复测2/2 | 最低{r["worst"]}mb/s | {r["source"]}'
+             for r in picked]
+    out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    print(f"稳定榜完成: {len(picked)} 条 -> ip/proxy-stable.txt")
+
+
 def main():
     if "--self-test" in sys.argv:
         rows = parse("104.17.1.1:443#x | 电信 | 44ms | 73.0mb/s\n"
@@ -156,6 +275,13 @@ def main():
         nets = [ipaddress.ip_network(x) for x in CF_FALLBACK]
         assert any(ipaddress.ip_address("104.17.1.1") in n for n in nets)
         assert not any(ipaddress.ip_address("8.8.8.8") in n for n in nets)
+        rounds = [{"entries": {"1.2.3.4:443": {"speed": 9.0}}},
+                  {"entries": {"1.2.3.4:443": {"speed": 7.0}, "5.6.7.8:443": {"speed": 8.0}}},
+                  {"entries": {"1.2.3.4:443": {"speed": 6.0}}}]
+        assert streak_stats(rounds, "1.2.3.4:443") == (3, [6.0, 7.0, 9.0])
+        assert streak_stats(rounds, "5.6.7.8:443") == (0, [])
+        assert re.search(r"实测([2-9][0-9]|[0-9]{3})(\.[0-9]+)?mb/s",
+                         "x#反代优选-稳定 | 实测21.3mb/s | 连活13轮")
         print("self-test ok"); return
     cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     rows, ok = [], 0
@@ -222,6 +348,7 @@ def main():
     ppicked = [r for r in ppicked if (r.get("probe_speed") or 0) >= 4]
     ppicked.sort(key=probe_key)
     (ROOT / "ip/proxy.txt").write_text("\n".join(fmt(r, "反代优选") for r in ppicked) + "\n", encoding="utf-8")
+    build_stable(ppicked)
     (ROOT / "domain/all.txt").write_text("\n".join(map(fmt, domains)) + "\n", encoding="utf-8")
     print(f"完成: IP {len(ips)} / 域名 {len(domains)} / video Top {len(picked)}")
 
