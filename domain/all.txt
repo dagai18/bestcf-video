@@ -30,12 +30,10 @@ china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 chrono24.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-ech.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-eth.com:443#视频优选 | BestCF-优选域名全量
-cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 cloudflare.dev:443#视频优选 | BestCF-优选域名全量
 cloudflare.net:443#视频优选 | BestCF-优选域名全量
 cm.cloudflare.byoip.top:443#视频优选 | 移动 | BestCF-优选域名全量
 cmcc.877774.xyz:443#视频优选 | 移动 | BestCF-优选域名全量
-cmcc.vvvv.ee:443#视频优选 | VPS789-TOP50域名
 cnllm.com:443#视频优选 | VPS789-TOP50域名
 columbia.edu:443#视频优选 | BestCF-优选域名全量
 comet57.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
@@ -79,6 +77,7 @@ skk.moe:443#视频优选 | BestCF-优选域名全量
 spring.io:443#视频优选 | VPS789-TOP50域名
 static.cloudflareinsights.com:443#视频优选 | BestCF-优选域名全量
 store.epicgames.com:443#视频优选 | BestCF-优选域名全量
+tajikistan.mfa.gov.ua:443#视频优选 | VPS789-TOP50域名
 uspto.gov:443#视频优选 | VPS789-TOP50域名
 visa.com:443#视频优选 | BestCF-优选域名全量
 visit.honeywell.com:443#视频优选 | BestCF-优选域名全量
@@ -93,6 +92,7 @@ www.broadcom.com:443#视频优选 | BestCF-优选域名全量
 www.decathlon.com:443#视频优选 | BestCF-优选域名全量
 www.doordash.com:443#视频优选 | BestCF-优选域名全量
 www.emerson.com:443#视频优选 | BestCF-优选域名全量
+www.galgamex.net:443#视频优选 | VPS789-TOP50域名
 www.hongkongairport.com:443#视频优选 | BestCF-优选域名全量
 www.jimdo.com:443#视频优选 | BestCF-优选域名全量
 www.leics.police.uk:443#视频优选 | BestCF-优选域名全量
