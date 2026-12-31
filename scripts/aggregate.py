@@ -305,7 +305,9 @@ def panel_score(r):
         w = 1.6
     elif any(k in r["source"] for k in ("JP","SG","HK","KR","TW","亚洲","家宽")):
         w = 1.3
-    return (r.get("probe_speed") or 0) * w
+    # runner速度超过约250Mbps对视频已无区别, 封顶避免单轮峰值噪声主导排名
+    # (CF条目runner常测出1000+Mbps, 与国内实际播放无关)
+    return min(r.get("probe_speed") or 0, 250.0) * w
 
 # ---- 国内视角重排(2026-12-31晚主人反馈panel节点仍卡/多条用不了后换方法) ----
 # runner在国外, 测出的速度预测不了联通线路。改用Globalping免费API(免key,
@@ -315,7 +317,8 @@ def panel_score(r):
 # 线路丢包或绕路, 直接淘汰或大幅降权, 再叠加runner持续带宽排名。
 # 候选池反代/CF各30条 x 2探针=120 tests/轮, 每小时2轮=240<250限额;
 # 同一IP限额被占时自动降为1探针或跳过(回退旧排名), 不阻塞出榜。
-GP_POOL = 30
+GP_POOL = 26          # 反代/CF各26, 稳定榜额外成员计入后总候选封顶56
+GP_MAX_CANDS = 56     # 56候选x2探针x2轮/小时=224<250限额, 留余量
 GP_PROBES = 2
 GP_MAX_MS = 1500     # 国内联通探针总耗时中位数超过此值视为线路差, 优先淘汰
 GP_API = "https://api.globalping.io/v1"
@@ -326,8 +329,80 @@ def gp_factor(cn_ms):
         return 1.0
     return max(0.15, min(2.0, (550.0 / cn_ms) ** 1.5))
 
+# ---- 稳定性: 多轮国内探针历史 + 上一轮位置粘性(2027-01-01凌晨反馈:
+# 刚上线好流畅, 几分钟后又卡/不稳定; 查提交发现第1名一轮就换人,
+# 单选节点被30分钟重排换掉/订阅更新断流, 且单轮2探针噪声大) ----
+PANEL_HIST_KEEP = 24      # ip/panel-history.json保留轮数(约12小时)
+PANEL_HIST_WINDOW = 5     # 排名用最近5轮国内探针(含本轮)
+
+def cn_effective(values):
+    """多轮国内耗时 -> 有效耗时: 中位与最差各占约一半, 波动大/偶发超慢
+    的节点被最差值拖住, 不靠单轮好运冲到前面。"""
+    if not values:
+        return None
+    return round(0.45 * statistics.median(values) + 0.55 * max(values))
+
+def history_factor(rounds_measured, rounds_ok):
+    """新节点降权(没历史不直接冲第1, 先在榜内积累轮次);
+    时通时不通按成功率1.5次方惩罚。"""
+    base = {0: 0.5, 1: 0.55, 2: 0.75, 3: 0.9}.get(rounds_measured, 1.0)
+    if rounds_measured:
+        base *= (rounds_ok / rounds_measured) ** 1.5
+    return base
+
+def sticky_bonus(prev_pos):
+    """上一轮靠前且本轮仍合格的节点保留位置的迟滞系数: 挑战者要明显
+    更好(第1名需约1.6倍分数)才能换掉现任, 避免无谓churn断流;
+    本轮不合格(测不通/有效耗时>1500)时严格层直接淘汰, 粘性救不回。"""
+    if prev_pos is None:
+        return 1.0
+    return {0: 1.6, 1: 1.45, 2: 1.32, 3: 1.22, 4: 1.15}.get(
+        prev_pos, 1.08 if prev_pos < 10 else 1.03)
+
 def panel_rank_score(r):
-    return panel_score(r) * gp_factor(r.get("cn_ms"))
+    return (panel_score(r) * gp_factor(r.get("cn_eff") or r.get("cn_ms"))
+            * r.get("hist_factor", 1.0) * r.get("sticky", 1.0))
+
+def load_panel_history():
+    path = ROOT / "ip/panel-history.json"
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8")).get("rounds", [])
+        except Exception as e:
+            print(f"面板历史读取失败, 重新累计: {e}", file=sys.stderr)
+    return []
+
+def prev_panel_positions():
+    path = ROOT / "ip/panel.txt"
+    pos = {}
+    if path.exists():
+        for i, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
+            key = line.split("#")[0].strip()
+            if key:
+                pos[key] = i
+    return pos
+
+def apply_cn_history(cands, rounds):
+    """把最近几轮国内探针并入候选: 写cn_eff(多轮有效耗时)/hist_factor。
+    rounds为旧->新的历史(不含本轮), 本轮结果在候选cn_ms/cn_ok里。"""
+    recent = rounds[-PANEL_HIST_WINDOW + 1:]
+    for r in cands:
+        key = f'{r["host"]}:{r["port"]}'
+        values, measured, ok = [], 0, 0
+        for rnd in recent:
+            e = rnd.get("entries", {}).get(key)
+            if e is None:
+                continue
+            measured += 1
+            if e.get("cn_ms"):
+                values.append(e["cn_ms"]); ok += 1
+        if "cn_ok" in r:  # 本轮实际测过(建测失败的没有cn_ok, 不计)
+            measured += 1
+            if r.get("cn_ms"):
+                values.append(r["cn_ms"]); ok += 1
+        r["cn_eff"] = cn_effective(values)
+        r["cn_rounds"] = measured
+        r["hist_factor"] = history_factor(measured, ok)
 
 def _gp_req(path, body=None):
     req = urllib.request.Request(
@@ -348,6 +423,7 @@ def globalping_cn(cands):
         k = f'{r["host"]}:{r["port"]}'
         if k not in seen and r["port"] in PANEL_PORTS and k not in PANEL_DENY:
             seen.add(k); uniq.append(r)
+    uniq = uniq[:GP_MAX_CANDS]  # 稳定榜额外成员也计入, 防超免费额度
     if not uniq:
         return 0
     probes = GP_PROBES
@@ -415,10 +491,24 @@ def build_panel(ppicked, stable_picked, cf_picked):
     # 稳定榜成员若不在池内也纳入国内实测, 保证稳定标签条目同样过国内关
     pool_keys = {f'{r["host"]}:{r["port"]}' for r in proxy_pool}
     for r in (stable_picked or []):
-        if f'{r["host"]}:{r["port"]}' not in pool_keys:
+        if f'{r["host"]}:{r["port"]}' not in pool_keys and len(proxy_pool) < GP_POOL + 4:
             proxy_pool.append(r)
     cf_pool = sorted(cf_picked or [], key=lambda x: -panel_score(x))[:GP_POOL]
+    prev_pos = prev_panel_positions()
+    hist_rounds = load_panel_history()
     gp_done = globalping_cn(proxy_pool + cf_pool)
+    apply_cn_history(proxy_pool + cf_pool, hist_rounds)
+    for r in proxy_pool + cf_pool:
+        r["sticky"] = sticky_bonus(prev_pos.get(f'{r["host"]}:{r["port"]}'))
+    if gp_done:  # 本轮国内结果入历史, 供下几轮多轮排名(workflow提交ip目录)
+        entries = {f'{r["host"]}:{r["port"]}': {"cn_ms": r.get("cn_ms"),
+                                                "cn_ok": r.get("cn_ok", 0)}
+                   for r in proxy_pool + cf_pool if "cn_ok" in r}
+        hist_rounds.append({"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                            "entries": entries})
+        (ROOT / "ip/panel-history.json").write_text(
+            json.dumps({"version": 1, "rounds": hist_rounds[-PANEL_HIST_KEEP:]},
+                       ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     def rank(cands):
         return sorted(cands, key=lambda x: -panel_rank_score(x))
     def collect(cands, quota, stable_keys=frozenset()):
@@ -437,7 +527,7 @@ def build_panel(ppicked, stable_picked, cf_picked):
         for strict in (True, False):
             for r in cands:
                 if len(picked) >= quota: break
-                if strict and gp_done and not (r.get("cn_ok") and (r.get("cn_ms") or 99999) <= GP_MAX_MS):
+                if strict and gp_done and not (r.get("cn_ok") and (r.get("cn_eff") or r.get("cn_ms") or 99999) <= GP_MAX_MS):
                     continue
                 try_add(r)
             if len(picked) >= quota:
@@ -454,7 +544,8 @@ def build_panel(ppicked, stable_picked, cf_picked):
                         stable_keys=stable_keys)
         if len(extra) > len(proxy_picked): proxy_picked = extra
     def cn_tag(r):
-        return f' | 联通探针{r["cn_ms"]}ms' if r.get("cn_ms") else ""
+        ms = r.get("cn_eff") or r.get("cn_ms")  # 多轮有效耗时, 格式不变
+        return f' | 联通探针{ms}ms' if ms else ""
     lines = []
     for i in range(max(len(proxy_picked), len(cf_sel))):
         if i < len(proxy_picked):
@@ -496,7 +587,16 @@ def main():
         assert panel_score({"source":"LZ-联通反代","probe_speed":50}) > panel_score({"source":"x-美国","probe_speed":50})
         assert "64.49.28.173:443" in PANEL_DENY and PANEL_MAX <= 30
         assert gp_factor(550) == 1.0 and gp_factor(1100) < 0.4 and gp_factor(300) > 1.5
-        assert GP_POOL * 2 * GP_PROBES * 2 <= 250  # 每小时2轮不超Globalping免key限额
+        assert GP_MAX_CANDS * GP_PROBES * 2 <= 250  # 每小时2轮不超Globalping免key限额
+        assert cn_effective([500, 520, 2000]) > 1200  # 最差值拖住波动节点
+        assert cn_effective([600, 620, 640]) < 650
+        assert history_factor(1, 1) < history_factor(4, 4) == 1.0  # 新节点降权
+        assert history_factor(4, 2) < 0.4  # 时通时不通重罚
+        assert sticky_bonus(0) > sticky_bonus(5) > sticky_bonus(None) == 1.0
+        demo2 = [{"host": "1.1.1.1", "port": "443", "cn_ms": 600, "cn_ok": 2},
+                 {"host": "2.2.2.2", "port": "443", "cn_ms": 600, "cn_ok": 2}]
+        apply_cn_history(demo2, [{"entries": {"1.1.1.1:443": {"cn_ms": 620, "cn_ok": 2}}}])
+        assert demo2[0]["hist_factor"] > demo2[1]["hist_factor"]  # 有历史者占优
         print("self-test ok"); return
     cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     rows, ok = [], 0
