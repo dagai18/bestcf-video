@@ -1,5 +1,6 @@
 china.mfa.gov.ua:443#视频优选 | 2源共识 | VPS789-TOP50域名
 cloudflare.182682.xyz:443#视频优选 | 2源共识 | VPS789-TOP50域名
+cu.877774.xyz:443#视频优选 | 联通 | 2源共识 | VPS789-TOP50域名
 jobsdb.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 store.ubi.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.wto.org:443#视频优选 | 2源共识 | VPS789-TOP50域名
@@ -30,7 +31,6 @@ china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 chrono24.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-ech.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-eth.com:443#视频优选 | BestCF-优选域名全量
-cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 cloudflare.dev:443#视频优选 | BestCF-优选域名全量
 cloudflare.net:443#视频优选 | BestCF-优选域名全量
 cm.cloudflare.byoip.top:443#视频优选 | 移动 | BestCF-优选域名全量
@@ -42,7 +42,6 @@ cookiebot.com:443#视频优选 | BestCF-优选域名全量
 coreweave.com:443#视频优选 | VPS789-TOP50域名
 ct.877774.xyz:443#视频优选 | 电信 | BestCF-优选域名全量
 ct.cloudflare.byoip.top:443#视频优选 | 电信 | BestCF-优选域名全量
-cu.877774.xyz:443#视频优选 | 联通 | BestCF-优选域名全量
 cu.cloudflare.byoip.top:443#视频优选 | 联通 | BestCF-优选域名全量
 da.mfa.gov.ua:443#视频优选 | VPS789-TOP50域名
 deepin.org:443#视频优选 | BestCF-优选域名全量
