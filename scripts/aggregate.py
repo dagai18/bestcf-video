@@ -421,7 +421,7 @@ def build_panel(ppicked, stable_picked, cf_picked):
     gp_done = globalping_cn(proxy_pool + cf_pool)
     def rank(cands):
         return sorted(cands, key=lambda x: -panel_rank_score(x))
-    def collect(cands, quota, stable_first=()):
+    def collect(cands, quota, stable_keys=frozenset()):
         picked, seen, per_source, per_24 = [], set(), {}, {}
         def try_add(r, stable=False):
             k = f'{r["host"]}:{r["port"]}'
@@ -430,16 +430,11 @@ def build_panel(ppicked, stable_picked, cf_picked):
             net24 = ".".join(r["host"].split(".")[:3]) if IPV4.match(r["host"]) else r["host"]
             if per_source.get(r["source"],0) >= 3 or per_24.get(net24,0) >= 2:
                 return
-            seen.add(k); picked.append((r, stable))
+            seen.add(k); picked.append((r, k in stable_keys))
             per_source[r["source"]] = per_source.get(r["source"],0)+1
             per_24[net24] = per_24.get(net24,0)+1
         # 两遍: 第一遍只要国内测通且不超慢的; 不够配额第二遍才回填其余
         for strict in (True, False):
-            for r in stable_first:
-                if len(picked) >= quota: break
-                if strict and gp_done and not (r.get("cn_ok") and (r.get("cn_ms") or 99999) <= GP_MAX_MS):
-                    continue
-                try_add(r, stable=True)
             for r in cands:
                 if len(picked) >= quota: break
                 if strict and gp_done and not (r.get("cn_ok") and (r.get("cn_ms") or 99999) <= GP_MAX_MS):
@@ -449,12 +444,14 @@ def build_panel(ppicked, stable_picked, cf_picked):
                 break
         return picked
     half = PANEL_MAX // 2
-    stable_sorted = rank(stable_picked or [])
-    proxy_picked = collect(rank(proxy_pool), half, stable_first=stable_sorted)
+    # 稳定成员只保留标签, 不再优先排前: 顺序完全由国内探针+带宽决定,
+    # 保证单选第1条就是国内视角最优
+    stable_keys = {f'{r["host"]}:{r["port"]}' for r in (stable_picked or [])}
+    proxy_picked = collect(rank(proxy_pool), half, stable_keys=stable_keys)
     cf_sel = collect(rank(cf_pool), PANEL_MAX - len(proxy_picked))
     if len(proxy_picked) + len(cf_sel) < PANEL_MAX:  # 一类不够另一类补
         extra = collect(rank(proxy_pool), PANEL_MAX - len(cf_sel),
-                        stable_first=stable_sorted)
+                        stable_keys=stable_keys)
         if len(extra) > len(proxy_picked): proxy_picked = extra
     def cn_tag(r):
         return f' | 联通探针{r["cn_ms"]}ms' if r.get("cn_ms") else ""
