@@ -12,6 +12,14 @@ ip/proxy.txt 原榜(80条/实测>=4mb/s)保持不变; 另出 ip/proxy-stable.txt
 25MB(提前断开/中途停滞直接淘汰), 按最差成绩排名, 宁缺毋滥不凑数。
 稳定榜前2名备注带"-前2"标记: 策略组别名正则过滤填"前2"即只选当前前2名,
 可建2节点故障转移组(主节点死了才切备用), 随名单更新自动跟随。
+面板榜(2026-12-31 晚主人反馈反代全卡后新增): edgetunnel 自定义优选最多导入
+约30个IP, cf.txt(28条)+proxy.txt(80条)同填时反代只进来前2条被挤掉。故另出
+ip/panel.txt 反代+纯CF混排28条(各占一半名额,交替排列), 面板只填这一条链接即可全部导入。只收标准
+HTTPS端口(非常规端口在国内常被限速/干扰, runner测不出), 排除主人联通线路
+当晚实测失败的IP, 联通/亚洲源加权(长途美国住宅源runner快、国内未必)。
+速度单位修正: 旧版算的是MiB/s却标mb/s(差8.39倍), 现统一真Mbps;
+历史文件version<2时自动换算。探针必须完整下满25MB正文才算通过
+(旧版下到100KB就算过, 提前断开的反而显得快)。
 """
 import ipaddress, json, re, socket, ssl, statistics, sys, time, urllib.request
 from datetime import datetime, timezone
@@ -120,77 +128,81 @@ def fmt(r, label=None):
                         r["source"]] if b]
     return f'{r["host"]}:{r["port"]}#{label} | ' + " | ".join(bits)
 
-def probe(r):
-    """实际测试通断+持续带宽+延迟: 直连IP做TLS(SNI=speed.cloudflare.com)并真实下载25MB,
-    长下载测持续带宽(短下载测的是爆发速度, 看视频后面缓冲靠持续带宽), 以实测排名,
-    不看源站标注。GitHub runner在国外, 实测值是相对排名而非主人家联通的绝对带宽。"""
+def _download(host, port, timeout=20):
+    """直连IP TLS(SNI=speed.cloudflare.com)下载25MB正文。
+    返回 (body字节, 首字节后耗时秒, 连接+TLS毫秒, 是否完整下满) 或 None。
+    注意: 这测的是 runner->反代->CF测速站, 不经过 edgetunnel worker 的
+    VLESS-WS 链路, 也不经过主人家联通线路, 只能做相对排名。"""
     try:
         t0=time.time()
-        sock=socket.create_connection((r["host"], int(r["port"])), timeout=4)
+        sock=socket.create_connection((host, int(port)), timeout=4)
         ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
         tls=ctx.wrap_socket(sock, server_hostname="speed.cloudflare.com")
+        conn_ms=round((time.time()-t0)*1000)
         tls.settimeout(6)
         tls.sendall(b"GET /__down?bytes=25000000 HTTP/1.1\r\nHost: speed.cloudflare.com\r\nUser-Agent: bestcf-video\r\nConnection: close\r\n\r\n")
-        got=0; head=b""
-        while got<25000000 and time.time()-t0<15:
+        body=0; buf=b""; head_done=False; status_ok=False; t_first=None; closed=False
+        while body<25000000 and time.time()-t0<timeout:
             chunk=tls.recv(65536)
-            if not chunk: break
-            if len(head)<200: head+=chunk[:200]
-            got+=len(chunk)
+            if not chunk:
+                closed=True; break
+            if t_first is None: t_first=time.time()
+            if not head_done:
+                buf+=chunk
+                if b"\r\n\r\n" in buf:
+                    head,rest=buf.split(b"\r\n\r\n",1)
+                    status_ok=b" 200" in head.split(b"\r\n")[0]
+                    body+=len(rest); head_done=True
+                continue
+            body+=len(chunk)
         tls.close()
-        dt=max(time.time()-t0,0.01)
-        ok = b"200" in head.split(b"\r\n")[0] and got>100000
-        r["probe_ok"]=ok; r["probe_speed"]=round(got/1048576/dt,1) if ok else None
-        r["probe_ms"]=round(dt*1000)
+        if not status_ok or t_first is None:
+            return None
+        dt=max(time.time()-t_first,0.01)
+        full = body>=22500000
+        if closed and not full:
+            return None  # 提前断开=断流, 不管前面多快都淘汰
+        return body, dt, conn_ms, full
     except Exception:
+        return None
+
+def probe(r):
+    """实测: 必须完整下满25MB(或超时但已持续下载>=8MB, 按实际速度排名靠后),
+    提前断开直接淘汰。速度为真Mbps(正文字节*8/首字节后耗时)。"""
+    res=_download(r["host"], r["port"])
+    if res and (res[3] or res[0]>=8000000):
+        body,dt,conn_ms,full=res
+        r["probe_ok"]=True
+        r["probe_speed"]=round(body*8/1e6/dt,1)
+        r["probe_ms"]=conn_ms
+    else:
         r["probe_ok"]=False; r["probe_speed"]=None; r["probe_ms"]=None
     return r
 
 def probe_all(rows, limit=80):
     cand=rows[:limit]
-    with ThreadPoolExecutor(max_workers=24) as ex:
+    # 并发太高会互相抢带宽使排名失真(旧版24并发), 降到8
+    with ThreadPoolExecutor(max_workers=8) as ex:
         list(ex.map(probe, cand))
     passed=sorted([r for r in cand if r.get("probe_ok")], key=probe_key)
     print(f"实际测试: 候选{len(cand)} 通过{len(passed)}")
-    return passed if len(passed)>=10 else rows
+    # 旧版通过<10时回退到未实测名单发布, 等于把没测过的发出去, 取消
+    return passed
 
 # ---- 稳定榜: 连活多轮 + 两次严格复测, 专供单选长视频(不用策略组) ----
 STABLE_MIN_STREAK = 8      # 连续出现在已发布反代榜的轮数(每轮约30分钟)
-STABLE_MIN_SPEED = 5.0     # 历史最低/当前/每次复测都必须达到(mb/s, 实测口径同原榜)
-STABLE_MIN_MEDIAN = 6.5    # 历史中位速度下限
+STABLE_MIN_SPEED = 42.0    # 历史最低/当前/每次复测都必须达到(真Mbps, 约旧口径5MiB/s)
+STABLE_MIN_MEDIAN = 55.0   # 历史中位速度下限(真Mbps, 约旧口径6.5MiB/s)
 STABLE_MAX = 20
 STABLE_CANDIDATES = 36     # 进入严格复测的候选上限, 控制每轮耗时
 HISTORY_KEEP = 96          # ip/proxy-history.json 保留轮数(约48小时)
 
 def strict_probe(host, port):
-    """严格复测一次: 必须完整下载25MB正文(>=90%), 提前关闭/停滞5秒/超时都算断流淘汰。
-    原榜 probe() 只要求下到100KB, 提前断开反而显得快, 稳定榜不能用那个口径。"""
-    try:
-        t0 = time.time()
-        sock = socket.create_connection((host, int(port)), timeout=4)
-        ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
-        tls = ctx.wrap_socket(sock, server_hostname="speed.cloudflare.com")
-        tls.settimeout(5)
-        tls.sendall(b"GET /__down?bytes=25000000 HTTP/1.1\r\nHost: speed.cloudflare.com\r\nUser-Agent: bestcf-video\r\nConnection: close\r\n\r\n")
-        body = 0; buf = b""; head_done = False; status_ok = False
-        while body < 25000000 and time.time() - t0 < 25:
-            chunk = tls.recv(65536)
-            if not chunk:
-                break
-            if not head_done:
-                buf += chunk
-                if b"\r\n\r\n" in buf:
-                    head, rest = buf.split(b"\r\n\r\n", 1)
-                    status_ok = b" 200" in head.split(b"\r\n")[0]
-                    body += len(rest); head_done = True
-                continue
-            body += len(chunk)
-        tls.close()
-        dt = max(time.time() - t0, 0.01)
-        if status_ok and body >= 22500000:
-            return round(body / 1048576 / dt, 1)
-    except Exception:
-        pass
+    """严格复测一次: 必须完整下载25MB正文(>=90%), 提前关闭/停滞/超时都算断流淘汰。
+    返回真Mbps。"""
+    res=_download(host, port, timeout=25)
+    if res and res[3]:
+        return round(res[0]*8/1e6/res[1],1)
     return None
 
 def streak_stats(rounds, key):
@@ -214,7 +226,13 @@ def build_stable(ppicked):
     rounds = []
     if hist_path.exists():
         try:
-            rounds = json.loads(hist_path.read_text(encoding="utf-8")).get("rounds", [])
+            hist = json.loads(hist_path.read_text(encoding="utf-8"))
+            rounds = hist.get("rounds", [])
+            if hist.get("version", 1) < 2:
+                # 旧历史速度是MiB/s误标mb/s, 换算为真Mbps再比较
+                for rnd in rounds:
+                    for e in rnd.get("entries", {}).values():
+                        e["speed"] = round(e["speed"] * 8.388608, 1)
         except Exception as e:
             print(f"稳定榜历史读取失败, 从本轮重新累计: {e}", file=sys.stderr)
     cur = {f'{r["host"]}:{r["port"]}': {"speed": r["probe_speed"], "source": r["source"]}
@@ -222,7 +240,7 @@ def build_stable(ppicked):
     rounds.append({"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "entries": cur})
     rounds = rounds[-HISTORY_KEEP:]
-    hist_path.write_text(json.dumps({"version": 1, "rounds": rounds},
+    hist_path.write_text(json.dumps({"version": 2, "rounds": rounds},
                                      ensure_ascii=False, sort_keys=True) + "\n",
                          encoding="utf-8")
     cand = []
@@ -266,11 +284,77 @@ def build_stable(ppicked):
     out = ROOT / "ip/proxy-stable.txt"
     if not picked and out.exists() and out.read_text(encoding="utf-8").strip():
         print("稳定榜本轮无通过者, 保留上一版不清空", file=sys.stderr)
-        return
+        return []
     lines = [stable_line(r, i) for i, r in enumerate(picked)]
     out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     print(f"稳定榜完成: {len(picked)} 条 -> ip/proxy-stable.txt")
+    return picked
 
+
+# ---- 面板榜: 反代+纯CF混排28条, edgetunnel自定义优选只填这一条链接 ----
+PANEL_MAX = 28            # edgetunnel最多导入约30个, 留余量确保全部进来
+PANEL_PORTS = {"443","8443","2053","2083","2087","2096"}  # 只收标准HTTPS端口
+# 主人联通线路2026-12-31晚实测失败/无网/极慢, 面板榜排除(原榜/稳定榜保留观察)
+PANEL_DENY = {"64.49.28.173:443", "129.146.46.164:443",
+              "141.98.198.177:443", "107.149.184.240:8443"}
+
+def panel_score(r):
+    # 联通源/亚洲源在国内线路通常比长途美国源更稳, runner速度打折加权
+    w = 1.0
+    if "联通" in r["source"]:
+        w = 1.6
+    elif any(k in r["source"] for k in ("JP","SG","HK","KR","TW","亚洲","家宽")):
+        w = 1.3
+    return (r.get("probe_speed") or 0) * w
+
+def build_panel(ppicked, stable_picked, cf_picked):
+    """反代与纯CF各占一半名额交替排列: 纯按runner速度排CF会霸榜,
+    但国内线路哪类好要主人实测, 两类头部都排在前面方便单选对比。"""
+    def collect(cands, quota, stable_first=()):
+        picked, seen, per_source, per_24 = [], set(), {}, {}
+        def try_add(r, stable=False):
+            k = f'{r["host"]}:{r["port"]}'
+            if k in seen or k in PANEL_DENY or r["port"] not in PANEL_PORTS:
+                return
+            net24 = ".".join(r["host"].split(".")[:3]) if IPV4.match(r["host"]) else r["host"]
+            if per_source.get(r["source"],0) >= 3 or per_24.get(net24,0) >= 2:
+                return
+            seen.add(k); picked.append((r, stable))
+            per_source[r["source"]] = per_source.get(r["source"],0)+1
+            per_24[net24] = per_24.get(net24,0)+1
+        for r in stable_first:
+            if len(picked) >= quota: break
+            try_add(r, stable=True)
+        for r in cands:
+            if len(picked) >= quota: break
+            try_add(r)
+        return picked
+    half = PANEL_MAX // 2
+    proxy_picked = collect(sorted(ppicked, key=lambda x: -panel_score(x)), half,
+                           stable_first=stable_picked or [])
+    cf_sorted = sorted(cf_picked or [], key=lambda x: -panel_score(x))
+    cf_sel = collect(cf_sorted, PANEL_MAX - len(proxy_picked))
+    if len(proxy_picked) + len(cf_sel) < PANEL_MAX:  # 一类不够另一类补
+        extra = collect(sorted(ppicked, key=lambda x: -panel_score(x)),
+                        PANEL_MAX - len(cf_sel), stable_first=stable_picked or [])
+        if len(extra) > len(proxy_picked): proxy_picked = extra
+    lines = []
+    for i in range(max(len(proxy_picked), len(cf_sel))):
+        if i < len(proxy_picked):
+            r, stable = proxy_picked[i]
+            sp = min(r["repeat_speeds"]) if stable and r.get("repeat_speeds") else r["probe_speed"]
+            tag = " | 稳定" if stable else ""
+            lines.append(f'{r["host"]}:{r["port"]}#反代优选-面板{tag} | 实测{sp}mb/s | {r["source"]}')
+        if i < len(cf_sel):
+            r, _ = cf_sel[i]
+            lines.append(f'{r["host"]}:{r["port"]}#CF优选-面板 | 实测{r["probe_speed"]}mb/s | {r["source"]}')
+    lines = lines[:PANEL_MAX]
+    out = ROOT / "ip/panel.txt"
+    if not lines and out.exists() and out.read_text(encoding="utf-8").strip():
+        print("面板榜本轮无通过者, 保留上一版不清空", file=sys.stderr)
+        return
+    out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    print(f"面板榜完成: {len(lines)} 条(反代{len(proxy_picked)}/CF{len(cf_sel)}) -> ip/panel.txt")
 
 def main():
     if "--self-test" in sys.argv:
@@ -292,6 +376,8 @@ def main():
                 "streak": 13, "worst": 18.0, "source": "test"}
         assert "反代优选-稳定-前2 | 实测21.3mb/s" in stable_line(demo, 0)
         assert "前2" in stable_line(demo, 1) and "前2" not in stable_line(demo, 2)
+        assert panel_score({"source":"LZ-联通反代","probe_speed":50}) > panel_score({"source":"x-美国","probe_speed":50})
+        assert "64.49.28.173:443" in PANEL_DENY and PANEL_MAX <= 30
         print("self-test ok"); return
     cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     rows, ok = [], 0
@@ -330,7 +416,10 @@ def main():
             picked.append(r); seen.add(k)
             per_source[r["source"]] = per_source.get(r["source"], 0) + 1
     picked.sort(key=probe_key)
-    (ROOT / "ip/video.txt").write_text("\n".join(map(fmt, picked)) + "\n", encoding="utf-8")
+    if picked:
+        (ROOT / "ip/video.txt").write_text("\n".join(map(fmt, picked)) + "\n", encoding="utf-8")
+    else:
+        print("video榜本轮无通过者, 保留上一版", file=sys.stderr)
     unicom = [r for r in ips if r["isp"] in ("联通", "多线")][:30]
     (ROOT / "ip/unicom.txt").write_text("\n".join(map(fmt, unicom)) + "\n", encoding="utf-8")
     ips_probed = probe_all(round_robin(ips, 120), limit=120)
@@ -342,8 +431,17 @@ def main():
             if k in cseen or cper.get(r["source"], 0) >= cap: continue
             cfonly.append(r); cseen.add(k); cper[r["source"]] = cper.get(r["source"], 0) + 1
     cfonly.sort(key=probe_key)
-    (ROOT / "ip/cf.txt").write_text("\n".join(map(fmt, cfonly)) + "\n", encoding="utf-8")
-    # 反代候选按源轮转取样实测, 避免任一源挤占候选池
+    if cfonly:
+        (ROOT / "ip/cf.txt").write_text("\n".join(map(fmt, cfonly)) + "\n", encoding="utf-8")
+    else:
+        print("cf榜本轮无通过者, 保留上一版", file=sys.stderr)
+    # 反代候选按源轮转取样实测, 避免任一源挤占候选池;
+    # 联通/亚洲源排前面优先进入候选池(国内线路更可能稳)
+    def src_pri(r):
+        if "联通" in r["source"]: return 0
+        if any(k in r["source"] for k in ("JP","SG","HK","KR","TW","亚洲","家宽")): return 1
+        return 2
+    proxy.sort(key=lambda r: (src_pri(r), -len(r["sources"])))
     proxy_probed = probe_all(round_robin(proxy, 240), limit=240)
     ppicked, pseen, pper = [], set(), {}
     for cap in (8, 16, 24, 80):
@@ -353,12 +451,16 @@ def main():
             if k in pseen or pper.get(r["source"], 0) >= cap: continue
             ppicked.append(r); pseen.add(k); pper[r["source"]] = pper.get(r["source"], 0) + 1
     # 反代榜按实际测试带宽排名
-    # 反代榜只留实测持续带宽 >=4mb/s(2026-12-30 主人确认): 低带宽条目会被
+    # 反代榜只留实测持续带宽 >=34Mbps(真Mbps, 约旧口径4MiB/s): 低带宽条目会被
     # 手机 leastPing 策略组按延迟选中, 重演前面快后面缓冲; 宁缺毋滥
-    ppicked = [r for r in ppicked if (r.get("probe_speed") or 0) >= 4]
+    ppicked = [r for r in ppicked if (r.get("probe_speed") or 0) >= 34]
     ppicked.sort(key=probe_key)
-    (ROOT / "ip/proxy.txt").write_text("\n".join(fmt(r, "反代优选") for r in ppicked) + "\n", encoding="utf-8")
-    build_stable(ppicked)
+    if ppicked:
+        (ROOT / "ip/proxy.txt").write_text("\n".join(fmt(r, "反代优选") for r in ppicked) + "\n", encoding="utf-8")
+    else:
+        print("反代榜本轮无通过者, 保留上一版", file=sys.stderr)
+    stable_picked = build_stable(ppicked)
+    build_panel(ppicked, stable_picked, cfonly)
     (ROOT / "domain/all.txt").write_text("\n".join(map(fmt, domains)) + "\n", encoding="utf-8")
     print(f"完成: IP {len(ips)} / 域名 {len(domains)} / video Top {len(picked)}")
 

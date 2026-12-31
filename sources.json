@@ -1,5 +1,5 @@
 {
-  "comment": "2026-12-30 晚深挖小众反代源, 主人说全部允许全收; 反代源扩至36个, 候选实测240, 只留实测>=4mb/s",
+  "comment": "2026-12-31晚反代整改: 新增天诚/S5/万物亚洲子榜(JP/SG/HK/KR/TW), 联通/亚洲源优先进候选池; 面板榜panel.txt反代+CF混排28条; 速度改真Mbps; 探针必须下满25MB",
   "sources": [
     {
       "kind": "ip",
@@ -240,6 +240,61 @@
       "kind": "proxy",
       "name": "xianyuyimu-家宽池",
       "url": "https://raw.githubusercontent.com/xianyuyimu/cfip/refs/heads/main/results/ip.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "天诚-JP反代",
+      "url": "https://bestcf.pages.dev/tiancheng/jp.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "天诚-SG反代",
+      "url": "https://bestcf.pages.dev/tiancheng/sg.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "天诚-HK反代",
+      "url": "https://bestcf.pages.dev/tiancheng/hk.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "天诚-KR反代",
+      "url": "https://bestcf.pages.dev/tiancheng/kr.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "天诚-TW反代",
+      "url": "https://bestcf.pages.dev/tiancheng/tw.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "S5公益-JP反代",
+      "url": "https://bestcf.pages.dev/s5gy/jp.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "S5公益-SG反代",
+      "url": "https://bestcf.pages.dev/s5gy/sg.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "S5公益-HK反代",
+      "url": "https://bestcf.pages.dev/s5gy/hk.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "万物社区-KR反代",
+      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/KR.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "万物社区-TW反代",
+      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/TW.txt"
+    },
+    {
+      "kind": "proxy",
+      "name": "万物社区-HK反代",
+      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/HK.txt"
     }
   ]
 }
