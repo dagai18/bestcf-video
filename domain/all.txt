@@ -22,7 +22,6 @@ cf.3666888.xyz:443#视频优选 | BestCF-优选域名全量
 cf.468123.xyz:443#视频优选 | VPS789-TOP50域名
 cf.877774.xyz:443#视频优选 | BestCF-优选域名全量
 cf.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-cf.legspcpd.top:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 chrono24.com:443#视频优选 | BestCF-优选域名全量
@@ -105,6 +104,7 @@ www.police.uk:443#视频优选 | BestCF-优选域名全量
 www.researchgate.net:443#视频优选 | BestCF-优选域名全量
 www.sage.com:443#视频优选 | BestCF-优选域名全量
 www.shopify.com:443#视频优选 | BestCF-优选域名全量
+www.sloomb.com:443#视频优选 | VPS789-TOP50域名
 www.speedtest.net:443#视频优选 | BestCF-优选域名全量
 www.tpg.com:443#视频优选 | BestCF-优选域名全量
 www.transunion.hk:443#视频优选 | BestCF-优选域名全量
