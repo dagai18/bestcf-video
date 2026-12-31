@@ -10,6 +10,8 @@
 ip/proxy.txt 原榜(80条/实测>=4mb/s)保持不变; 另出 ip/proxy-stable.txt 供单选
 长视频, 入选必须在已发布反代榜连续存活多轮, 且本轮两次严格复测都完整下满
 25MB(提前断开/中途停滞直接淘汰), 按最差成绩排名, 宁缺毋滥不凑数。
+稳定榜前2名备注带"-前2"标记: 策略组别名正则过滤填"前2"即只选当前前2名,
+可建2节点故障转移组(主节点死了才切备用), 随名单更新自动跟随。
 """
 import ipaddress, json, re, socket, ssl, statistics, sys, time, urllib.request
 from datetime import datetime, timezone
@@ -201,6 +203,12 @@ def streak_stats(rounds, key):
         speeds.append(e["speed"])
     return len(speeds), speeds
 
+def stable_line(r, idx):
+    # 前2名带"-前2"标记, 策略组正则"前2"只选这两条做故障转移; 第3名起无标记
+    tag = "-前2" if idx < 2 else ""
+    return (f'{r["host"]}:{r["port"]}#反代优选-稳定{tag} | 实测{min(r["repeat_speeds"])}mb/s | '
+            f'连活{r["streak"]}轮 | 复测2/2 | 最低{r["worst"]}mb/s | {r["source"]}')
+
 def build_stable(ppicked):
     hist_path = ROOT / "ip/proxy-history.json"
     rounds = []
@@ -259,9 +267,7 @@ def build_stable(ppicked):
     if not picked and out.exists() and out.read_text(encoding="utf-8").strip():
         print("稳定榜本轮无通过者, 保留上一版不清空", file=sys.stderr)
         return
-    lines = [f'{r["host"]}:{r["port"]}#反代优选-稳定 | 实测{min(r["repeat_speeds"])}mb/s | '
-             f'连活{r["streak"]}轮 | 复测2/2 | 最低{r["worst"]}mb/s | {r["source"]}'
-             for r in picked]
+    lines = [stable_line(r, i) for i, r in enumerate(picked)]
     out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     print(f"稳定榜完成: {len(picked)} 条 -> ip/proxy-stable.txt")
 
@@ -282,6 +288,10 @@ def main():
         assert streak_stats(rounds, "5.6.7.8:443") == (0, [])
         assert re.search(r"实测([2-9][0-9]|[0-9]{3})(\.[0-9]+)?mb/s",
                          "x#反代优选-稳定 | 实测21.3mb/s | 连活13轮")
+        demo = {"host": "1.2.3.4", "port": "443", "repeat_speeds": [21.3, 25.0],
+                "streak": 13, "worst": 18.0, "source": "test"}
+        assert "反代优选-稳定-前2 | 实测21.3mb/s" in stable_line(demo, 0)
+        assert "前2" in stable_line(demo, 1) and "前2" not in stable_line(demo, 2)
         print("self-test ok"); return
     cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     rows, ok = [], 0
