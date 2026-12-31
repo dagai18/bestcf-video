@@ -113,6 +113,7 @@ www.tpg.com:443#视频优选 | BestCF-优选域名全量
 www.transunion.hk:443#视频优选 | BestCF-优选域名全量
 www.udacity.com:443#视频优选 | BestCF-优选域名全量
 www.visa.cn:443#视频优选 | BestCF-优选域名全量
+www.vmware.com:443#视频优选 | VPS789-TOP50域名
 www.wilshire.com:443#视频优选 | BestCF-优选域名全量
 www.zendesk.com:443#视频优选 | BestCF-优选域名全量
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
@@ -120,4 +121,3 @@ yg12.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg6.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg8.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 youxuan.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-yx.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
