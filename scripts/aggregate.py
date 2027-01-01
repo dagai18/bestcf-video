@@ -315,6 +315,49 @@ PANEL_PORTS = {"443","8443","2053","2083","2087","2096"}  # 只收标准HTTPS端
 PANEL_DENY = {"64.49.28.173:443", "129.146.46.164:443",
               "141.98.198.177:443", "107.149.184.240:8443"}
 
+# ---- 主人本地实测画像(2027-01-01 22:25 广东联通晚高峰, 110候选广泛测速) ----
+# runner国外测速与主人线路排名完全相反(美国住宅runner测754mb/s本地仅1.1),
+# 故本地数据权重最高: 前列IP置顶, 源按本地表现加权/降权, 全灭源停用进panel。
+LOCAL_TOP = {  # ip:port -> (本地持续Mbps, 源)
+    "154.26.190.226:8443": (11.1, "天诚2-反代"),
+    "188.255.156.202:443": (9.5, "Cdngogo-反代"),
+    "14.198.167.222:8443": (9.5, "Romaluo-混合池"),
+    "68.64.178.42:443": (8.3, "GuardSkill-反代精选"),
+    "188.255.156.209:443": (8.3, "Mia-反代"),
+    "154.7.181.45:443": (7.5, "sdfiuhwieuh-地区精选"),
+    "45.136.13.153:443": (6.7, "burylove-亚洲反代"),
+    "139.84.135.130:443": (5.7, "Bigshark-反代"),
+    "108.160.135.122:443": (4.6, "LZ-联通反代"),
+    "140.115.53.51:443": (4.0, "天诚-反代"),
+    "207.148.99.230:443": (3.8, "Wwuyi123-反代"),
+    "167.179.95.9:443": (3.1, "qjt0409-JP反代"),
+    # 本地快的官方CF IP也混排(主人: 不是反代也可以, 按本地带宽排不限类型)
+    "104.16.0.145:443": (6.9, "NiREvil-海外延迟"),
+    "104.19.116.111:443": (6.2, "CFYes-三网"),
+    "104.16.87.66:443": (5.8, "LancelotRar-扫描Top50"),
+    "104.17.117.15:443": (5.7, "IPDB-官方优选"),
+    "162.159.198.1:8443": (5.7, "BestCF-优选域名全量"),
+    "104.16.152.242:443": (5.7, "WeTest-三网"),
+    "104.17.108.183:443": (5.5, "IPDB-官方优选"),
+    "104.16.147.127:443": (5.4, "NiREvil-海外延迟"),
+    "104.17.100.170:443": (5.3, "WeTest-三网"),
+    "104.17.147.94:443": (5.1, "IPDB-官方优选"),
+}
+LOCAL_SRC_W = {  # 本地快源加权 / 慢源降权(美国类本地普遍1-2Mbps)
+    "天诚2-反代": 3.0, "Cdngogo-反代": 2.5, "Romaluo-混合池": 2.5,
+    "GuardSkill-反代精选": 2.0, "Mia-反代": 2.0, "sdfiuhwieuh-地区精选": 2.0,
+    "burylove-亚洲反代": 1.8, "Bigshark-反代": 1.6, "LZ-联通反代": 1.5,
+    "天诚-反代": 1.3, "Wwuyi123-反代": 1.2,
+    "wshdliu-美国住宅": 0.2, "LeilaoMi-美国精选": 0.2, "KafeMars-美国反代": 0.25,
+    "千启-SG反代": 0.5, "辣子鸡-反代": 0.5, "S5公益-反代": 0.5,
+    "S5公益-SG反代": 0.4, "chris202010-反代": 0.6, "xgonce-实测池": 0.6,
+    "CM-反代": 0.7, "MJZ-电信反代": 0.8, "NiREvil-海外延迟": 1.6, "IPDB-官方优选": 1.6, "WeTest-三网": 1.4, "CFYes-三网": 1.3, "LancelotRar-扫描Top50": 1.4,
+}
+LOCAL_SRC_DISABLE = {"CB-X2-Jun-反代", "RX-SG反代", "FarelRA-实测池",
+                     "PAzzxb-家宽反代", "qjt0409-HK反代"}  # 本地全灭
+def local_src_w(source):
+    return LOCAL_SRC_W.get(source, 1.0)
+
 def panel_score(r):
     # 排名第一权重=实测持续带宽+稳定性(多轮历史/粘性/广东探针耗时),
     # 地区只作小幅参考加权、不是硬限制(2027-01-01主人明确: 域名/IP/
@@ -332,7 +375,7 @@ def panel_score(r):
         w = 1.05
     # runner速度超过约250Mbps对视频已无区别, 封顶避免单轮峰值噪声主导排名
     consensus = 1.0 + 0.05 * min(max(len(r.get("sources") or {1}) - 1, 0), 4)
-    return min(r.get("probe_speed") or 0, 250.0) * w * consensus
+    return min(r.get("probe_speed") or 0, 250.0) * w * consensus * local_src_w(r["source"])
 
 # ---- 国内视角重排(2026-12-31晚主人反馈panel节点仍卡/多条用不了后换方法) ----
 # runner在国外, 测出的速度预测不了联通线路。改用Globalping免费API(免key,
@@ -626,7 +669,9 @@ def build_panel(proxy_cands, stable_picked):
         k = f'{r["host"]}:{r["port"]}'
         if r["port"] not in PANEL_PORTS or k in PANEL_DENY:
             continue
-        if (r.get("probe_speed") or 0) < 34:
+        if r["source"] in LOCAL_SRC_DISABLE:
+            continue
+        if (r.get("probe_speed") or 0) < 34 and k not in LOCAL_TOP:
             continue
         streak, speeds = streak_stats(rounds, k)
         r = dict(r, streak=streak,
@@ -637,7 +682,18 @@ def build_panel(proxy_cands, stable_picked):
             hist_factor *= 1.3
         sticky = sticky_bonus(prev_pos.get(k)) if prev_pos.get(k, 99) < 10 else 1.0
         r["panel_rank"] = panel_score(r) * hist_factor * sticky
+        if k in LOCAL_TOP:  # 本地实测前列置顶, 按本地Mbps排序
+            r["local_mbps"] = LOCAL_TOP[k][0]
+            r["panel_rank"] = 100000 + LOCAL_TOP[k][0] * 1000
         pool.append(r)
+    # 本地前列本轮未被runner测到/源未收录也置顶(本地实测比runner可信)
+    in_pool = {f'{r["host"]}:{r["port"]}' for r in pool}
+    for k, (mbps, src) in LOCAL_TOP.items():
+        if k not in in_pool and k not in PANEL_DENY:
+            host, _, port = k.rpartition(":")
+            pool.append({"host": host, "port": port, "source": src,
+                         "probe_speed": mbps, "local_mbps": mbps,
+                         "streak": 0, "panel_rank": 100000 + mbps * 1000})
     pool.sort(key=lambda x: -x["panel_rank"])
     picked, seen, per_source, per_24 = [], set(), {}, {}
     trial_picked = [0]
@@ -664,8 +720,11 @@ def build_panel(proxy_cands, stable_picked):
     lines = []
     for r in picked:
         k = f'{r["host"]}:{r["port"]}'
-        tag = " | 稳定" if k in stable_keys else (f' | 连活{r["streak"]}轮' if r["streak"] >= 4 else "")
-        lines.append(f'{k}#反代优选-面板{tag} | 实测{r["probe_speed"]}mb/s | {r["source"]}')
+        tag = " | 稳定" if k in stable_keys else (f' | 连活{r.get("streak",0)}轮' if r.get("streak",0) >= 4 else "")
+        speed = (f'本地实测{r["local_mbps"]}mb/s' if r.get("local_mbps")
+                 else f'实测{r["probe_speed"]}mb/s')
+        kind = '本地优选-面板' if r.get('local_mbps') else '反代优选-面板'
+        lines.append(f'{k}#{kind}{tag} | {speed} | {r["source"]}')
     out = ROOT / "ip/panel.txt"
     if len(lines) < PANEL_MAX // 2 and out.exists() and out.read_text(encoding="utf-8").strip():
         print("面板榜本轮反代通过太少, 保留上一版不清空", file=sys.stderr)
@@ -1288,9 +1347,8 @@ def main():
     # 反代候选按源轮转取样实测, 避免任一源挤占候选池;
     # 联通/亚洲源排前面优先进入候选池(国内线路更可能稳)
     def src_pri(r):
-        if "联通" in r["source"]: return 0
-        if any(k in r["source"] for k in ("JP","SG","HK","KR","TW","亚洲","家宽")): return 1
-        return 2
+        if r["source"] in LOCAL_SRC_DISABLE: return 9
+        return -local_src_w(r["source"])  # 本地快源优先进候选池
     proxy.sort(key=lambda r: (src_pri(r), -len(r["sources"])))
     proxy_probed = probe_all(round_robin(proxy, 240), limit=240)
     ppicked, pseen, pper = [], set(), {}
