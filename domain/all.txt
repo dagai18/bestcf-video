@@ -9,8 +9,10 @@ www.zendesk.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 6.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 7.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
+8.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
 avido.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
+azul.com:443#视频优选 | VPS789-TOP50域名
 bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
 bluehost.com:443#视频优选 | BestCF-优选域名全量
 cd.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
@@ -65,7 +67,6 @@ linear.app:443#视频优选 | VPS789-TOP50域名
 ln.edu.hk:443#视频优选 | BestCF-优选域名全量
 m.iyf.tv:443#视频优选 | VPS789-TOP50域名
 markmonitor.com:443#视频优选 | BestCF-优选域名全量
-mfa.gov.ua:443#视频优选 | VPS789-TOP50域名
 midjourney.com:443#视频优选 | VPS789-TOP50域名
 mycareer.verizon.com:443#视频优选 | BestCF-优选域名全量
 onetrust.com:443#视频优选 | BestCF-优选域名全量
@@ -117,4 +118,3 @@ www.wto.org:443#视频优选 | BestCF-优选域名全量
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg11.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg6.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
-youxuan.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
