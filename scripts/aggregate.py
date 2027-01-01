@@ -324,15 +324,16 @@ def panel_score(r):
     tag = r["source"] + " " + (r.get("remark") or "")
     w = 1.0
     if "联通" in tag:
-        w = 1.2
+        w = 1.35
     elif any(k in tag for k in ("HK","香港","TW","台湾","MO","澳门")):
-        w = 1.15
+        w = 1.3
     elif any(k in tag for k in ("JP","日本","SG","新加坡","KR","韩国","亚洲")):
-        w = 1.1
+        w = 1.22
     elif "家宽" in tag:
         w = 1.05
     # runner速度超过约250Mbps对视频已无区别, 封顶避免单轮峰值噪声主导排名
-    return min(r.get("probe_speed") or 0, 250.0) * w
+    consensus = 1.0 + 0.05 * min(max(len(r.get("sources") or {1}) - 1, 0), 4)
+    return min(r.get("probe_speed") or 0, 250.0) * w * consensus
 
 # ---- 国内视角重排(2026-12-31晚主人反馈panel节点仍卡/多条用不了后换方法) ----
 # runner在国外, 测出的速度预测不了联通线路。改用Globalping免费API(免key,
@@ -584,6 +585,25 @@ def prev_panel_entries():
                       "prev_panel": True})
     return relay
 
+ASIAN_TAGS = ("HK","香港","TW","台湾","MO","澳门","JP","日本","SG",
+              "新加坡","KR","韩国","亚洲","联通")
+def is_asian_relay(r):
+    tag = r["source"] + " " + (r.get("remark") or "")
+    return any(k in tag for k in ASIAN_TAGS)
+
+def ensure_asian_in_top(rows, top=5, need=2):
+    """前几名尽量有亚洲中转可选(主人手动换节点时有近距离备选);
+    只把已入选的亚洲条目往前挪, 不引入未入选条目。"""
+    rows = list(rows)
+    have = sum(1 for r in rows[:top] if is_asian_relay(r))
+    idx = top
+    while have < need and idx < len(rows):
+        if is_asian_relay(rows[idx]):
+            rows.insert(top - 1, rows.pop(idx))
+            have += 1
+        idx += 1
+    return rows
+
 def build_panel(relay_cands, stable_picked):
     """全部中转IP 28条(硬配额, 不混CF优选/普通反代榜条目)。
     候选先经广东探针筛选排名: 严格层有效耗时<=1500ms, 不够时回填
@@ -664,6 +684,9 @@ def build_panel(relay_cands, stable_picked):
         ms = r.get("cn_eff") or r.get("cn_ms")  # 多轮有效耗时, 标签如实写探针级别
         return f' | {tier_label}{ms}ms' if ms else ""
     picked.sort(key=lambda x: -panel_rank_score(x[0]))  # 回填层不打乱名次
+    order = {id(r): i for i, r in enumerate(
+        ensure_asian_in_top([r for r, _ in picked]))}
+    picked.sort(key=lambda x: order[id(x[0])])
     lines = []
     for r, stable in picked:
         sp = min(r["repeat_speeds"]) if stable and r.get("repeat_speeds") else r["probe_speed"]
@@ -1146,6 +1169,13 @@ def main():
             {"type":"blob","path":"ips.csv","size":5000},
             {"type":"blob","path":"huge-proxy.txt","size":9000000}])
         assert files[0] == "proxyip/HK.txt" and "huge-proxy.txt" not in files
+        demo_asian = [{"source":"US-中转","remark":""}] * 5 + \
+                     [{"source":"万物-中转HK","remark":""},
+                      {"source":"RX-中转JP","remark":""}]
+        reordered = ensure_asian_in_top(demo_asian)
+        assert sum(1 for r in reordered[:5] if is_asian_relay(r)) == 2
+        assert panel_score({"source":"x","probe_speed":50,"sources":{"a","b","c"}}) > \
+               panel_score({"source":"x","probe_speed":50,"sources":{"a"}})
         print("self-test ok"); return
     cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     hist, auto = load_source_state()
