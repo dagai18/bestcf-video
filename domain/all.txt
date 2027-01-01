@@ -23,7 +23,6 @@ cf.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 cf78z1.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
 cfgo.timelate.com:443#视频优选 | VPS789-TOP50域名
-cfip-ct.stoeaves.us.ci:443#视频优选 | VPS789-TOP50域名
 cfsaas.080112.xyz:443#视频优选 | VPS789-TOP50域名
 cfvip.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 china.mfa.gov.ua:443#视频优选 | BestCF-优选域名全量
@@ -53,7 +52,6 @@ engage.cloudflareclient.com:443#视频优选 | BestCF-优选域名全量
 fn.130519.xyz:443#视频优选 | VPS789-TOP50域名
 for.edu.sg:443#视频优选 | BestCF-优选域名全量
 funko.com:443#视频优选 | VPS789-TOP50域名
-fw8je9.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 glassdoor.com:443#视频优选 | BestCF-优选域名全量
 greim.no:443#视频优选 | VPS789-TOP50域名
 hk.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
@@ -67,6 +65,7 @@ ln.edu.hk:443#视频优选 | BestCF-优选域名全量
 m.iyf.tv:443#视频优选 | VPS789-TOP50域名
 mail.notion.com:443#视频优选 | VPS789-TOP50域名
 markmonitor.com:443#视频优选 | BestCF-优选域名全量
+midjourney.com:443#视频优选 | VPS789-TOP50域名
 mycareer.verizon.com:443#视频优选 | BestCF-优选域名全量
 onetrust.com:443#视频优选 | BestCF-优选域名全量
 pages.dev:443#视频优选 | BestCF-优选域名全量
@@ -95,6 +94,7 @@ www.blibli.com:443#视频优选 | VPS789-TOP50域名
 www.broadcom.com:443#视频优选 | BestCF-优选域名全量
 www.carousell.sg:443#视频优选 | VPS789-TOP50域名
 www.decathlon.com:443#视频优选 | BestCF-优选域名全量
+www.deepl.com:443#视频优选 | VPS789-TOP50域名
 www.doordash.com:443#视频优选 | BestCF-优选域名全量
 www.emerson.com:443#视频优选 | BestCF-优选域名全量
 www.hongkongairport.com:443#视频优选 | BestCF-优选域名全量
