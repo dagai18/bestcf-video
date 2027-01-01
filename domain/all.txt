@@ -5,8 +5,7 @@ openai.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 serviceshub.samsclub.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.leics.police.uk:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-7.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-academy.7shifts.com:443#视频优选 | VPS789-TOP50域名
+131.youxuan.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
 azul.com:443#视频优选 | VPS789-TOP50域名
 bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
@@ -14,6 +13,7 @@ bluehost.com:443#视频优选 | BestCF-优选域名全量
 cdn.2x.nz:443#视频优选 | VPS789-TOP50域名
 cdn.jsdelivr.net:443#视频优选 | BestCF-优选域名全量
 cdnjs.com:443#视频优选 | BestCF-优选域名全量
+cdns.doon.eu.org:443#视频优选 | VPS789-TOP50域名
 cf-cname.xingpingcn.top:443#视频优选 | VPS789-TOP50域名
 cf.090227.xyz:443#视频优选 | BestCF-优选域名全量
 cf.130519.xyz:443#视频优选 | VPS789-TOP50域名
@@ -23,9 +23,9 @@ cf.877774.xyz:443#视频优选 | BestCF-优选域名全量
 cf.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 cf78z1.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
+cfgo.timelate.com:443#视频优选 | VPS789-TOP50域名
 cfip-ct.stoeaves.us.ci:443#视频优选 | VPS789-TOP50域名
 cfvip.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-china-mobile.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 china-unicom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 china.mfa.gov.ua:443#视频优选 | BestCF-优选域名全量
@@ -42,6 +42,7 @@ cmcc.877774.xyz:443#视频优选 | 移动 | BestCF-优选域名全量
 columbia.edu:443#视频优选 | BestCF-优选域名全量
 cookiebot.com:443#视频优选 | BestCF-优选域名全量
 coreweave.com:443#视频优选 | VPS789-TOP50域名
+ct.090227.xyz:443#视频优选 | VPS789-TOP50域名
 ct.877774.xyz:443#视频优选 | 电信 | BestCF-优选域名全量
 ct.cloudflare.byoip.top:443#视频优选 | 电信 | BestCF-优选域名全量
 cu.cloudflare.byoip.top:443#视频优选 | 联通 | BestCF-优选域名全量
@@ -111,6 +112,7 @@ www.speedtest.net:443#视频优选 | BestCF-优选域名全量
 www.tpg.com:443#视频优选 | BestCF-优选域名全量
 www.transunion.hk:443#视频优选 | BestCF-优选域名全量
 www.udacity.com:443#视频优选 | BestCF-优选域名全量
+www.vastnovel.com:443#视频优选 | VPS789-TOP50域名
 www.visa.cn:443#视频优选 | BestCF-优选域名全量
 www.wilshire.com:443#视频优选 | BestCF-优选域名全量
 www.wto.org:443#视频优选 | BestCF-优选域名全量
@@ -118,5 +120,3 @@ www.zendesk.com:443#视频优选 | BestCF-优选域名全量
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg11.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg6.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
-yg9.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
-yx.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
