@@ -5,11 +5,9 @@ www.shopify.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 11.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 131.youxuan.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
-2.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
 bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
 bluehost.com:443#视频优选 | BestCF-优选域名全量
-cd.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 cdn.2x.nz:443#视频优选 | VPS789-TOP50域名
 cdn.jsdelivr.net:443#视频优选 | BestCF-优选域名全量
 cdnjs.com:443#视频优选 | BestCF-优选域名全量
@@ -23,6 +21,7 @@ cf.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 cf.xreak.top:443#视频优选 | VPS789-TOP50域名
 cfgo.timelate.com:443#视频优选 | VPS789-TOP50域名
+cfplus.255520.xyz:443#视频优选 | VPS789-TOP50域名
 cfsaas.080112.xyz:443#视频优选 | VPS789-TOP50域名
 cfvip.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
@@ -68,6 +67,7 @@ nexusmods.com:443#视频优选 | BestCF-优选域名全量
 onetrust.com:443#视频优选 | BestCF-优选域名全量
 openai.com:443#视频优选 | BestCF-优选域名全量
 pages.dev:443#视频优选 | BestCF-优选域名全量
+play.mc.js.cool:443#视频优选 | VPS789-TOP50域名
 polestar.com:443#视频优选 | BestCF-优选域名全量
 prizepicks.com:443#视频优选 | VPS789-TOP50域名
 r2.dev:443#视频优选 | BestCF-优选域名全量
