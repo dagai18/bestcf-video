@@ -595,14 +595,20 @@ def ensure_asian_in_top(rows, top=5, need=2):
     """前几名尽量有亚洲中转可选(主人手动换节点时有近距离备选);
     只把已入选的亚洲条目往前挪, 不引入未入选条目。"""
     rows = list(rows)
-    have = sum(1 for r in rows[:top] if is_asian_relay(r))
-    idx = top
-    while have < need and idx < len(rows):
-        if is_asian_relay(rows[idx]):
-            rows.insert(top - 1, rows.pop(idx))
-            have += 1
-        idx += 1
-    return rows
+    if len(rows) <= top:
+        return rows
+    head, tail = rows[:top], rows[top:]
+    asian_head = [r for r in head if is_asian_relay(r)]
+    if len(asian_head) >= need:
+        return rows
+    pulled = [r for r in tail if is_asian_relay(r)][:need - len(asian_head)]
+    if not pulled:
+        return rows
+    non_asian = [r for r in head if not is_asian_relay(r)]
+    keep = non_asian[:top - need]
+    displaced = non_asian[top - need:]
+    rest = displaced + [r for r in tail if r not in pulled]
+    return keep + asian_head + pulled + rest
 
 def build_panel(relay_cands, stable_picked):
     """全部中转IP 28条(硬配额, 不混CF优选/普通反代榜条目)。
