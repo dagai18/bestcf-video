@@ -11,7 +11,6 @@ bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
 bluehost.com:443#视频优选 | BestCF-优选域名全量
 cd.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 cdn.2x.nz:443#视频优选 | VPS789-TOP50域名
-cdn.ddeed.de:443#视频优选 | VPS789-TOP50域名
 cdn.jsdelivr.net:443#视频优选 | BestCF-优选域名全量
 cdnjs.com:443#视频优选 | BestCF-优选域名全量
 cdns.doon.eu.org:443#视频优选 | VPS789-TOP50域名
@@ -101,6 +100,7 @@ www.emerson.com:443#视频优选 | BestCF-优选域名全量
 www.hongkongairport.com:443#视频优选 | BestCF-优选域名全量
 www.jimdo.com:443#视频优选 | BestCF-优选域名全量
 www.leics.police.uk:443#视频优选 | BestCF-优选域名全量
+www.mc.js.cool:443#视频优选 | VPS789-TOP50域名
 www.mfyx.cn:443#视频优选 | VPS789-TOP50域名
 www.mskcc.org:443#视频优选 | BestCF-优选域名全量
 www.nestle.com:443#视频优选 | BestCF-优选域名全量
