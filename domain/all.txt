@@ -4,8 +4,8 @@ store.ubi.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.shopify.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 11.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
+131.youxuan.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
 2.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
-academy.7shifts.com:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
 bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
 bluehost.com:443#视频优选 | BestCF-优选域名全量
@@ -19,13 +19,12 @@ cf-cname.xingpingcn.top:443#视频优选 | VPS789-TOP50域名
 cf.090227.xyz:443#视频优选 | BestCF-优选域名全量
 cf.3666888.xyz:443#视频优选 | BestCF-优选域名全量
 cf.468123.xyz:443#视频优选 | VPS789-TOP50域名
-cf.777791.xyz:443#视频优选 | VPS789-TOP50域名
-cf.877771.xyz:443#视频优选 | VPS789-TOP50域名
 cf.877774.xyz:443#视频优选 | BestCF-优选域名全量
 cf.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 cf.xreak.top:443#视频优选 | VPS789-TOP50域名
 cfgo.timelate.com:443#视频优选 | VPS789-TOP50域名
+cfsaas.080112.xyz:443#视频优选 | VPS789-TOP50域名
 cfvip.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 china-unicom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
@@ -60,7 +59,7 @@ homecare.stryker.com:443#视频优选 | BestCF-优选域名全量
 ikankeji.com:443#视频优选 | VPS789-TOP50域名
 investor.apple.com:443#视频优选 | BestCF-优选域名全量
 ipv4.list.updated.at:443#视频优选 | Joname-聚合优选
-linear.app:443#视频优选 | VPS789-TOP50域名
+kickstarter.com:443#视频优选 | VPS789-TOP50域名
 ln.edu.hk:443#视频优选 | BestCF-优选域名全量
 m.iyf.tv:443#视频优选 | VPS789-TOP50域名
 mail.notion.com:443#视频优选 | VPS789-TOP50域名
@@ -123,3 +122,4 @@ yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg12.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg13.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg6.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
+yx.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
