@@ -14,14 +14,13 @@ ip/proxy.txt 原榜(80条/实测>=4mb/s)保持不变; 另出 ip/proxy-stable.txt
 可建2节点故障转移组(主节点死了才切备用), 随名单更新自动跟随。
 面板榜(2026-12-31 晚主人反馈反代全卡后新增): edgetunnel 自定义优选最多导入
 约30个IP, 面板只填 ip/panel.txt 一条链接即可全部导入。2027-01-01主人要求
-全部中转IP: 中转IP=非CF官方段的第三方中转服务器(香港/日本/新加坡等VPS把
-443流量原样转进Cloudflare, 入口决定落地机房), 源取ym-cfip中转IP池十四源
-口径(kind=relay), 不再混CF官方优选与普通反代榜条目; cf.txt/proxy.txt等
-原榜保持不变。只收标准HTTPS端口(非常规端口在国内常被限速/干扰, runner
-测不出), 排除主人联通线路实测失败的IP, 亚洲中转加权(长途美国源runner
-快、国内未必), 再经广东探针筛选排名(见下)。
+全部反代IP(2027-01-01晚主人明确: 中转IP用不了, 全部改反代, 别搞探针):
+从反代池(kind=proxy)已实测通过者中选28条, 按25MB实测持续带宽+多轮
+连活历史+粘性排名, 不用任何国内/Globalping探针参与筛选排序, 备注不带
+探针耗时。cf.txt/proxy.txt等原榜保持不变。只收标准HTTPS端口, 排除主人
+联通线路实测失败的IP。
 自动源发现(2027-01-01主人要求GitHub自己搜新源/替换差源): 脚本每轮用
-GitHub Search API轮换关键词找新中转源, 试用限量+同门槛实测, 按历史
+GitHub Search API轮换关键词找新反代源, 试用限量+同门槛实测, 按历史
 表现转正/停用, 记账在ip/auto-sources.json与ip/source-history.json;
 发现失败只跳过, 不影响定时更新。
 速度单位修正: 旧版算的是MiB/s却标mb/s(差8.39倍), 现统一真Mbps;
@@ -309,7 +308,7 @@ def build_stable(ppicked):
     return picked
 
 
-# ---- 面板榜: 全部中转IP 28条, edgetunnel自定义优选只填这一条链接 ----
+# ---- 面板榜: 全部反代IP 28条, 无探针, edgetunnel自定义优选只填这一条链接 ----
 PANEL_MAX = 28            # edgetunnel最多导入约30个, 留余量确保全部进来
 PANEL_PORTS = {"443","8443","2053","2083","2087","2096"}  # 只收标准HTTPS端口
 # 主人联通线路2026-12-31晚实测失败/无网/极慢, 面板榜排除(原榜/稳定榜保留观察)
@@ -610,108 +609,73 @@ def ensure_asian_in_top(rows, top=5, need=2):
     rest = displaced + [r for r in tail if r not in pulled]
     return keep + asian_head + pulled + rest
 
-def build_panel(relay_cands, stable_picked):
-    """全部中转IP 28条(硬配额, 不混CF优选/普通反代榜条目)。
-    候选先经广东探针筛选排名: 严格层有效耗时<=1500ms, 不够时回填
-    测得通但慢的(<=4000ms), 再不够放宽来源/网段上限; 无探针数据或
-    本轮测不通的永不进panel。"""
-    pool = sorted(relay_cands, key=lambda x: -panel_score(x))[:GP_POOL_RELAY - 8]
-    # 上一轮中转条目/稳定榜成员若在本轮中转候选里, 给它留池位(粘性+历史);
-    # 池外条目一律不回填, 保证28条全部来自中转源(不混反代榜条目)
-    pool_keys = {f'{r["host"]}:{r["port"]}' for r in pool}
-    relay_by_key = {f'{r["host"]}:{r["port"]}': r for r in relay_cands}
-    refill_keys = [f'{r["host"]}:{r["port"]}'
-                   for r in prev_panel_entries() + (stable_picked or [])]
-    for k in refill_keys:
-        if k not in pool_keys and k in relay_by_key and len(pool) < GP_POOL_RELAY:
-            pool.append(relay_by_key[k]); pool_keys.add(k)
-    for r in sorted(relay_cands, key=lambda x: -panel_score(x)):
-        if len(pool) >= GP_POOL_RELAY:
-            break
-        k = f'{r["host"]}:{r["port"]}'
-        if k not in pool_keys:
-            pool.append(r); pool_keys.add(k)
-    prev_pos = prev_panel_positions()
-    hist_rounds = load_panel_history()
-    gp_done, tier_label = globalping_cn(pool)
-    if not tier_label:  # 本轮没测成: 用最近一轮同级历史探针数据, 标签如实沿用
-        tier_label = next((r.get("probe_tier") for r in reversed(hist_rounds)
-                           if r.get("probe_tier")), "联通探针")
-    apply_cn_history(pool, hist_rounds, tier=tier_label)
-    for r in pool:
-        r["sticky"] = sticky_bonus(prev_pos.get(f'{r["host"]}:{r["port"]}'))
-    if gp_done:  # 本轮国内结果入历史, 供下几轮多轮排名(workflow提交ip目录)
-        entries = {f'{r["host"]}:{r["port"]}': {"cn_ms": r.get("cn_ms"),
-                                                "cn_ok": r.get("cn_ok", 0)}
-                   for r in pool if "cn_ok" in r}
-        hist_rounds.append({"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                            "probe_tier": tier_label, "entries": entries})
-        (ROOT / "ip/panel-history.json").write_text(
-            json.dumps({"version": 1, "rounds": hist_rounds[-PANEL_HIST_KEEP:]},
-                       ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-    ranked = sorted(pool, key=lambda x: -panel_rank_score(x))
-    # 稳定成员只保留标签, 不再优先排前: 顺序完全由广东探针+带宽决定,
-    # 保证单选第1条就是广东视角最优
+def build_panel(proxy_cands, stable_picked):
+    """全部反代IP 28条: 反代池25MB实测通过者按持续带宽+连活历史排名。
+    不用广东/Globalping探针筛选排序(2027-01-01晚主人明确别搞探针)。"""
+    rounds = []
+    hist_path = ROOT / "ip/proxy-history.json"
+    if hist_path.exists():
+        try:
+            rounds = json.loads(hist_path.read_text(encoding="utf-8")).get("rounds", [])
+        except Exception:
+            rounds = []
     stable_keys = {f'{r["host"]}:{r["port"]}' for r in (stable_picked or [])}
+    prev_pos = prev_panel_positions()
+    pool = []
+    for r in proxy_cands:
+        k = f'{r["host"]}:{r["port"]}'
+        if r["port"] not in PANEL_PORTS or k in PANEL_DENY:
+            continue
+        if (r.get("probe_speed") or 0) < 34:
+            continue
+        streak, speeds = streak_stats(rounds, k)
+        r = dict(r, streak=streak,
+                 hist_min=min(speeds) if speeds else None)
+        # 连活越久越稳: 0轮0.6倍, 8轮起满额; 稳定榜成员(连活+两次复测)加成
+        hist_factor = 0.6 + 0.4 * min(streak, 8) / 8
+        if k in stable_keys:
+            hist_factor *= 1.3
+        sticky = sticky_bonus(prev_pos.get(k)) if prev_pos.get(k, 99) < 10 else 1.0
+        r["panel_rank"] = panel_score(r) * hist_factor * sticky
+        pool.append(r)
+    pool.sort(key=lambda x: -x["panel_rank"])
     picked, seen, per_source, per_24 = [], set(), {}, {}
     trial_picked = [0]
-    def try_add(r, cap_source, cap_24):
-        k = f'{r["host"]}:{r["port"]}'
-        if k in seen or k in PANEL_DENY or r["port"] not in PANEL_PORTS:
-            return
-        if r.get("src_status") == "trial" and trial_picked[0] >= TRIAL_PANEL_CAP:
-            return  # 试用源限量进panel, 不挤占正式源名额
-        net24 = ".".join(r["host"].split(".")[:3]) if IPV4.match(r["host"]) else r["host"]
-        if per_source.get(r["source"],0) >= cap_source or per_24.get(net24,0) >= cap_24:
-            return
-        seen.add(k); picked.append((r, k in stable_keys))
-        if r.get("src_status") == "trial":
-            trial_picked[0] += 1
-        per_source[r["source"]] = per_source.get(r["source"],0)+1
-        per_24[net24] = per_24.get(net24,0)+1
-    # 三层回填, 全部要求有广东探针数据且测得通(本轮测不通直接排除,
-    # 无探针数据不进panel): 严格<=1500ms -> 同耗时放宽多样性上限 ->
-    # 测通但慢<=4000ms(先放宽上限再放宽耗时, 尽量28条都在严格层)
-    for max_ms, cap_source, cap_24 in ((GP_MAX_MS, 3, 2),
-                                       (GP_MAX_MS, 6, 4),
-                                       (GP_BACKFILL_MS, 6, 4)):
-        for r in ranked:
-            if len(picked) >= PANEL_MAX: break
-            eff = r.get("cn_eff") or r.get("cn_ms")
-            if not eff or eff > max_ms or r.get("cn_ok", 1) == 0:
+    for cap_source, cap_24 in ((3, 2), (6, 4), (28, 28)):
+        for r in pool:
+            if len(picked) >= PANEL_MAX:
+                break
+            k = f'{r["host"]}:{r["port"]}'
+            if k in seen:
                 continue
-            try_add(r, cap_source, cap_24)
+            if r.get("src_status") == "trial" and trial_picked[0] >= TRIAL_PANEL_CAP:
+                continue
+            net24 = ".".join(r["host"].split(".")[:3]) if IPV4.match(r["host"]) else r["host"]
+            if per_source.get(r["source"], 0) >= cap_source or per_24.get(net24, 0) >= cap_24:
+                continue
+            seen.add(k); picked.append(r)
+            if r.get("src_status") == "trial":
+                trial_picked[0] += 1
+            per_source[r["source"]] = per_source.get(r["source"], 0) + 1
+            per_24[net24] = per_24.get(net24, 0) + 1
         if len(picked) >= PANEL_MAX:
             break
-    if len(picked) < PANEL_MAX:
-        print(f"面板榜中转配额不足: {len(picked)}/{PANEL_MAX}"
-              f"({tier_label}测通条目不够, 不用无探针条目凑数)", file=sys.stderr)
-    def cn_tag(r):
-        ms = r.get("cn_eff") or r.get("cn_ms")  # 多轮有效耗时, 标签如实写探针级别
-        return f' | {tier_label}{ms}ms' if ms else ""
-    picked.sort(key=lambda x: -panel_rank_score(x[0]))  # 回填层不打乱名次
-    order = {id(r): i for i, r in enumerate(
-        ensure_asian_in_top([r for r, _ in picked]))}
-    picked.sort(key=lambda x: order[id(x[0])])
+    picked.sort(key=lambda x: -x["panel_rank"])
     lines = []
-    for r, stable in picked:
-        sp = min(r["repeat_speeds"]) if stable and r.get("repeat_speeds") else r["probe_speed"]
-        tag = " | 稳定" if stable else ""
-        lines.append(f'{r["host"]}:{r["port"]}#中转优选-面板{tag} | 实测{sp}mb/s{cn_tag(r)} | {r["source"]}')
+    for r in picked:
+        k = f'{r["host"]}:{r["port"]}'
+        tag = " | 稳定" if k in stable_keys else (f' | 连活{r["streak"]}轮' if r["streak"] >= 4 else "")
+        lines.append(f'{k}#反代优选-面板{tag} | 实测{r["probe_speed"]}mb/s | {r["source"]}')
     out = ROOT / "ip/panel.txt"
     if len(lines) < PANEL_MAX // 2 and out.exists() and out.read_text(encoding="utf-8").strip():
-        print("面板榜本轮探针通过太少, 保留上一版不清空", file=sys.stderr)
+        print("面板榜本轮反代通过太少, 保留上一版不清空", file=sys.stderr)
         return []
     out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
-    vals = [r.get("cn_eff") or r.get("cn_ms") for r, _ in picked]
-    vals = [v for v in vals if v]
-    rng = f"{min(vals)}-{max(vals)}ms" if vals else "无"
     srcs = {}
-    for r, _ in picked:
+    for r in picked:
         srcs[r["source"]] = srcs.get(r["source"], 0) + 1
-    print(f"面板榜完成: {len(lines)} 条全中转 {tier_label}{rng} "
-          f"来源{srcs} -> ip/panel.txt")
-    return [r for r, _ in picked]
+    print(f"面板榜完成: {len(lines)} 条全反代(无探针) 来源{srcs} -> ip/panel.txt")
+    return picked
 
 # ---- 自动发现/淘汰中转源(2027-01-01主人要求: GitHub自己搜新源加进来、
 # 替换不好的源, 全程在Actions里跑, 不靠人工找源) ----
@@ -1023,7 +987,7 @@ def discover_trial_sources(hist, auto, known_urls, known_repos,
                 name = f"auto-{stem}"
                 if name in auto_names:
                     name = f"{name}-{hashlib.md5(raw_url.encode()).hexdigest()[:6]}"
-                parsed = parse(blob.decode("utf-8", "ignore"), name, "relay")
+                parsed = parse(blob.decode("utf-8", "ignore"), name, "proxy")
                 ip_parsed = [r for r in parsed if r.get("is_ip")]
                 valid = validate_relay_rows(parsed, nets)
                 if len(valid) < 20:
@@ -1198,7 +1162,7 @@ def main():
     fetch_list = [dict(s, origin="manual",
                        src_status="manual" if s.get("kind") == "relay" else "")
                   for s in cfg["sources"]]
-    fetch_list += [dict(s, kind="relay", origin="auto",
+    fetch_list += [dict(s, kind="proxy", origin="auto",
                         src_status=s.get("status", "trial"))
                    for s in auto["sources"] if s.get("status") in ("trial", "promoted")]
     rows, ok = [], 0
@@ -1346,42 +1310,8 @@ def main():
     else:
         print("反代榜本轮无通过者, 保留上一版", file=sys.stderr)
     stable_picked = build_stable(ppicked)
-    # 面板榜全部中转IP: 中转源按源轮转取样实测(亚洲中转源优先进池),
-    # 与反代池重叠的条目复用同轮探针缓存, 不重复下载
-    relay = sorted(dedupe(relay_rows), key=sort_key)
-    relay.sort(key=lambda r: (src_pri(r), -len(r["sources"])))
-    status_of = {}
-    for s in fetch_list:
-        if s.get("kind") == "relay":
-            status_of[s["name"]] = s.get("src_status", "manual")
-    for s in auto["sources"]:
-        status_of[s["name"]] = s.get("status", "trial")
-    def relay_cap(src):
-        status = status_of.get(src, "manual")
-        if status == "trial":
-            return 6
-        if status == "promoted":
-            return 12
-        st = hist["sources"].get(src, {})
-        if st.get("rounds", 0) >= 12 and st.get("probed", 0) >= 30 \
-                and _pass_rate(st) < 0.10:
-            return 6  # 手工源长期垫底只降权(候选减半), 不移除
-        return 16
-    relay_pool = capped_sample(relay, 200, relay_cap, TRIAL_PROBE_BUDGET)
-    relay_probed = probe_all(relay_pool, limit=len(relay_pool))
-    for r in relay_pool:  # 源质量记账: 实测候选数/通过数按来源归属
-        st = hist["sources"].get(r["source"])
-        if st is not None:
-            st["probed"] += 1
-            if r.get("probe_ok"):
-                st["probe_pass"] += 1
-    relay_cands = [r for r in relay_probed
-                   if r["port"] in PANEL_PORTS
-                   and f'{r["host"]}:{r["port"]}' not in PANEL_DENY]
-    relay_cands.sort(key=lambda x: -panel_score(x))
-    print(f"中转候选池: 源条目{len(relay)} 实测通过{len(relay_probed)} "
-          f"标准端口{len(relay_cands)}")
-    panel_picked = build_panel(relay_cands, stable_picked) or []
+    # 面板榜全部反代IP: 直接用反代池本轮25MB实测通过者, 无探针筛选排序
+    panel_picked = build_panel(proxy_probed, stable_picked) or []
     for r in panel_picked:
         st = hist["sources"].get(r["source"])
         if st is not None:
