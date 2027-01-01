@@ -346,7 +346,8 @@ LOCAL_TOP = {  # ip:port -> (本地持续Mbps, 源)
 LOCAL_SRC_W = {  # 本地快源加权 / 慢源降权(美国类本地普遍1-2Mbps)
     "天诚2-反代": 3.0, "Cdngogo-反代": 2.5, "Romaluo-混合池": 2.5,
     "GuardSkill-反代精选": 2.0, "Mia-反代": 2.0, "sdfiuhwieuh-地区精选": 2.0,
-    "burylove-亚洲反代": 1.8, "Bigshark-反代": 1.6, "LZ-联通反代": 1.5,
+    "burylove-亚洲反代": 1.8, "LuoLi-洛璃亚洲": 1.8,
+    "duduskying-HK反代": 1.8, "duduskying-JP反代": 1.8, "duduskying-SG反代": 1.8, "duduskying-TW反代": 1.8, "Joname-聚合优选": 1.2, "Bigshark-反代": 1.6, "LZ-联通反代": 1.5,
     "天诚-反代": 1.3, "Wwuyi123-反代": 1.2,
     "wshdliu-美国住宅": 0.2, "LeilaoMi-美国精选": 0.2, "KafeMars-美国反代": 0.25,
     "千启-SG反代": 0.5, "辣子鸡-反代": 0.5, "S5公益-反代": 0.5,
