@@ -17,7 +17,7 @@
 | 文件 | 用途 |
 |---|---|
 | `ip/video.txt` | 带宽优先 Top 30，直接填到订阅的优选 IP 处 |
-| `ip/panel.txt` | **面板榜（edgetunnel 自定义优选只填这一条）**：反代+纯CF混排 28 条，面板能全部导入；候选先经 Globalping 国内联通探针实测重排（国内测不通/超慢淘汰，备注带联通探针耗时），交替排列方便单选对比 |
+| `ip/panel.txt` | **面板榜（edgetunnel 自定义优选只填这一条）**：全部中转IP 28 条（非CF官方段的第三方中转服务器，借道把流量转进CF；源取ym-cfip中转IP池十四源口径），面板能全部导入；候选先经25MB长下载实测持续带宽，再经 Globalping 广东探针实测筛选重排（测不通/超慢淘汰，备注带广东探针耗时），单选第1条播长视频 |
 | `ip/proxy.txt` | 反代榜 80 条，实测 ≥34Mbps（候选池，勿与 cf.txt 同填面板，会互相挤占导入名额） |
 | `ip/proxy-stable.txt` | **稳定反代榜（单选长视频用这个）**：连续 ≥8 轮存活 + 两次严格复测完整下满 25MB 才入选，按最差成绩排名，宁缺毋滥 |
 | `ip/proxy-history.json` | 稳定榜的轮次历史（自动维护，勿手动改） |
@@ -57,5 +57,5 @@ python scripts\local_speedtest.py --input ip\all.txt --top 30 --out ip\video-loc
 - 稳定榜备注格式：前 2 名 `反代优选-稳定-前2 | 实测Xmb/s | 连活N轮 | 复测2/2 | 最低Ymb/s | 来源`，第 3 名起无 `-前2` 标记；实测 X 是两次严格复测的较差一次，最低 Y 是历史各轮与复测的最差值；原有 `实测...mb/s` 正则过滤仍可用。
 - 入选门槛：连续 ≥8 轮出现在反代榜、历史最低 ≥42Mbps、历史中位 ≥55Mbps、本轮两次严格复测都完整下满 25MB 且每次 ≥42Mbps。达不到就少列甚至不列，不凑数。
 - 速度单位：2026-12-31 晚修正为真 Mbps（旧版是 MiB/s 误标 mb/s，差 8.39 倍，旧数字乘 8.39 才是 Mbps）。探针改为必须完整下满 25MB 才算通过，提前断开直接淘汰。
-- 面板榜怎么用：edgetunnel 自定义优选**只填一行** `https://raw.githubusercontent.com/dagai18/bestcf-video/main/ip/panel.txt`，不要再加 cf.txt/proxy.txt（面板最多导入约 30 个，两份同填会互相挤掉）。单选备注里实测最高的反代和 CF 各播同一视频，看播放器连接速度哪个高用哪个。
+- 面板榜怎么用：edgetunnel 自定义优选**只填一行** `https://raw.githubusercontent.com/dagai18/bestcf-video/main/ip/panel.txt`，不要再加 cf.txt/proxy.txt（面板最多导入约 30 个，两份同填会互相挤掉）。2027-01-01 起面板榜全部中转IP（28 条），单选第 1 条播长视频，卡了换第 2 条，不要用策略组。
 - 稳定榜在 GitHub runner 上测，只能证明节点本身连续多轮能完整传输；**在你家联通线路上是否不卡，最终以你实际播放为准**。

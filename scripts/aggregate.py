@@ -13,10 +13,13 @@ ip/proxy.txt 原榜(80条/实测>=4mb/s)保持不变; 另出 ip/proxy-stable.txt
 稳定榜前2名备注带"-前2"标记: 策略组别名正则过滤填"前2"即只选当前前2名,
 可建2节点故障转移组(主节点死了才切备用), 随名单更新自动跟随。
 面板榜(2026-12-31 晚主人反馈反代全卡后新增): edgetunnel 自定义优选最多导入
-约30个IP, cf.txt(28条)+proxy.txt(80条)同填时反代只进来前2条被挤掉。故另出
-ip/panel.txt 反代+纯CF混排28条(各占一半名额,交替排列), 面板只填这一条链接即可全部导入。只收标准
-HTTPS端口(非常规端口在国内常被限速/干扰, runner测不出), 排除主人联通线路
-当晚实测失败的IP, 联通/亚洲源加权(长途美国住宅源runner快、国内未必)。
+约30个IP, 面板只填 ip/panel.txt 一条链接即可全部导入。2027-01-01主人要求
+全部中转IP: 中转IP=非CF官方段的第三方中转服务器(香港/日本/新加坡等VPS把
+443流量原样转进Cloudflare, 入口决定落地机房), 源取ym-cfip中转IP池十四源
+口径(kind=relay), 不再混CF官方优选与普通反代榜条目; cf.txt/proxy.txt等
+原榜保持不变。只收标准HTTPS端口(非常规端口在国内常被限速/干扰, runner
+测不出), 排除主人联通线路实测失败的IP, 亚洲中转加权(长途美国源runner
+快、国内未必), 再经广东探针筛选排名(见下)。
 速度单位修正: 旧版算的是MiB/s却标mb/s(差8.39倍), 现统一真Mbps;
 历史文件version<2时自动换算。探针必须完整下满25MB正文才算通过
 (旧版下到100KB就算过, 提前断开的反而显得快)。
@@ -166,9 +169,16 @@ def _download(host, port, timeout=20):
     except Exception:
         return None
 
+PROBE_CACHE = {}  # 同轮内同一host:port只测一次(反代/中转池多有重叠,
+                  # 重测既浪费时间又触发speed.cloudflare.com限流)
+
 def probe(r):
     """实测: 必须完整下满25MB(或超时但已持续下载>=8MB, 按实际速度排名靠后),
     提前断开直接淘汰。速度为真Mbps(正文字节*8/首字节后耗时)。"""
+    key = f'{r["host"]}:{r["port"]}'
+    if key in PROBE_CACHE:
+        r.update(PROBE_CACHE[key]); r["probed"] = True
+        return r
     res=_download(r["host"], r["port"])
     r["probed"]=True
     if res and (res[3] or res[0]>=8000000):
@@ -178,6 +188,9 @@ def probe(r):
         r["probe_ms"]=conn_ms
     else:
         r["probe_ok"]=False; r["probe_speed"]=None; r["probe_ms"]=None
+    PROBE_CACHE[key] = {"probe_ok": r["probe_ok"],
+                        "probe_speed": r["probe_speed"],
+                        "probe_ms": r["probe_ms"]}
     return r
 
 def probe_all(rows, limit=80):
@@ -292,7 +305,7 @@ def build_stable(ppicked):
     return picked
 
 
-# ---- 面板榜: 反代+纯CF混排28条, edgetunnel自定义优选只填这一条链接 ----
+# ---- 面板榜: 全部中转IP 28条, edgetunnel自定义优选只填这一条链接 ----
 PANEL_MAX = 28            # edgetunnel最多导入约30个, 留余量确保全部进来
 PANEL_PORTS = {"443","8443","2053","2083","2087","2096"}  # 只收标准HTTPS端口
 # 主人联通线路2026-12-31晚实测失败/无网/极慢, 面板榜排除(原榜/稳定榜保留观察)
@@ -300,14 +313,19 @@ PANEL_DENY = {"64.49.28.173:443", "129.146.46.164:443",
               "141.98.198.177:443", "107.149.184.240:8443"}
 
 def panel_score(r):
-    # 联通源/亚洲源在国内线路通常比长途美国源更稳, runner速度打折加权
+    # 亚洲中转(港台日新韩)在国内线路通常比长途美国中转更稳, runner速度
+    # 打折加权; 地区看源名与备注标注(来源标注, 最终由广东探针实测裁决)
+    tag = r["source"] + " " + (r.get("remark") or "")
     w = 1.0
-    if "联通" in r["source"]:
+    if "联通" in tag:
         w = 1.6
-    elif any(k in r["source"] for k in ("JP","SG","HK","KR","TW","亚洲","家宽")):
-        w = 1.3
+    elif any(k in tag for k in ("HK","香港","TW","台湾","MO","澳门")):
+        w = 1.5
+    elif any(k in tag for k in ("JP","日本","SG","新加坡","KR","韩国","亚洲")):
+        w = 1.35
+    elif "家宽" in tag:
+        w = 1.15
     # runner速度超过约250Mbps对视频已无区别, 封顶避免单轮峰值噪声主导排名
-    # (CF条目runner常测出1000+Mbps, 与国内实际播放无关)
     return min(r.get("probe_speed") or 0, 250.0) * w
 
 # ---- 国内视角重排(2026-12-31晚主人反馈panel节点仍卡/多条用不了后换方法) ----
@@ -316,11 +334,10 @@ def panel_score(r):
 # eyeball)探针向候选IP发HTTPS请求(Host=speed.cloudflare.com, /robots.txt
 # 免认证允许), 取TCP+TLS+首字节总耗时中位数。国内测不通/总耗时过高=
 # 线路丢包或绕路, 直接淘汰或大幅降权, 再叠加runner持续带宽排名。
-# 候选池反代/CF各30条 x 2探针=120 tests/轮, 每小时2轮=240<250限额;
-# 同一IP限额被占时自动降为1探针或跳过(回退旧排名), 不阻塞出榜。
-GP_POOL_PROXY = 26        # 反代池(含稳定榜/上一轮回填)上限
-GP_POOL_CF = 30           # CF池上限, CF国内淘汰率更高需更大候选池保14配额
-GP_MAX_CANDS = 56         # (26+30)候选x2探针x2轮/小时=224<250限额, 留余量
+# 中转候选池56条 x 2探针=112 tests/轮, 每小时2轮=224<250限额;
+# 同一IP限额被占时自动降为1探针或跳过(回退历史探针数据), 不阻塞出榜。
+GP_POOL_RELAY = 56        # 中转池(含稳定榜/上一轮回填)上限, 选28条
+GP_MAX_CANDS = 56         # 56候选x2探针x2轮/小时=224<250限额, 留余量
 GP_PROBES = 2
 GP_MAX_MS = 1500     # 国内探针有效耗时超过此值视为线路差, 严格层淘汰
 GP_BACKFILL_MS = 4000  # 回填层上限: 测得通但慢可回填, 测不通/无探针数据永不进panel
@@ -537,128 +554,112 @@ def globalping_cn(cands):
     return done, tier_label
 
 def prev_panel_entries():
-    """上一轮panel条目解析回候选(回填用): 带上轮实测速度/来源,
-    本轮仍要过国内探针关, 不是免测入榜。返回(反代列表, CF列表)。"""
+    """上一轮panel中转条目解析回候选(回填用): 带上轮实测速度/来源,
+    本轮仍要过广东探针关, 不是免测入榜。旧版CF优选条目不再回填
+    (2027-01-01起panel全部中转IP); 旧反代条目同属第三方中转服务器,
+    保留回填资格但要与中转池候选同场竞争。"""
     path = ROOT / "ip/panel.txt"
-    proxy, cf = [], []
+    relay = []
     if not path.exists():
-        return proxy, cf
+        return relay
     for line in path.read_text(encoding="utf-8").splitlines():
         if "#" not in line:
             continue
         key, remark = line.split("#", 1)
+        if remark.startswith("CF优选"):
+            continue
         host, _, port = key.strip().rpartition(":")
         m = re.search(r"实测([\d.]+)mb/s", remark)
         if not host or not m:
             continue
-        r = {"host": host, "port": port or "443",
-             "probe_speed": float(m.group(1)),
-             "source": remark.rsplit("|", 1)[-1].strip(), "prev_panel": True}
-        (cf if remark.startswith("CF优选") else proxy).append(r)
-    return proxy, cf
+        relay.append({"host": host, "port": port or "443",
+                      "probe_speed": float(m.group(1)),
+                      "source": remark.rsplit("|", 1)[-1].strip(),
+                      "prev_panel": True})
+    return relay
 
-def build_panel(ppicked, stable_picked, cf_picked):
-    """反代与纯CF各14条交替排列(硬配额, 一类不够不许另一类占位)。
-    两边都先经国内探针(广东优先)筛选排名: 严格层有效耗时<=1500ms,
-    不够时回填测得通但慢的(<=4000ms), 再不够放宽来源/网段上限;
-    无探针数据或本轮测不通的永不进panel。"""
-    prev_proxy, prev_cf = prev_panel_entries()
-    proxy_pool = sorted(ppicked, key=lambda x: -panel_score(x))[:GP_POOL_PROXY - 4]
-    # 稳定榜成员与上一轮反代若不在池内也纳入国内实测(回填+粘性)
-    pool_keys = {f'{r["host"]}:{r["port"]}' for r in proxy_pool}
-    for r in (stable_picked or []) + prev_proxy:
+def build_panel(relay_cands, stable_picked):
+    """全部中转IP 28条(硬配额, 不混CF优选/普通反代榜条目)。
+    候选先经广东探针筛选排名: 严格层有效耗时<=1500ms, 不够时回填
+    测得通但慢的(<=4000ms), 再不够放宽来源/网段上限; 无探针数据或
+    本轮测不通的永不进panel。"""
+    pool = sorted(relay_cands, key=lambda x: -panel_score(x))[:GP_POOL_RELAY - 8]
+    # 稳定榜成员与上一轮中转条目若不在池内也纳入广东实测(回填+粘性)
+    pool_keys = {f'{r["host"]}:{r["port"]}' for r in pool}
+    for r in (stable_picked or []) + prev_panel_entries():
         k = f'{r["host"]}:{r["port"]}'
-        if k not in pool_keys and len(proxy_pool) < GP_POOL_PROXY:
-            proxy_pool.append(r); pool_keys.add(k)
-    cf_pool = sorted(cf_picked or [], key=lambda x: -panel_score(x))[:GP_POOL_CF - 4]
-    cf_keys = {f'{r["host"]}:{r["port"]}' for r in cf_pool}
-    for r in prev_cf:
-        k = f'{r["host"]}:{r["port"]}'
-        if k not in cf_keys and len(cf_pool) < GP_POOL_CF:
-            cf_pool.append(r); cf_keys.add(k)
+        if k not in pool_keys and len(pool) < GP_POOL_RELAY:
+            pool.append(r); pool_keys.add(k)
     prev_pos = prev_panel_positions()
     hist_rounds = load_panel_history()
-    # 候选交错送测: 建测中途失败/限额截断时两边均匀受影响, 不饿死一侧
-    interleaved = [r for pair in zip(proxy_pool, cf_pool) for r in pair]
-    interleaved += proxy_pool[len(cf_pool):] + cf_pool[len(proxy_pool):]
-    gp_done, tier_label = globalping_cn(interleaved)
+    gp_done, tier_label = globalping_cn(pool)
     if not tier_label:  # 本轮没测成: 用最近一轮同级历史探针数据, 标签如实沿用
         tier_label = next((r.get("probe_tier") for r in reversed(hist_rounds)
                            if r.get("probe_tier")), "联通探针")
-    apply_cn_history(proxy_pool + cf_pool, hist_rounds, tier=tier_label)
-    for r in proxy_pool + cf_pool:
+    apply_cn_history(pool, hist_rounds, tier=tier_label)
+    for r in pool:
         r["sticky"] = sticky_bonus(prev_pos.get(f'{r["host"]}:{r["port"]}'))
     if gp_done:  # 本轮国内结果入历史, 供下几轮多轮排名(workflow提交ip目录)
         entries = {f'{r["host"]}:{r["port"]}': {"cn_ms": r.get("cn_ms"),
                                                 "cn_ok": r.get("cn_ok", 0)}
-                   for r in proxy_pool + cf_pool if "cn_ok" in r}
+                   for r in pool if "cn_ok" in r}
         hist_rounds.append({"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                             "probe_tier": tier_label, "entries": entries})
         (ROOT / "ip/panel-history.json").write_text(
             json.dumps({"version": 1, "rounds": hist_rounds[-PANEL_HIST_KEEP:]},
                        ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-    def rank(cands):
-        return sorted(cands, key=lambda x: -panel_rank_score(x))
-    def collect(cands, quota, stable_keys=frozenset()):
-        picked, seen, per_source, per_24 = [], set(), {}, {}
-        def try_add(r, cap_source, cap_24):
-            k = f'{r["host"]}:{r["port"]}'
-            if k in seen or k in PANEL_DENY or r["port"] not in PANEL_PORTS:
-                return
-            net24 = ".".join(r["host"].split(".")[:3]) if IPV4.match(r["host"]) else r["host"]
-            if per_source.get(r["source"],0) >= cap_source or per_24.get(net24,0) >= cap_24:
-                return
-            seen.add(k); picked.append((r, k in stable_keys))
-            per_source[r["source"]] = per_source.get(r["source"],0)+1
-            per_24[net24] = per_24.get(net24,0)+1
-        # 三层回填, 全部要求有国内探针数据且测得通(本轮测不通直接排除,
-        # 无探针数据不进panel): 严格<=1500ms -> 测通但慢<=4000ms -> 放宽多样性上限
-        for max_ms, cap_source, cap_24 in ((GP_MAX_MS, 3, 2),
-                                           (GP_BACKFILL_MS, 3, 2),
-                                           (GP_BACKFILL_MS, 6, 4)):
-            for r in cands:
-                if len(picked) >= quota: break
-                eff = r.get("cn_eff") or r.get("cn_ms")
-                if not eff or eff > max_ms or r.get("cn_ok", 1) == 0:
-                    continue
-                try_add(r, cap_source, cap_24)
-            if len(picked) >= quota:
-                break
-        return picked
-    half = PANEL_MAX // 2
-    # 稳定成员只保留标签, 不再优先排前: 顺序完全由国内探针+带宽决定,
-    # 保证单选第1条就是国内视角最优
+    ranked = sorted(pool, key=lambda x: -panel_rank_score(x))
+    # 稳定成员只保留标签, 不再优先排前: 顺序完全由广东探针+带宽决定,
+    # 保证单选第1条就是广东视角最优
     stable_keys = {f'{r["host"]}:{r["port"]}' for r in (stable_picked or [])}
-    proxy_picked = collect(rank(proxy_pool), half, stable_keys=stable_keys)
-    cf_sel = collect(rank(cf_pool), half)
-    if len(proxy_picked) < half or len(cf_sel) < half:
-        print(f"面板榜配额不足: 反代{len(proxy_picked)}/{half} CF{len(cf_sel)}/{half}"
+    picked, seen, per_source, per_24 = [], set(), {}, {}
+    def try_add(r, cap_source, cap_24):
+        k = f'{r["host"]}:{r["port"]}'
+        if k in seen or k in PANEL_DENY or r["port"] not in PANEL_PORTS:
+            return
+        net24 = ".".join(r["host"].split(".")[:3]) if IPV4.match(r["host"]) else r["host"]
+        if per_source.get(r["source"],0) >= cap_source or per_24.get(net24,0) >= cap_24:
+            return
+        seen.add(k); picked.append((r, k in stable_keys))
+        per_source[r["source"]] = per_source.get(r["source"],0)+1
+        per_24[net24] = per_24.get(net24,0)+1
+    # 三层回填, 全部要求有广东探针数据且测得通(本轮测不通直接排除,
+    # 无探针数据不进panel): 严格<=1500ms -> 测通但慢<=4000ms -> 放宽多样性上限
+    for max_ms, cap_source, cap_24 in ((GP_MAX_MS, 3, 2),
+                                       (GP_BACKFILL_MS, 3, 2),
+                                       (GP_BACKFILL_MS, 6, 4)):
+        for r in ranked:
+            if len(picked) >= PANEL_MAX: break
+            eff = r.get("cn_eff") or r.get("cn_ms")
+            if not eff or eff > max_ms or r.get("cn_ok", 1) == 0:
+                continue
+            try_add(r, cap_source, cap_24)
+        if len(picked) >= PANEL_MAX:
+            break
+    if len(picked) < PANEL_MAX:
+        print(f"面板榜中转配额不足: {len(picked)}/{PANEL_MAX}"
               f"({tier_label}测通条目不够, 不用无探针条目凑数)", file=sys.stderr)
     def cn_tag(r):
         ms = r.get("cn_eff") or r.get("cn_ms")  # 多轮有效耗时, 标签如实写探针级别
         return f' | {tier_label}{ms}ms' if ms else ""
     lines = []
-    for i in range(max(len(proxy_picked), len(cf_sel))):
-        if i < len(proxy_picked):
-            r, stable = proxy_picked[i]
-            sp = min(r["repeat_speeds"]) if stable and r.get("repeat_speeds") else r["probe_speed"]
-            tag = " | 稳定" if stable else ""
-            lines.append(f'{r["host"]}:{r["port"]}#反代优选-面板{tag} | 实测{sp}mb/s{cn_tag(r)} | {r["source"]}')
-        if i < len(cf_sel):
-            r, _ = cf_sel[i]
-            lines.append(f'{r["host"]}:{r["port"]}#CF优选-面板 | 实测{r["probe_speed"]}mb/s{cn_tag(r)} | {r["source"]}')
-    lines = lines[:PANEL_MAX]
+    for r, stable in picked:
+        sp = min(r["repeat_speeds"]) if stable and r.get("repeat_speeds") else r["probe_speed"]
+        tag = " | 稳定" if stable else ""
+        lines.append(f'{r["host"]}:{r["port"]}#中转优选-面板{tag} | 实测{sp}mb/s{cn_tag(r)} | {r["source"]}')
     out = ROOT / "ip/panel.txt"
     if len(lines) < PANEL_MAX // 2 and out.exists() and out.read_text(encoding="utf-8").strip():
         print("面板榜本轮探针通过太少, 保留上一版不清空", file=sys.stderr)
         return
     out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
-    def cn_range(sel):
-        vals = [r.get("cn_eff") or r.get("cn_ms") for r, _ in sel]
-        vals = [v for v in vals if v]
-        return f"{min(vals)}-{max(vals)}ms" if vals else "无"
-    print(f"面板榜完成: {len(lines)} 条(反代{len(proxy_picked)}/CF{len(cf_sel)}) "
-          f"{tier_label} 反代{cn_range(proxy_picked)} CF{cn_range(cf_sel)} -> ip/panel.txt")
+    vals = [r.get("cn_eff") or r.get("cn_ms") for r, _ in picked]
+    vals = [v for v in vals if v]
+    rng = f"{min(vals)}-{max(vals)}ms" if vals else "无"
+    srcs = {}
+    for r, _ in picked:
+        srcs[r["source"]] = srcs.get(r["source"], 0) + 1
+    print(f"面板榜完成: {len(lines)} 条全中转 {tier_label}{rng} "
+          f"来源{srcs} -> ip/panel.txt")
 
 def main():
     if "--self-test" in sys.argv:
@@ -681,10 +682,13 @@ def main():
         assert "反代优选-稳定-前2 | 实测21.3mb/s" in stable_line(demo, 0)
         assert "前2" in stable_line(demo, 1) and "前2" not in stable_line(demo, 2)
         assert panel_score({"source":"LZ-联通反代","probe_speed":50}) > panel_score({"source":"x-美国","probe_speed":50})
+        # 中转地区加权: 港台 > 日新韩 > 长途美国; 备注里的地区标注也算
+        assert panel_score({"source":"万物-中转HK","probe_speed":50}) > panel_score({"source":"RX-中转JP","probe_speed":50}) > panel_score({"source":"LeilaoMi-中转US","probe_speed":50})
+        assert panel_score({"source":"CM-中转打包","remark":"香港","probe_speed":50}) > panel_score({"source":"CM-中转打包","remark":"美国","probe_speed":50})
         assert "64.49.28.173:443" in PANEL_DENY and PANEL_MAX <= 30
         assert gp_factor(550) == 1.0 and gp_factor(1100) < 0.4 and gp_factor(300) > 1.5
         assert GP_MAX_CANDS * GP_PROBES * 2 <= 250  # 每小时2轮不超Globalping免key限额
-        assert GP_POOL_PROXY + GP_POOL_CF <= GP_MAX_CANDS
+        assert GP_POOL_RELAY <= GP_MAX_CANDS and PANEL_MAX == 28  # 全中转28条
         tiers = gp_tiers(2)
         assert [t[0] for t in tiers] == ["广东联通探针", "广东探针",
                                          "华南联通探针", "全国联通探针"]
@@ -713,7 +717,10 @@ def main():
         print("全部数据源失败, 保留旧文件", file=sys.stderr); sys.exit(1)
     nets = cf_networks()
     proxy_rows = [r for r in rows if r.get("kind") == "proxy" and not (r["is_ip"] and any(ipaddress.ip_address(r["host"]) in n for n in nets))]
-    rows = [r for r in rows if r.get("kind") != "proxy"]
+    # 中转IP必须是第三方中转服务器: 非CF官方段才算, 混入官方段的丢弃
+    relay_rows = [r for r in rows if r.get("kind") == "relay" and r["is_ip"]
+                  and not any(ipaddress.ip_address(r["host"]) in n for n in nets)]
+    rows = [r for r in rows if r.get("kind") not in ("proxy", "relay")]
     before = len(rows)
     rows = [r for r in rows if not r["is_ip"] or
             any(ipaddress.ip_address(r["host"]) in n for n in nets)]
@@ -791,7 +798,18 @@ def main():
     else:
         print("反代榜本轮无通过者, 保留上一版", file=sys.stderr)
     stable_picked = build_stable(ppicked)
-    build_panel(ppicked, stable_picked, cfonly)
+    # 面板榜全部中转IP: 中转源按源轮转取样实测(亚洲中转源优先进池),
+    # 与反代池重叠的条目复用同轮探针缓存, 不重复下载
+    relay = sorted(dedupe(relay_rows), key=sort_key)
+    relay.sort(key=lambda r: (src_pri(r), -len(r["sources"])))
+    relay_probed = probe_all(round_robin(relay, 200), limit=200)
+    relay_cands = [r for r in relay_probed
+                   if r["port"] in PANEL_PORTS
+                   and f'{r["host"]}:{r["port"]}' not in PANEL_DENY]
+    relay_cands.sort(key=lambda x: -panel_score(x))
+    print(f"中转候选池: 源条目{len(relay)} 实测通过{len(relay_probed)} "
+          f"标准端口{len(relay_cands)}")
+    build_panel(relay_cands, stable_picked)
     (ROOT / "domain/all.txt").write_text("\n".join(map(fmt, domains)) + "\n", encoding="utf-8")
     print(f"完成: IP {len(ips)} / 域名 {len(domains)} / video Top {len(picked)}")
 
