@@ -20,11 +20,15 @@ ip/proxy.txt 原榜(80条/实测>=4mb/s)保持不变; 另出 ip/proxy-stable.txt
 原榜保持不变。只收标准HTTPS端口(非常规端口在国内常被限速/干扰, runner
 测不出), 排除主人联通线路实测失败的IP, 亚洲中转加权(长途美国源runner
 快、国内未必), 再经广东探针筛选排名(见下)。
+自动源发现(2027-01-01主人要求GitHub自己搜新源/替换差源): 脚本每轮用
+GitHub Search API轮换关键词找新中转源, 试用限量+同门槛实测, 按历史
+表现转正/停用, 记账在ip/auto-sources.json与ip/source-history.json;
+发现失败只跳过, 不影响定时更新。
 速度单位修正: 旧版算的是MiB/s却标mb/s(差8.39倍), 现统一真Mbps;
 历史文件version<2时自动换算。探针必须完整下满25MB正文才算通过
 (旧版下到100KB就算过, 提前断开的反而显得快)。
 """
-import ipaddress, json, os, re, socket, ssl, statistics, sys, time, urllib.error, urllib.request
+import hashlib, ipaddress, json, os, re, socket, ssl, statistics, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -622,14 +626,19 @@ def build_panel(relay_cands, stable_picked):
     # 保证单选第1条就是广东视角最优
     stable_keys = {f'{r["host"]}:{r["port"]}' for r in (stable_picked or [])}
     picked, seen, per_source, per_24 = [], set(), {}, {}
+    trial_picked = [0]
     def try_add(r, cap_source, cap_24):
         k = f'{r["host"]}:{r["port"]}'
         if k in seen or k in PANEL_DENY or r["port"] not in PANEL_PORTS:
             return
+        if r.get("src_status") == "trial" and trial_picked[0] >= TRIAL_PANEL_CAP:
+            return  # 试用源限量进panel, 不挤占正式源名额
         net24 = ".".join(r["host"].split(".")[:3]) if IPV4.match(r["host"]) else r["host"]
         if per_source.get(r["source"],0) >= cap_source or per_24.get(net24,0) >= cap_24:
             return
         seen.add(k); picked.append((r, k in stable_keys))
+        if r.get("src_status") == "trial":
+            trial_picked[0] += 1
         per_source[r["source"]] = per_source.get(r["source"],0)+1
         per_24[net24] = per_24.get(net24,0)+1
     # 三层回填, 全部要求有广东探针数据且测得通(本轮测不通直接排除,
@@ -661,7 +670,7 @@ def build_panel(relay_cands, stable_picked):
     out = ROOT / "ip/panel.txt"
     if len(lines) < PANEL_MAX // 2 and out.exists() and out.read_text(encoding="utf-8").strip():
         print("面板榜本轮探针通过太少, 保留上一版不清空", file=sys.stderr)
-        return
+        return []
     out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     vals = [r.get("cn_eff") or r.get("cn_ms") for r, _ in picked]
     vals = [v for v in vals if v]
@@ -671,6 +680,382 @@ def build_panel(relay_cands, stable_picked):
         srcs[r["source"]] = srcs.get(r["source"], 0) + 1
     print(f"面板榜完成: {len(lines)} 条全中转 {tier_label}{rng} "
           f"来源{srcs} -> ip/panel.txt")
+    return [r for r, _ in picked]
+
+# ---- 自动发现/淘汰中转源(2027-01-01主人要求: GitHub自己搜新源加进来、
+# 替换不好的源, 全程在Actions里跑, 不靠人工找源) ----
+# workflow只提交ip/与domain/目录, 故记账文件放ip/下:
+# ip/auto-sources.json  自动源清单(试用/转正/停用, 脚本自维护)
+# ip/source-history.json 每源历史表现+已查仓库缓存+搜索轮转状态
+# workflow没给脚本注入token, 用未认证GitHub API: search 10次/分钟、
+# core 60次/小时; 每轮只发1次search+最多3次tree, 远低于限额;
+# 若环境里有GITHUB_TOKEN/GH_TOKEN则自动用上。发现步骤全程限时+容错,
+# 任何失败只跳过发现, 主名单照常更新, 绝不拖垮定时轮。
+# 安全: 搜索结果是外部不可信内容, 只当数据解析IP:端口, 不执行任何代码;
+# 新源先试用(候选与panel名额都限量), 条目过与正式源相同的25MB实测+
+# 广东探针+黑名单+标准端口门槛才能进panel; 镜像源(与现有源条目高度
+# 重合)直接拒绝。手工源(sources.json)永不删除, 只降权; 连续拉取失败
+# 24轮(约12小时)才冷却跳过24轮再重试, 偶发失败不误杀。
+AUTO_LIST_PATH = ROOT / "ip/auto-sources.json"
+AUTO_HIST_PATH = ROOT / "ip/source-history.json"
+DISCOVERY_QUERIES = ["proxyip", "cfip proxyip", "优选IP proxyip",
+                     "edgetunnel proxyip", "反代IP cloudflare",
+                     "中转 proxyip", "proxyip in:name", "bestcf proxyip"]
+DISCOVERY_DEADLINE_S = 100   # 发现步骤总时限, 超时即停(主流程不受影响)
+MAX_NEW_REPOS = 3            # 每轮最多细查3个新仓库
+MAX_FILES_PER_REPO = 2
+MAX_TRIAL_ACTIVE = 8         # 试用源上限, 满了不再发现新源
+MAX_PROMOTED = 15            # 转正自动源上限, 超了淘汰最差的
+MAX_AUTO_TOTAL = 60          # 自动源清单总上限(含停用), 防无限膨胀
+TRIAL_PROBE_BUDGET = 24      # 试用源每轮最多占200个实测候选中的24个
+TRIAL_PANEL_CAP = 2          # 试用源每轮最多进panel 2条
+RAW_CAP_BYTES = 2_000_000    # 新源文件大小上限, 超大直接拒绝
+SEEN_REPOS_CAP = 500
+
+class GhRateLimited(Exception):
+    pass
+
+def _load_json_safe(path, default):
+    """记账文件损坏/不存在时自愈: 回退默认结构重新累计, 不让主流程崩。
+    (workflow每轮提交ip/, 损坏文件会被本轮写回的完好版本覆盖。)"""
+    try:
+        if path.exists():
+            d = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(d, dict):
+                return d
+            print(f"[auto-src] {path.name} 结构异常, 重置记账", file=sys.stderr)
+    except Exception as e:
+        print(f"[auto-src] {path.name} 读取失败({e}), 重置记账", file=sys.stderr)
+    return json.loads(json.dumps(default))
+
+def load_source_state():
+    hist = _load_json_safe(AUTO_HIST_PATH,
+        {"version": 1, "round": 0, "query_idx": 0, "cooldown_until": 0,
+         "seen_repos": {}, "sources": {}})
+    for k, v in (("round", 0), ("query_idx", 0), ("cooldown_until", 0),
+                 ("seen_repos", {}), ("sources", {})):
+        hist.setdefault(k, v)
+    auto = _load_json_safe(AUTO_LIST_PATH, {"version": 1, "sources": []})
+    if not isinstance(auto.get("sources"), list):
+        auto = {"version": 1, "sources": []}
+    return hist, auto
+
+def save_source_state(hist, auto):
+    # 已查仓库缓存封顶: 先丢最旧的已拒绝/停用记录
+    seen = hist.get("seen_repos", {})
+    if len(seen) > SEEN_REPOS_CAP:
+        drop = sorted(seen.items(),
+                      key=lambda kv: (kv[1].get("verdict") in ("trial", "promoted"),
+                                      kv[1].get("last_checked", 0)))
+        for k, _ in drop[:len(seen) - SEEN_REPOS_CAP]:
+            seen.pop(k, None)
+    # 自动源清单封顶: 先丢最旧的停用源
+    srcs = auto.get("sources", [])
+    if len(srcs) > MAX_AUTO_TOTAL:
+        disabled = sorted([s for s in srcs if s.get("status") == "disabled"],
+                          key=lambda s: s.get("added_round", 0))
+        for s in disabled[:len(srcs) - MAX_AUTO_TOTAL]:
+            srcs.remove(s)
+    for path, data in ((AUTO_HIST_PATH, hist), (AUTO_LIST_PATH, auto)):
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True,
+                                  indent=1) + "\n", encoding="utf-8")
+        tmp.replace(path)  # 原子替换, 写一半崩了也不留坏文件
+
+def src_stat(hist, name, url, origin, status):
+    st = hist["sources"].get(name)
+    if st is None:
+        st = {"name": name, "url": url, "origin": origin, "status": status,
+              "rounds": 0, "fetch_ok": 0, "fetch_fail_streak": 0,
+              "entries_last": 0, "probed": 0, "probe_pass": 0,
+              "panel_picked": 0, "last_round": 0,
+              "cooldown_until_round": 0, "recheck_round": 0}
+        hist["sources"][name] = st
+    st["url"] = url
+    if origin == "auto":
+        st["origin"] = "auto"
+    return st
+
+def _pass_rate(st):
+    return st["probe_pass"] / st["probed"] if st.get("probed") else 0.0
+
+def _fetch_rate(st):
+    return st["fetch_ok"] / st["rounds"] if st.get("rounds") else 0.0
+
+def evaluate_source(st):
+    """按历史表现决定自动源状态(纯函数式, 便于自测)。
+    返回新status; 手工源不走这里(永不移除, 只降权/冷却)。"""
+    status = st.get("status", "trial")
+    if st.get("fetch_fail_streak", 0) >= 6:
+        return "disabled"          # 连续6轮(约3小时)拉不到才停用, 防误杀
+    if status == "trial":
+        if (st["rounds"] >= 4 and _fetch_rate(st) >= 0.75
+                and st["probed"] >= 12 and _pass_rate(st) >= 0.25
+                and (st["panel_picked"] >= 1 or _pass_rate(st) >= 0.5)):
+            return "promoted"
+        if st["rounds"] >= 8 and st["probed"] >= 16 and _pass_rate(st) < 0.10:
+            return "disabled"
+    elif status == "promoted":
+        if (st["rounds"] >= 16 and st["probed"] >= 30
+                and _pass_rate(st) < 0.08 and st["panel_picked"] == 0):
+            return "trial"         # 长期垫底降回试用, 再不行会被停用
+    return status
+
+def _auto_score(st):
+    return st.get("panel_picked", 0) * 2 + _pass_rate(st) + _fetch_rate(st) * 0.5
+
+def enforce_auto_caps(auto, hist):
+    """试用/转正数量封顶, 超了把最差的停用(腾位置给新源)。"""
+    for status, cap in (("promoted", MAX_PROMOTED), ("trial", MAX_TRIAL_ACTIVE)):
+        group = [s for s in auto["sources"] if s.get("status") == status]
+        if len(group) <= cap:
+            continue
+        group.sort(key=lambda s: _auto_score(hist["sources"].get(s["name"], {})))
+        for s in group[:len(group) - cap]:
+            s["status"] = "disabled"
+            st = hist["sources"].get(s["name"])
+            if st:
+                st["status"] = "disabled"
+                st["recheck_round"] = hist["round"] + 96
+            print(f"[auto-src] {status}超上限{cap}, 停用最差源 {s['name']}")
+
+def _gh_get(url, timeout=10):
+    """GitHub API GET; 限流抛GhRateLimited, 其余异常原样抛给调用方降级。"""
+    headers = {"User-Agent": "bestcf-video/2.0",
+               "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.load(resp), resp.headers
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            raise GhRateLimited(f"HTTP{e.code}") from e
+        raise
+
+def validate_relay_rows(rows, nets):
+    """新源条目与正式源同一门槛: 公网IPv4、非CF官方段、标准端口、
+    不在主人线路黑名单。返回去重后的行。"""
+    out, seen = [], set()
+    for r in rows:
+        if not r.get("is_ip") or r["port"] not in PANEL_PORTS:
+            continue
+        key = f'{r["host"]}:{r["port"]}'
+        if key in seen or key in PANEL_DENY:
+            continue
+        try:
+            ip = ipaddress.ip_address(r["host"])
+        except ValueError:
+            continue
+        if not ip.is_global or any(ip in n for n in nets):
+            continue
+        seen.add(key); out.append(r)
+    return out
+
+def _jaccard(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+def _is_mirror(new_keys, existing_sets):
+    """与任一现有源条目高度重合=镜像/转载, 拒绝(避免同一批IP换名灌水)。"""
+    for keys in existing_sets:
+        if _jaccard(new_keys, keys) > 0.8:
+            return True
+        if keys and len(new_keys & keys) / max(len(new_keys), 1) > 0.9:
+            return True
+    return False
+
+def _candidate_files(tree):
+    """从仓库文件树挑看起来是IP列表的文件, 按相关性打分取前几名。"""
+    scored = []
+    for item in tree:
+        if item.get("type") != "blob":
+            continue
+        path = item.get("path", "")
+        low = path.lower()
+        if not low.endswith((".txt", ".csv", ".json")):
+            continue
+        if any(k in low for k in ("readme", "license", ".github",
+                                  "test", "example", "sample", "demo")):
+            continue
+        if not any(k in low for k in ("proxy", "relay", "中转", "cfip", "ip")):
+            continue
+        size = item.get("size") or 0
+        if size < 200 or size > RAW_CAP_BYTES:
+            continue
+        score = 0
+        if any(k in low for k in ("proxy", "relay", "中转")):
+            score += 3
+        if any(k in low for k in ("hk", "jp", "sg", "kr", "tw", "asia", "香港", "日本")):
+            score += 2
+        if low.endswith(".txt"):
+            score += 1
+        scored.append((score, path))
+    scored.sort(reverse=True)
+    return [p for _, p in scored[:MAX_FILES_PER_REPO]]
+
+def discover_trial_sources(hist, auto, known_urls, known_repos,
+                           existing_sets, nets, deadline):
+    """搜GitHub找新中转源, 返回[{name,url,repo,rows}]试用源(已验证条目)。
+    全程限时限量; 限流/失败/超时都只是跳过, 返回已有结果。"""
+    found = []
+    trial_active = sum(1 for s in auto["sources"] if s.get("status") == "trial")
+    if trial_active >= MAX_TRIAL_ACTIVE:
+        print(f"[auto-src] 试用源已满({trial_active}/{MAX_TRIAL_ACTIVE}), 本轮不发现新源")
+        return found
+    if time.time() < hist.get("cooldown_until", 0):
+        print("[auto-src] GitHub API限流冷却中, 本轮跳过发现")
+        return found
+    query = DISCOVERY_QUERIES[hist["query_idx"] % len(DISCOVERY_QUERIES)]
+    hist["query_idx"] += 1  # 每轮换一个关键词, 避免反复搜同一批
+    import urllib.parse
+    url = ("https://api.github.com/search/repositories?q="
+           + urllib.parse.quote(query)
+           + "&sort=updated&order=desc&per_page=30")
+    try:
+        data, headers = _gh_get(url, timeout=12)
+    except GhRateLimited as e:
+        hist["cooldown_until"] = int(time.time()) + 3600
+        print(f"[auto-src] 搜索被限流({e}), 冷却1小时, 主名单照常更新", file=sys.stderr)
+        return found
+    except Exception as e:
+        print(f"[auto-src] 搜索失败({e}), 本轮跳过发现", file=sys.stderr)
+        return found
+    remaining = headers.get("x-ratelimit-remaining")
+    print(f"[auto-src] 搜索「{query}」命中{data.get('total_count')}仓 "
+          f"(search限额剩{remaining})")
+    now = time.time()
+    keywords = ("proxyip", "cfip", "优选", "中转", "反代", "edgetunnel",
+                "bestcf", "proxy ip")
+    cands = []
+    for it in data.get("items", []):
+        full = it.get("full_name", "")
+        if not full or full == "dagai18/bestcf-video" or full in known_repos:
+            continue
+        if it.get("archived"):
+            continue
+        seen = hist["seen_repos"].get(full)
+        if seen and now - seen.get("last_checked", 0) < 7 * 86400:
+            continue  # 一周内查过的不重复查(缓存防重复搜同一批)
+        text = (full + " " + (it.get("description") or "")).lower()
+        if not any(k in text for k in keywords):
+            continue
+        try:
+            pushed = datetime.strptime(it.get("pushed_at", ""),
+                                       "%Y-%m-%dT%H:%M:%SZ").replace(
+                                           tzinfo=timezone.utc).timestamp()
+        except Exception:
+            continue
+        if now - pushed > 45 * 86400:
+            continue  # 太久没更新的仓库大概率是死源
+        cands.append(it)
+    auto_urls = {s["url"] for s in auto["sources"]}
+    auto_names = {s["name"] for s in auto["sources"]}
+    for it in cands[:MAX_NEW_REPOS]:
+        if time.time() > deadline or trial_active + len(found) >= MAX_TRIAL_ACTIVE:
+            print("[auto-src] 发现步骤超时/试用名额满, 停止细查")
+            break
+        full = it["full_name"]
+        branch = it.get("default_branch") or "main"
+        verdict, reason = "rejected", ""
+        try:
+            tree_data, _ = _gh_get(
+                f"https://api.github.com/repos/{full}/git/trees/{branch}?recursive=1",
+                timeout=12)
+            files = _candidate_files(tree_data.get("tree", []))
+            if not files:
+                reason = "无IP列表文件"
+            for path in files:
+                if time.time() > deadline:
+                    break
+                raw_url = (f"https://raw.githubusercontent.com/{full}/{branch}/"
+                           + urllib.parse.quote(path))
+                if raw_url in known_urls or raw_url in auto_urls:
+                    reason = "与现有源同URL"
+                    continue
+                try:
+                    req = urllib.request.Request(
+                        raw_url, headers={"User-Agent": "bestcf-video/2.0"})
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        blob = resp.read(RAW_CAP_BYTES + 1)
+                except Exception as e:
+                    reason = f"拉取失败{e}"
+                    continue
+                if len(blob) > RAW_CAP_BYTES:
+                    reason = "文件超大"
+                    continue
+                stem = re.sub(r"[^A-Za-z0-9]+", "-",
+                              f"{full}-{Path(path).stem}").strip("-")[:36]
+                name = f"auto-{stem}"
+                if name in auto_names:
+                    name = f"{name}-{hashlib.md5(raw_url.encode()).hexdigest()[:6]}"
+                parsed = parse(blob.decode("utf-8", "ignore"), name, "relay")
+                ip_parsed = [r for r in parsed if r.get("is_ip")]
+                valid = validate_relay_rows(parsed, nets)
+                if len(valid) < 20:
+                    reason = f"有效中转条目太少({len(valid)})"
+                    continue
+                if ip_parsed and len(valid) / len(ip_parsed) < 0.5:
+                    reason = "多为CF官方段/非标准端口, 不像中转源"
+                    continue
+                keys = {f'{r["host"]}:{r["port"]}' for r in valid}
+                if _is_mirror(keys, existing_sets):
+                    reason = "与现有源条目高度重合(镜像)"
+                    continue
+                for r in valid:
+                    r["origin"] = "auto"; r["src_status"] = "trial"
+                found.append({"name": name, "url": raw_url, "repo": full,
+                              "rows": valid})
+                auto_urls.add(raw_url); auto_names.add(name)
+                existing_sets.append(keys)
+                verdict, reason = "trial", f"{path} 有效{len(valid)}条"
+                print(f"[auto-src] 新试用源 {name} <- {full}/{path} 有效{len(valid)}条")
+                break  # 每仓最多收1个文件, 防单仓灌水
+        except GhRateLimited as e:
+            hist["cooldown_until"] = int(time.time()) + 3600
+            print(f"[auto-src] 查仓被限流({e}), 冷却1小时", file=sys.stderr)
+            hist["seen_repos"][full] = {"last_checked": int(now),
+                                        "verdict": "rate_limited", "reason": str(e)}
+            break
+        except Exception as e:
+            reason = f"查仓失败{e}"
+        hist["seen_repos"][full] = {"last_checked": int(now),
+                                    "verdict": verdict, "reason": reason[:120]}
+        if verdict != "trial":
+            print(f"[auto-src] 候选仓 {full} 未收: {reason}")
+    return found
+
+def capped_sample(rows, limit, cap_of, trial_budget):
+    """按源轮转取样带每源上限; 试用源总预算封顶, 不挤占正式源候选名额;
+    正式源不够时才回填, 试用超预算只在池子整体太小时才用。"""
+    by = {}
+    for r in rows:
+        by.setdefault(r["source"], []).append(r)
+    ptr = {s: 0 for s in by}
+    out = []
+    def take(want_trial, budget):
+        while len(out) < budget:
+            added = False
+            for src, lst in by.items():
+                if len(out) >= budget:
+                    break
+                if (lst[0].get("src_status") == "trial") != want_trial:
+                    continue
+                if ptr[src] >= min(cap_of(src), len(lst)):
+                    continue
+                out.append(lst[ptr[src]]); ptr[src] += 1; added = True
+            if not added:
+                break
+    take(False, limit - trial_budget)
+    take(True, min(limit, len(out) + trial_budget))
+    take(False, limit)
+    if len(out) < limit:
+        take(True, limit)
+    return out
+
 
 def main():
     if "--self-test" in sys.argv:
@@ -713,20 +1098,134 @@ def main():
                  {"host": "2.2.2.2", "port": "443", "cn_ms": 600, "cn_ok": 2}]
         apply_cn_history(demo2, [{"entries": {"1.1.1.1:443": {"cn_ms": 620, "cn_ok": 2}}}])
         assert demo2[0]["hist_factor"] > demo2[1]["hist_factor"]  # 有历史者占优
+        # 自动源: 条目校验(CF官方段/私网/黑名单/非标准端口全丢)
+        vrows = parse("8.8.8.8:443#x\n104.17.1.1:443#cf\n192.168.1.1:443#lan\n"
+                      "64.49.28.173:443#deny\n9.9.9.9:12345#badport\n"
+                      "1.1.1.1:8443#ok\ngarbage line\n", "t", "relay")
+        valid = validate_relay_rows(vrows, nets)
+        assert [r["host"] for r in valid] == ["8.8.8.8", "1.1.1.1"], valid
+        # 镜像判定
+        assert _is_mirror({"a:443","b:443"}, [{"a:443","b:443","c:443"}])
+        assert not _is_mirror({"a:443","x:443"}, [{"a:443","b:443","c:443"}])
+        # 源升降级: 试用表现好转正 / 差停用 / 连续拉取失败停用 / 偶发失败不误杀
+        good = {"status":"trial","rounds":5,"fetch_ok":5,"fetch_fail_streak":0,
+                "probed":20,"probe_pass":10,"panel_picked":1}
+        assert evaluate_source(good) == "promoted"
+        bad = dict(good, rounds=9, fetch_ok=9, probed=20, probe_pass=1, panel_picked=0)
+        assert evaluate_source(bad) == "disabled"
+        flaky = dict(good, fetch_fail_streak=2)
+        assert evaluate_source(flaky) == "promoted"  # 偶发失败不清零表现
+        dead = dict(good, fetch_fail_streak=6)
+        assert evaluate_source(dead) == "disabled"
+        young = dict(good, rounds=2, fetch_ok=2, probed=4, probe_pass=4)
+        assert evaluate_source(young) == "trial"  # 轮次不够不转正
+        # 试用源候选预算封顶, 不挤占正式源
+        demo_rows = ([{"host":f"1.0.0.{i}","port":"443","source":"manual","src_status":"manual"}
+                      for i in range(50)]
+                     + [{"host":f"2.0.0.{i}","port":"443","source":"trial1","src_status":"trial"}
+                        for i in range(50)])
+        sampled = capped_sample(demo_rows, 40, lambda src: 6 if src=="trial1" else 100, 10)
+        assert sum(1 for r in sampled if r["source"]=="trial1") <= 6
+        assert len(sampled) == 40
+        # 记账文件损坏自愈
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            f.write("{broken json"); bad_path = Path(f.name)
+        assert _load_json_safe(bad_path, {"a": 1}) == {"a": 1}
+        # 限流冷却时发现直接跳过(不发网络请求)
+        hist_demo = {"round":1,"query_idx":0,"cooldown_until":int(time.time())+3600,
+                     "seen_repos":{},"sources":{}}
+        assert discover_trial_sources(hist_demo, {"sources":[]}, set(), set(), [], nets, 0) == []
+        # 候选文件挑选: 只收IP列表类文件
+        files = _candidate_files([
+            {"type":"blob","path":"proxyip/HK.txt","size":5000},
+            {"type":"blob","path":"README.md","size":5000},
+            {"type":"blob","path":"src/main.py","size":5000},
+            {"type":"blob","path":"ips.csv","size":5000},
+            {"type":"blob","path":"huge-proxy.txt","size":9000000}])
+        assert files[0] == "proxyip/HK.txt" and "huge-proxy.txt" not in files
         print("self-test ok"); return
     cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
+    hist, auto = load_source_state()
+    hist["round"] += 1
+    round_no = hist["round"]
+    # 停用自动源到复查轮次: 降回试用再给一次机会(源可能恢复了)
+    for s in auto["sources"]:
+        st = hist["sources"].get(s["name"], {})
+        if s.get("status") == "disabled" and st.get("recheck_round", 0) <= round_no:
+            s["status"] = "trial"
+            if st:
+                st["status"] = "trial"; st["fetch_fail_streak"] = 0
+            print(f'[auto-src] 停用源 {s["name"]} 到期复查, 降回试用')
+    fetch_list = [dict(s, origin="manual",
+                       src_status="manual" if s.get("kind") == "relay" else "")
+                  for s in cfg["sources"]]
+    fetch_list += [dict(s, kind="relay", origin="auto",
+                        src_status=s.get("status", "trial"))
+                   for s in auto["sources"] if s.get("status") in ("trial", "promoted")]
     rows, ok = [], 0
-    for s in cfg["sources"]:
+    relay_entry_sets = []  # 各中转源条目集合, 供新源镜像判定
+    for s in fetch_list:
+        is_relay = s.get("kind") == "relay"
+        st = src_stat(hist, s["name"], s["url"], s["origin"],
+                      s.get("src_status") or "manual") if is_relay else None
+        if st is not None:
+            st["status"] = s.get("src_status") or st["status"]
+            if st.get("cooldown_until_round", 0) > round_no:
+                print(f'[auto-src] {s["name"]} 冷却中(连续拉取失败), 本轮跳过')
+                continue
         try:
             req = urllib.request.Request(s["url"], headers={"User-Agent": "bestcf-video/2.0"})
-            text = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
-            got = parse(text, s["name"], s.get("kind","ip")); rows += got; ok += 1
+            cap = 4_000_000 if s["origin"] == "auto" else 16_000_000
+            blob = urllib.request.urlopen(req, timeout=20).read(cap + 1)
+            if len(blob) > cap:
+                raise ValueError(f"文件超大>{cap}字节")
+            got = parse(blob.decode("utf-8", "ignore"), s["name"], s.get("kind","ip"))
+            for r in got:
+                r["origin"] = s["origin"]; r["src_status"] = s.get("src_status", "")
+            rows += got; ok += 1
             print(f'{s["name"]}: {len(got)} 条')
+            if st is not None:
+                st["rounds"] += 1; st["fetch_ok"] += 1
+                st["fetch_fail_streak"] = 0; st["entries_last"] = len(got)
+                st["last_round"] = round_no
+                relay_entry_sets.append(
+                    {f'{r["host"]}:{r["port"]}' for r in got if r.get("is_ip")})
         except Exception as e:
             print(f'{s["name"]}: 失败 {e}', file=sys.stderr)
+            if st is not None:
+                st["rounds"] += 1; st["fetch_fail_streak"] += 1
+                st["last_round"] = round_no
+                if s["origin"] == "manual" and st["fetch_fail_streak"] >= 24:
+                    # 手工源永不删除; 连续失败约12小时才冷却24轮再重试
+                    st["cooldown_until_round"] = round_no + 24
+                    print(f'[auto-src] 手工源 {s["name"]} 连续失败'
+                          f'{st["fetch_fail_streak"]}轮, 冷却24轮后重试')
     if not ok or not rows:
         print("全部数据源失败, 保留旧文件", file=sys.stderr); sys.exit(1)
     nets = cf_networks()
+    # 自动发现新中转源(试用): 失败/限流/超时都只跳过, 不影响主名单
+    try:
+        known_urls = {s["url"] for s in fetch_list}
+        known_repos = set()
+        for s in fetch_list:
+            m = re.search(r"raw\.githubusercontent\.com/([^/]+)/([^/]+)/", s["url"])
+            if m:
+                known_repos.add(f"{m.group(1)}/{m.group(2)}")
+        known_repos |= {s.get("repo") for s in auto["sources"] if s.get("repo")}
+        new_trials = discover_trial_sources(
+            hist, auto, known_urls, known_repos, relay_entry_sets, nets,
+            time.time() + DISCOVERY_DEADLINE_S)
+        for t in new_trials:
+            auto["sources"].append({"name": t["name"], "url": t["url"],
+                                    "repo": t["repo"], "status": "trial",
+                                    "added_round": round_no})
+            st = src_stat(hist, t["name"], t["url"], "auto", "trial")
+            st.update(rounds=1, fetch_ok=1, fetch_fail_streak=0,
+                      entries_last=len(t["rows"]), last_round=round_no)
+            rows += t["rows"]
+    except Exception as e:
+        print(f"[auto-src] 发现步骤异常({e}), 跳过, 主名单照常更新", file=sys.stderr)
     proxy_rows = [r for r in rows if r.get("kind") == "proxy" and not (r["is_ip"] and any(ipaddress.ip_address(r["host"]) in n for n in nets))]
     # 中转IP必须是第三方中转服务器: 非CF官方段才算, 混入官方段的丢弃
     relay_rows = [r for r in rows if r.get("kind") == "relay" and r["is_ip"]
@@ -813,14 +1312,66 @@ def main():
     # 与反代池重叠的条目复用同轮探针缓存, 不重复下载
     relay = sorted(dedupe(relay_rows), key=sort_key)
     relay.sort(key=lambda r: (src_pri(r), -len(r["sources"])))
-    relay_probed = probe_all(round_robin(relay, 200), limit=200)
+    status_of = {}
+    for s in fetch_list:
+        if s.get("kind") == "relay":
+            status_of[s["name"]] = s.get("src_status", "manual")
+    for s in auto["sources"]:
+        status_of[s["name"]] = s.get("status", "trial")
+    def relay_cap(src):
+        status = status_of.get(src, "manual")
+        if status == "trial":
+            return 6
+        if status == "promoted":
+            return 12
+        st = hist["sources"].get(src, {})
+        if st.get("rounds", 0) >= 12 and st.get("probed", 0) >= 30 \
+                and _pass_rate(st) < 0.10:
+            return 6  # 手工源长期垫底只降权(候选减半), 不移除
+        return 16
+    relay_pool = capped_sample(relay, 200, relay_cap, TRIAL_PROBE_BUDGET)
+    relay_probed = probe_all(relay_pool, limit=len(relay_pool))
+    for r in relay_pool:  # 源质量记账: 实测候选数/通过数按来源归属
+        st = hist["sources"].get(r["source"])
+        if st is not None:
+            st["probed"] += 1
+            if r.get("probe_ok"):
+                st["probe_pass"] += 1
     relay_cands = [r for r in relay_probed
                    if r["port"] in PANEL_PORTS
                    and f'{r["host"]}:{r["port"]}' not in PANEL_DENY]
     relay_cands.sort(key=lambda x: -panel_score(x))
     print(f"中转候选池: 源条目{len(relay)} 实测通过{len(relay_probed)} "
           f"标准端口{len(relay_cands)}")
-    build_panel(relay_cands, stable_picked)
+    panel_picked = build_panel(relay_cands, stable_picked) or []
+    for r in panel_picked:
+        st = hist["sources"].get(r["source"])
+        if st is not None:
+            st["panel_picked"] += 1
+    # 自动源升降级 + 上限淘汰 + 记账落盘(失败不影响已写好的名单)
+    try:
+        for s in auto["sources"]:
+            st = hist["sources"].get(s["name"])
+            if st is None:
+                continue
+            new_status = evaluate_source(st)
+            if new_status != s.get("status"):
+                print(f'[auto-src] {s["name"]}: {s.get("status")} -> {new_status} '
+                      f'(轮{st["rounds"]} 拉取{_fetch_rate(st):.0%} '
+                      f'实测{st["probe_pass"]}/{st["probed"]} 入选{st["panel_picked"]})')
+                s["status"] = new_status
+                if new_status == "disabled":
+                    st["recheck_round"] = round_no + 96  # 约48小时后复查
+            st["status"] = s["status"]
+        enforce_auto_caps(auto, hist)
+        save_source_state(hist, auto)
+        counts = {}
+        for s in auto["sources"]:
+            counts[s.get("status")] = counts.get(s.get("status"), 0) + 1
+        print(f"[auto-src] 第{round_no}轮记账完成: 自动源{counts} "
+              f"已查仓库{len(hist['seen_repos'])}个")
+    except Exception as e:
+        print(f"[auto-src] 记账保存失败({e}), 名单已更新不受影响", file=sys.stderr)
     (ROOT / "domain/all.txt").write_text("\n".join(map(fmt, domains)) + "\n", encoding="utf-8")
     print(f"完成: IP {len(ips)} / 域名 {len(domains)} / video Top {len(picked)}")
 
