@@ -584,11 +584,20 @@ def build_panel(relay_cands, stable_picked):
     测得通但慢的(<=4000ms), 再不够放宽来源/网段上限; 无探针数据或
     本轮测不通的永不进panel。"""
     pool = sorted(relay_cands, key=lambda x: -panel_score(x))[:GP_POOL_RELAY - 8]
-    # 稳定榜成员与上一轮中转条目若不在池内也纳入广东实测(回填+粘性)
+    # 上一轮中转条目/稳定榜成员若在本轮中转候选里, 给它留池位(粘性+历史);
+    # 池外条目一律不回填, 保证28条全部来自中转源(不混反代榜条目)
     pool_keys = {f'{r["host"]}:{r["port"]}' for r in pool}
-    for r in (stable_picked or []) + prev_panel_entries():
+    relay_by_key = {f'{r["host"]}:{r["port"]}': r for r in relay_cands}
+    refill_keys = [f'{r["host"]}:{r["port"]}'
+                   for r in prev_panel_entries() + (stable_picked or [])]
+    for k in refill_keys:
+        if k not in pool_keys and k in relay_by_key and len(pool) < GP_POOL_RELAY:
+            pool.append(relay_by_key[k]); pool_keys.add(k)
+    for r in sorted(relay_cands, key=lambda x: -panel_score(x)):
+        if len(pool) >= GP_POOL_RELAY:
+            break
         k = f'{r["host"]}:{r["port"]}'
-        if k not in pool_keys and len(pool) < GP_POOL_RELAY:
+        if k not in pool_keys:
             pool.append(r); pool_keys.add(k)
     prev_pos = prev_panel_positions()
     hist_rounds = load_panel_history()
@@ -624,9 +633,10 @@ def build_panel(relay_cands, stable_picked):
         per_source[r["source"]] = per_source.get(r["source"],0)+1
         per_24[net24] = per_24.get(net24,0)+1
     # 三层回填, 全部要求有广东探针数据且测得通(本轮测不通直接排除,
-    # 无探针数据不进panel): 严格<=1500ms -> 测通但慢<=4000ms -> 放宽多样性上限
+    # 无探针数据不进panel): 严格<=1500ms -> 同耗时放宽多样性上限 ->
+    # 测通但慢<=4000ms(先放宽上限再放宽耗时, 尽量28条都在严格层)
     for max_ms, cap_source, cap_24 in ((GP_MAX_MS, 3, 2),
-                                       (GP_BACKFILL_MS, 3, 2),
+                                       (GP_MAX_MS, 6, 4),
                                        (GP_BACKFILL_MS, 6, 4)):
         for r in ranked:
             if len(picked) >= PANEL_MAX: break
@@ -642,6 +652,7 @@ def build_panel(relay_cands, stable_picked):
     def cn_tag(r):
         ms = r.get("cn_eff") or r.get("cn_ms")  # 多轮有效耗时, 标签如实写探针级别
         return f' | {tier_label}{ms}ms' if ms else ""
+    picked.sort(key=lambda x: -panel_rank_score(x[0]))  # 回填层不打乱名次
     lines = []
     for r, stable in picked:
         sp = min(r["repeat_speeds"]) if stable and r.get("repeat_speeds") else r["probe_speed"]
