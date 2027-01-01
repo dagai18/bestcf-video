@@ -29,7 +29,6 @@ cfvip.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 china-telecom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 china-unicom.cname.cloudflare.468123.xyz:443#视频优选 | VPS789-TOP50域名
 china.mfa.gov.ua:443#视频优选 | BestCF-优选域名全量
-chinwa.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
 chrono24.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-ech.com:443#视频优选 | BestCF-优选域名全量
 cloudflare-eth.com:443#视频优选 | BestCF-优选域名全量
@@ -40,11 +39,11 @@ cm.cf.090902.xyz:443#视频优选 | VPS789-TOP50域名
 cm.cloudflare.byoip.top:443#视频优选 | 移动 | BestCF-优选域名全量
 cmcc.877774.xyz:443#视频优选 | 移动 | BestCF-优选域名全量
 columbia.edu:443#视频优选 | BestCF-优选域名全量
+constitution.congress.gov:443#视频优选 | VPS789-TOP50域名
 cookiebot.com:443#视频优选 | BestCF-优选域名全量
 coreweave.com:443#视频优选 | VPS789-TOP50域名
 ct.877774.xyz:443#视频优选 | 电信 | BestCF-优选域名全量
 ct.cloudflare.byoip.top:443#视频优选 | 电信 | BestCF-优选域名全量
-ct.hw.090227.xyz:443#视频优选 | VPS789-TOP50域名
 cu.cloudflare.byoip.top:443#视频优选 | 联通 | BestCF-优选域名全量
 deepin.org:443#视频优选 | BestCF-优选域名全量
 delta68.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
@@ -85,6 +84,7 @@ visa.com:443#视频优选 | BestCF-优选域名全量
 visit.honeywell.com:443#视频优选 | BestCF-优选域名全量
 woodsbagot.com:443#视频优选 | BestCF-优选域名全量
 wppaunz.com:443#视频优选 | VPS789-TOP50域名
+www.5199dy.com:443#视频优选 | VPS789-TOP50域名
 www.affirm.com:443#视频优选 | BestCF-优选域名全量
 www.akasantech.com:443#视频优选 | VPS789-TOP50域名
 www.allianz.com:443#视频优选 | BestCF-优选域名全量
@@ -103,7 +103,6 @@ www.mc.js.cool:443#视频优选 | VPS789-TOP50域名
 www.mfyx.cn:443#视频优选 | VPS789-TOP50域名
 www.mskcc.org:443#视频优选 | BestCF-优选域名全量
 www.nestle.com:443#视频优选 | BestCF-优选域名全量
-www.nexusmods.com:443#视频优选 | VPS789-TOP50域名
 www.ntu.edu.sg:443#视频优选 | BestCF-优选域名全量
 www.ox.ac.uk:443#视频优选 | BestCF-优选域名全量
 www.police.uk:443#视频优选 | BestCF-优选域名全量
@@ -113,6 +112,7 @@ www.speedtest.net:443#视频优选 | BestCF-优选域名全量
 www.tpg.com:443#视频优选 | BestCF-优选域名全量
 www.transunion.hk:443#视频优选 | BestCF-优选域名全量
 www.udacity.com:443#视频优选 | BestCF-优选域名全量
+www.vastnovel.com:443#视频优选 | VPS789-TOP50域名
 www.visa.cn:443#视频优选 | BestCF-优选域名全量
 www.wilshire.com:443#视频优选 | BestCF-优选域名全量
 www.wto.org:443#视频优选 | BestCF-优选域名全量
