@@ -2,11 +2,12 @@ cu.877774.xyz:443#视频优选 | 联通 | 2源共识 | VPS789-TOP50域名
 jobsdb.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 nexusmods.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 openai.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
-serviceshub.samsclub.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.shopify.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 www.zendesk.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
+1.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 11.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 131.youxuan.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
+2.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 academy.7shifts.com:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
 azul.com:443#视频优选 | VPS789-TOP50域名
@@ -51,7 +52,6 @@ deepin.org:443#视频优选 | BestCF-优选域名全量
 digitalocean.com:443#视频优选 | BestCF-优选域名全量
 dongbanghong.com:443#视频优选 | VPS789-TOP50域名
 engage.cloudflareclient.com:443#视频优选 | BestCF-优选域名全量
-fn.130519.xyz:443#视频优选 | VPS789-TOP50域名
 for.edu.sg:443#视频优选 | BestCF-优选域名全量
 gh-proxy.com:443#视频优选 | VPS789-TOP50域名
 glassdoor.com:443#视频优选 | BestCF-优选域名全量
@@ -59,6 +59,7 @@ hfqek.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 homecare.stryker.com:443#视频优选 | BestCF-优选域名全量
 ikankeji.com:443#视频优选 | VPS789-TOP50域名
 investor.apple.com:443#视频优选 | BestCF-优选域名全量
+ipv4.list.updated.at:443#视频优选 | Joname-聚合优选
 ln.edu.hk:443#视频优选 | BestCF-优选域名全量
 m.iyf.tv:443#视频优选 | VPS789-TOP50域名
 mail.notion.com:443#视频优选 | VPS789-TOP50域名
@@ -71,26 +72,27 @@ prizepicks.com:443#视频优选 | VPS789-TOP50域名
 r2.dev:443#视频优选 | BestCF-优选域名全量
 ringcentral.com:443#视频优选 | BestCF-优选域名全量
 saas.sin.fan:443#视频优选 | BestCF-优选域名全量
+serviceshub.samsclub.com:443#视频优选 | BestCF-优选域名全量
+sg.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 skk.moe:443#视频优选 | BestCF-优选域名全量
 spring.io:443#视频优选 | VPS789-TOP50域名
 static.cloudflareinsights.com:443#视频优选 | BestCF-优选域名全量
 staticdelivery.nexusmods.com:443#视频优选 | VPS789-TOP50域名
 store.epicgames.com:443#视频优选 | BestCF-优选域名全量
 store.ubi.com:443#视频优选 | BestCF-优选域名全量
+test.509666.xyz:443#视频优选 | VPS789-TOP50域名
 use.fontawesome.com:443#视频优选 | VPS789-TOP50域名
 uspto.gov:443#视频优选 | VPS789-TOP50域名
 visa.com:443#视频优选 | BestCF-优选域名全量
 visit.honeywell.com:443#视频优选 | BestCF-优选域名全量
 woodsbagot.com:443#视频优选 | BestCF-优选域名全量
 www.affirm.com:443#视频优选 | BestCF-优选域名全量
-www.akasantech.com:443#视频优选 | VPS789-TOP50域名
 www.allianz.com:443#视频优选 | BestCF-优选域名全量
 www.asda.com:443#视频优选 | BestCF-优选域名全量
 www.bangbenjiaju.com:443#视频优选 | VPS789-TOP50域名
 www.bis.gov:443#视频优选 | VPS789-TOP50域名
 www.broadcom.com:443#视频优选 | BestCF-优选域名全量
 www.carousell.sg:443#视频优选 | VPS789-TOP50域名
-www.crazygames.fr:443#视频优选 | VPS789-TOP50域名
 www.decathlon.com:443#视频优选 | BestCF-优选域名全量
 www.deepl.com:443#视频优选 | VPS789-TOP50域名
 www.doordash.com:443#视频优选 | BestCF-优选域名全量
@@ -102,7 +104,6 @@ www.leics.police.uk:443#视频优选 | BestCF-优选域名全量
 www.mfyx.cn:443#视频优选 | VPS789-TOP50域名
 www.mskcc.org:443#视频优选 | BestCF-优选域名全量
 www.nestle.com:443#视频优选 | BestCF-优选域名全量
-www.nexusmods.com:443#视频优选 | VPS789-TOP50域名
 www.ntu.edu.sg:443#视频优选 | BestCF-优选域名全量
 www.ox.ac.uk:443#视频优选 | BestCF-优选域名全量
 www.police.uk:443#视频优选 | BestCF-优选域名全量
@@ -118,4 +119,5 @@ www.wilshire.com:443#视频优选 | BestCF-优选域名全量
 www.wto.org:443#视频优选 | BestCF-优选域名全量
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg11.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
+yg12.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
 yg6.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
