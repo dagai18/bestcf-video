@@ -70,6 +70,7 @@ pages.dev:443#视频优选 | BestCF-优选域名全量
 play.mc.js.cool:443#视频优选 | VPS789-TOP50域名
 polestar.com:443#视频优选 | BestCF-优选域名全量
 prizepicks.com:443#视频优选 | VPS789-TOP50域名
+prompt.gzcrtw.com:443#视频优选 | VPS789-TOP50域名
 r2.dev:443#视频优选 | BestCF-优选域名全量
 ringcentral.com:443#视频优选 | BestCF-优选域名全量
 saas.sin.fan:443#视频优选 | BestCF-优选域名全量
@@ -79,7 +80,6 @@ skk.moe:443#视频优选 | BestCF-优选域名全量
 static.cloudflareinsights.com:443#视频优选 | BestCF-优选域名全量
 staticdelivery.nexusmods.com:443#视频优选 | VPS789-TOP50域名
 store.epicgames.com:443#视频优选 | BestCF-优选域名全量
-test.509666.xyz:443#视频优选 | VPS789-TOP50域名
 use.fontawesome.com:443#视频优选 | VPS789-TOP50域名
 visa.com:443#视频优选 | BestCF-优选域名全量
 visit.honeywell.com:443#视频优选 | BestCF-优选域名全量
