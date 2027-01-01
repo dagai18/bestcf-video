@@ -4,14 +4,14 @@
    "added_round": 17,
    "name": "auto-miladjahani-MiLi-Panel-proxy-ips-tag",
    "repo": "miladjahani/MiLi-Panel",
-   "status": "trial",
+   "status": "disabled",
    "url": "https://raw.githubusercontent.com/miladjahani/MiLi-Panel/main/data/proxy-ips-tagged.txt"
   },
   {
    "added_round": 17,
    "name": "auto-sinspired-CloudflareBestIP-cloudflar",
    "repo": "sinspired/CloudflareBestIP",
-   "status": "trial",
+   "status": "disabled",
    "url": "https://raw.githubusercontent.com/sinspired/CloudflareBestIP/main/internal/data/cloudflare_cdn_ipv4.txt"
   }
  ],
