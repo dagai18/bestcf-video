@@ -25,7 +25,6 @@ cf.877774.xyz:443#视频优选 | BestCF-优选域名全量
 cf.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 cf.tencentapp.cn:443#视频优选 | BestCF-优选域名全量
 cf78z1.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
-cfgo.timelate.com:443#视频优选 | VPS789-TOP50域名
 cfsaas.080112.xyz:443#视频优选 | VPS789-TOP50域名
 cfvip.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 china.mfa.gov.ua:443#视频优选 | BestCF-优选域名全量
@@ -66,6 +65,7 @@ jobsdb.com:443#视频优选 | BestCF-优选域名全量
 linear.app:443#视频优选 | VPS789-TOP50域名
 ln.edu.hk:443#视频优选 | BestCF-优选域名全量
 m.iyf.tv:443#视频优选 | VPS789-TOP50域名
+mail.notion.com:443#视频优选 | VPS789-TOP50域名
 markmonitor.com:443#视频优选 | BestCF-优选域名全量
 midjourney.com:443#视频优选 | VPS789-TOP50域名
 mycareer.verizon.com:443#视频优选 | BestCF-优选域名全量
