@@ -11,12 +11,22 @@ const REGION_PATTERNS = [
   ['JP', /日本|东京|大阪|japan|tokyo|osaka|(?:^|[\s#|,/-])jp(?:$|[\s#|,/-])|nrt|kix/i],
   ['KR', /韩国|韓國|首尔|korea|seoul|(?:^|[\s#|,/-])kr(?:$|[\s#|,/-])|icn/i],
   ['SG', /新加坡|坡县|singapore|(?:^|[\s#|,/-])sg(?:$|[\s#|,/-])|sin/i],
-  ['AS', /亚洲|asia|联通|unicom/i]
+  ['MO', /澳门|澳門|macau|macao|(?:^|[\s#|,/-])mo(?:$|[\s#|,/-])/i],
+  ['MY', /马来西亚|馬來西亞|吉隆坡|malaysia|(?:^|[\s#|,/-])my(?:$|[\s#|,/-])|kul/i],
+  ['PH', /菲律宾|菲律賓|马尼拉|philippines|manila|(?:^|[\s#|,/-])ph(?:$|[\s#|,/-])|mnl/i],
+  ['ID', /印度尼西亚|印尼|雅加达|indonesia|jakarta|(?:^|[\s#|,/-])id(?:$|[\s#|,/-])|cgk/i],
+  ['VN', /越南|胡志明|河内|vietnam|(?:^|[\s#|,/-])vn(?:$|[\s#|,/-])|sgn|han/i],
+  ['TH', /泰国|泰國|曼谷|thailand|bangkok|(?:^|[\s#|,/-])th(?:$|[\s#|,/-])|bkk/i],
+  ['IN', /印度|孟买|india|mumbai|(?:^|[\s#|,/-])in(?:$|[\s#|,/-])|bom|del/i],
+  ['RU', /俄罗斯|俄羅斯|远东|海参崴|符拉迪沃斯托克|哈巴罗夫斯克|russia|vladivostok|khabarovsk|(?:^|[\s#|,/-])ru(?:$|[\s#|,/-])|vvo/i],
+  ['KZ', /哈萨克斯坦|阿拉木图|kazakhstan|almaty|(?:^|[\s#|,/-])kz(?:$|[\s#|,/-])|ala/i],
+  ['AU', /澳大利亚|澳洲|悉尼|australia|sydney|(?:^|[\s#|,/-])au(?:$|[\s#|,/-])|syd/i],
+  ['NZ', /新西兰|新西蘭|奥克兰|new zealand|auckland|(?:^|[\s#|,/-])nz(?:$|[\s#|,/-])|akl/i]
 ];
 // Explicit non-Asia labels are dropped even from Asia-curated lists: the user
 // asked for Asia-optimized entries, and US/EU residential pools measured
 // ~1 Mbps on his line historically.
-const NON_ASIA = /(?:^|[\s#|,/-])(?:us|usa|de|nl|gb|uk|fr|ca|au|br|in|it|es|pl|se|ch|at|be|dk|fi|no|ie|pt|cz|hu|ro|bg|hr|sk|si|lt|lv|ee|gr|tr|ru|ua|za|mx|ar|cl|co|pe)(?:$|[\s#|,/-])|美国|德国|荷兰|英国|法国|加拿大|澳洲|印度|巴西/i;
+const NON_ASIA = /(?:^|[\s#|,/-])(?:us|usa|de|nl|gb|uk|fr|ca|br|it|es|pl|se|ch|at|be|dk|fi|no|ie|pt|cz|hu|ro|bg|hr|sk|si|lt|lv|ee|gr|tr|ru|ua|za|mx|ar|cl|co|pe)(?:$|[\s#|,/-])|美国|德国|荷兰|英国|法国|加拿大|巴西/i;
 export function regionOf(label, fallback) {
   if (NON_ASIA.test(label)) return null;
   for (const [region, pattern] of REGION_PATTERNS)

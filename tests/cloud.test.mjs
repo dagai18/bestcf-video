@@ -50,7 +50,10 @@ test('regionOf prioritizes explicit tags and drops non-Asia', () => {
   assert.equal(regionOf('#港岛茶记 | HK', null), 'HK');
   assert.equal(regionOf('#韩国 KR', null), 'KR');
   assert.equal(regionOf('#US', 'HK'), null);
-  assert.equal(regionOf('#nothing', 'AS'), 'AS');
+  assert.equal(regionOf('#亚洲联通', null), null);
+  assert.equal(regionOf('#AU', null), 'AU');
+  assert.equal(regionOf('#俄罗斯远东', null), 'RU');
+  assert.equal(regionOf('#MY', null), 'MY');
   assert.equal(regionOf('#nothing', null), null);
 });
 
@@ -121,7 +124,7 @@ test('round publishes only qualified Asia reverse entries with remarks', async (
   assert.equal(audit.mode, 'published');
   assert.equal(audit.entries.length, 6);
   for (const l of body.trim().split('\n')) {
-    assert.match(l, /#反代-亚洲-(HK|TW|JP|KR|SG|AS)-/);
+    assert.match(l, /#反代-亚洲-(HK|TW|JP|MO|KR|SG|MY|PH|ID|VN|TH|IN|RU|KZ|AU|NZ)-/);
     assert.equal(cf(l.split(':')[0]), false);
   }
   assert.ok(!body.includes('104.17.156.117'));

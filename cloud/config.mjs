@@ -111,5 +111,13 @@ export const SEEDS = [
 // Region prior for a Guangdong Unicom line: HK/TW/JP routes are usually the
 // shortest, KR/SG next, generic Asia-labelled pools last. A prior, not a
 // filter; sustained-download validation decides who publishes.
-export const REGION_WEIGHT = Object.freeze({ HK: 10, TW: 10, JP: 9, KR: 8, SG: 8, AS: 5 });
+// Core Asia first; nearby regions (Russian Far East, Central Asia, AU/NZ)
+// may enter only on sustained-download merit at a lower prior. Far regions
+// (US/Europe/...) are excluded in the parser, and a generic "Asia/Unicom"
+// label without a specific region is not evidence enough to publish.
+export const REGION_WEIGHT = Object.freeze({
+  HK: 10, TW: 10, JP: 9, MO: 9, KR: 8, SG: 8,
+  MY: 7, PH: 6, ID: 6, VN: 6, TH: 6, IN: 5,
+  RU: 5, KZ: 5, AU: 4, NZ: 3
+});
 export const ASIA_REGIONS = Object.freeze(Object.keys(REGION_WEIGHT));

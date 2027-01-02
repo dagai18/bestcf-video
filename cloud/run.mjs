@@ -41,7 +41,7 @@ export function verify(root) {
       audit.checked[item.key]?.sourceId===item.sourceId &&
       audit.qualified.some(x=>x.key===item.key) && state.votes[item.key]?.verdict!=='avoid','evidence');
     check(typeof item.source==='string' && item.source.length<=40 &&
-      ['HK','TW','JP','KR','SG','AS'].includes(item.region),'label');
+      ['HK','TW','JP','MO','KR','SG','MY','PH','ID','VN','TH','IN','RU','KZ','AU','NZ'].includes(item.region),'label');
   }
   const expected=list.map(line).join('\n')+'\n';
   check(PATHS.every(p=>raw(root,p)?.toString('utf8')===expected),'paths');

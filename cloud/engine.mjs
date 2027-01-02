@@ -166,8 +166,10 @@ export function rank(qualified, previous, state, now) {
   }
   return chosen;
 }
+const CORE_ASIA = new Set(['HK', 'TW', 'JP', 'MO', 'KR', 'SG', 'MY', 'PH', 'ID', 'VN', 'TH', 'IN']);
 export function line(x) {
-  return x.key + '#反代-亚洲-' + x.region + '-' + x.source + '-' + ipv4(x.key);
+  const scope = CORE_ASIA.has(x.region) ? '亚洲' : '周边';
+  return x.key + '#反代-' + scope + '-' + x.region + '-' + x.source + '-' + ipv4(x.key);
 }
 function evaluate(c, test, state, now) {
   const h = state.history[c.key] ??= { runs: [] };
