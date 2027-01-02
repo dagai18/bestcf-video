@@ -3,7 +3,7 @@
   "last_discovery": 1798862373,
   "sources": {
     "cfyes": {
-      "checked": 6,
+      "checked": 8,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "e322aa1c679968e0",
@@ -14,13 +14,13 @@
       "last_ok": 1798866467,
       "ok_rounds": 3,
       "overlap": 0.0,
-      "passed": 6,
+      "passed": 8,
       "status": "active",
       "tier": "active",
       "url": "https://bestcf.tools12345.com/cfyes/ipv4.txt"
     },
     "hub": {
-      "checked": 11,
+      "checked": 13,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "eb0ee1e26d844960",
@@ -31,13 +31,13 @@
       "last_ok": 1798866467,
       "ok_rounds": 3,
       "overlap": 0,
-      "passed": 11,
+      "passed": 13,
       "status": "seed",
       "tier": "seed",
       "url": "https://cfhub.1molchuan.top/api/v1/pools"
     },
     "joname": {
-      "checked": 15,
+      "checked": 21,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "75dbd36703a989e6",
@@ -48,7 +48,7 @@
       "last_ok": 1798866467,
       "ok_rounds": 3,
       "overlap": 0.0,
-      "passed": 15,
+      "passed": 21,
       "status": "active",
       "tier": "active",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt"
@@ -71,7 +71,7 @@
       "url": "https://www.wetest.vip/page/cloudflare/address_v4.html"
     },
     "zhixuan": {
-      "checked": 18,
+      "checked": 23,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "b18e41d1e3848c4e",
@@ -82,7 +82,7 @@
       "last_ok": 1798866467,
       "ok_rounds": 3,
       "overlap": 0.0,
-      "passed": 18,
+      "passed": 23,
       "status": "active",
       "tier": "active",
       "url": "https://bestcf.tools12345.com/zhixuanwang/ipv4-onlyip.txt"
