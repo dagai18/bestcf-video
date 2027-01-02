@@ -1,0 +1,35 @@
+{
+  "note": "Samuel 2027-01-02 real playback on Guangdong Unicom: 3 usable, 3 unreachable (-1). Maintained by Muse from his reports; bot only reads this file.",
+  "entries": [
+    {
+      "key": "104.17.148.114:443",
+      "verdict": "good",
+      "until": 1799475960000
+    },
+    {
+      "key": "172.67.207.26:443",
+      "verdict": "good",
+      "until": 1799475960000
+    },
+    {
+      "key": "103.31.4.7:443",
+      "verdict": "good",
+      "until": 1799475960000
+    },
+    {
+      "key": "172.64.83.52:443",
+      "verdict": "avoid",
+      "until": 1799130360000
+    },
+    {
+      "key": "104.27.115.53:443",
+      "verdict": "avoid",
+      "until": 1799130360000
+    },
+    {
+      "key": "172.64.152.135:443",
+      "verdict": "avoid",
+      "until": 1799130360000
+    }
+  ]
+}

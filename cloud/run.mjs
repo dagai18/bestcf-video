@@ -3,8 +3,8 @@ import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync, ren
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash, randomUUID } from 'node:crypto';
-import { check, cause, endpoint } from './net.mjs';
-import { PATHS, AUDIT, STATE, POLICY as P } from './config.mjs';
+import { check, cause, endpoint, hash } from './net.mjs';
+import { PATHS, AUDIT, STATE, FEEDBACK, POLICY as P } from './config.mjs';
 import { round, line, validTest } from './engine.mjs';
 
 function file(root,name) {
@@ -50,12 +50,17 @@ export async function run(root,{now=Date.now(),input='',collect,measure}={}) {
   const saved=raw(root,STATE);
   const state=saved?JSON.parse(saved):{version:1};
   check(state.version===1,'version');
-  if(!input.trim() && state.lastRun && now-state.lastRun>=0 && now-state.lastRun<P.duplicate) {
+  const fileInput=raw(root,FEEDBACK)?.toString('utf8')??'';
+  // A changed feedback file bypasses the duplicate-trigger skip so new
+  // playback verdicts take effect on the next trigger, not 20 minutes later.
+  const feedbackChanged=fileInput.trim()!=='' && hash(fileInput)!==state.feedbackHash;
+  if(!input.trim() && !feedbackChanged && state.lastRun &&
+    now-state.lastRun>=0 && now-state.lastRun<P.duplicate) {
     return {mode:'skipped',lastMode:state.lastMode};
   }
   const old=raw(root,PATHS[0])?.toString('utf8')??'';
   const before=snapshot(root);
-  const {audit,body}=await round({state,old,now,input,collect,measure});
+  const {audit,body}=await round({state,old,now,input,fileInput,collect,measure});
   if(body===null) audit.before=before;
   else {
     check(audit.entries.length>=2 && audit.entries.every(x=>validTest(audit.tests[x.key])),'guard');

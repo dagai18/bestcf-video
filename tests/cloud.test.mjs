@@ -10,7 +10,7 @@ import { check, endpoint, publicIP, safeURL, cf, request } from '../cloud/net.mj
 import { discover, linked, gitSource } from '../cloud/discovery.mjs';
 import { parseSource, sources, loadSource, mirror, accountForFailures } from '../cloud/sources.mjs';
 import { TRACE, probe, segment, metrics, traceOK } from '../cloud/probe.mjs';
-import { feedback, rank, round, validTest } from '../cloud/engine.mjs';
+import { feedback, fileFeedback, rank, round, validTest } from '../cloud/engine.mjs';
 import { run, verify } from '../cloud/run.mjs';
 
 // No sockets are opened by any test. Addresses are inert parser fixtures.
@@ -261,6 +261,30 @@ test('真人好评优先，不能豁免失败，卡顿反馈暂时排除，过�
   assert.ok(!c.body.includes(A));
   feedback('',state,[],t0+10*DAY);assert.deepEqual(state.votes,{});
   assert.throws(()=>feedback('invalid',state,[A],t0),/feedback/);
+});
+test('文件反馈多条排除与好评，内容不变不重放，坏条目忽略且期限封顶',async()=>{
+  const state={};
+  const text=JSON.stringify({entries:[
+    {key:A,verdict:'avoid',until:t0+3*DAY},
+    {key:B,verdict:'good',until:t0+365*DAY},
+    {key:'999.1.1.1:443',verdict:'avoid',until:t0+DAY},
+    {key:D,verdict:'bogus',until:t0+DAY},
+    {key:E,verdict:'avoid',until:t0-1}]});
+  assert.equal(fileFeedback(text,state,t0),2);
+  assert.equal(state.votes[A].verdict,'avoid');
+  assert.equal(state.votes[B].until,t0+7*DAY);
+  assert.equal(fileFeedback(text,state,t0+half),0);
+  assert.equal(fileFeedback('not json',state,t0),0);
+  const r=await round({now:t0,state,old:body(A,B,D),fileInput:'',collect:lab([A,B,D]),
+    measure:measure({[B]:pass(700)})});
+  assert.ok(!r.body.includes(A));
+  assert.equal(r.audit.entries[0].key,B);
+});
+test('同 /24 只测一条也只发布一条',async()=>{
+  const {audit}=await round({now:t0,collect:lab([A,C,B]),measure:measure()});
+  assert.equal(Object.keys(audit.tests).length,2);
+  assert.ok(audit.tests[B] && Boolean(audit.tests[A])!==Boolean(audit.tests[C]));
+  assert.equal(audit.entries.length,2);
 });
 test('定时触发去重，历史只短暂延用，失效来源不保留',async t=>{
   const root=temp(t);

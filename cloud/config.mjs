@@ -6,9 +6,15 @@ export const PATHS = [
 ];
 export const STATE = 'ip/cloud-state.json';
 export const AUDIT = 'ip/cloud-audit.json';
+// Maintainer-written playback feedback (good/slow/avoid with expiry). The bot
+// only reads it; see fileFeedback in engine.mjs. Never put secrets here.
+export const FEEDBACK = 'ip/feedback.json';
 export const BENCH = 'speed.cloudflare.com';
 export const POLICY = Object.freeze({
-  limit: 6, probeCount: 16, parallel: 4, bytes: 262144, perWave: 3, waves: 2,
+  // Publish up to 12 qualified entries (never pad with failures) and probe 32
+  // candidates per round at 8-way parallelism: worst-case probe time stays
+  // ~2 waves x 4 batches x ~10s + 25s separation, far under the 16m job cap.
+  limit: 12, probeCount: 32, parallel: 8, bytes: 262144, perWave: 3, waves: 2,
   pause: 1500, separate: 25000, startMs: 900, gapMs: 650, totalMs: 3600,
   minMbps: 2, margin: 1.18, wins: 3, discoverEvery: 6 * H,
   maxAdded: 6, maxDynamic: 20, maxDynamicFetch: 8,
