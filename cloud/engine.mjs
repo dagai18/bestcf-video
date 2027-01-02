@@ -141,6 +141,14 @@ export function rank(qualified,previous,state,now) {
   }
   if(!top) return [];
   const chosen=[top];
+  // User-verified good entries that pass this round are always retained,
+  // even if one slow cloud segment dragged their score down: real playback
+  // on the user's line outranks cloud metrics. Still one per /24.
+  for(const x of qualified.filter(x=>x.vote===1)) {
+    if(chosen.length>=P.limit) break;
+    if(!chosen.some(y=>ipv4(y.key)===ipv4(x.key) || prefix(y.key)===prefix(x.key)))
+      chosen.push(x);
+  }
   while(chosen.length<P.limit) {
     const groups=new Set(chosen.flatMap(x=>x.groups));
     // Backups favour Unicom-labelled and multi-source entries over raw cloud

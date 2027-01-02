@@ -280,6 +280,14 @@ test('文件反馈多条排除与好评，内容不变不重放，坏条目忽�
   assert.ok(!r.body.includes(A));
   assert.equal(r.audit.entries[0].key,B);
 });
+test('好评条目合格必保留，不被云端低分挤出',()=>{
+  const rows=Array.from({length:20},(_,i)=>({key:'104.16.'+i+'.1:443',score:100-i,
+    vote:0,affinity:1,groups:['g'+i]}));
+  rows.push({key:B,score:40,vote:1,affinity:1,groups:['one']});
+  const order=rank(rows,[],{},t0);
+  assert.equal(order.length,P.limit);
+  assert.ok(order.some(x=>x.key===B));
+});
 test('同 /24 只测一条也只发布一条',async()=>{
   const {audit}=await round({now:t0,collect:lab([A,C,B]),measure:measure()});
   assert.equal(Object.keys(audit.tests).length,2);
