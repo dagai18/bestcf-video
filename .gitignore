@@ -1,2 +1,6 @@
 __pycache__/
-*.pyc
+*.py[cod]
+*.dpapi
+.env
+.local/
+*.log

@@ -1,352 +1,325 @@
 #!/usr/bin/env python3
-"""bestcf-video 全新优选（2027-01-02 推倒重来）。
-
-新方法：只用「优选域名」入口（域名:443#备注），不用 CF 官方优选 IP 名单、
-不用反代/中转 IP、不用本地测速数据、不用探针。
-
-诚实说明：edgetunnel 的 worker 跑在 Cloudflare 上，任何入口最终都进 CF。
-优选域名与旧名单的区别在入口形态：地址栏填的是大厂/社区维护的域名，
-由 DNS 解析到 CF 边缘（SNI/Host 仍是用户自己的 worker 域名），
-而不是一份扫描出来的 CF IP 或第三方反代服务器 IP 列表。
-
-选法（证据驱动，不靠境外 runner 测速排序）：
-1. 多个域名源取共识：VPS789 监测榜（约每 30 分钟更新、带时间戳）、
-   精选域名迷你版、亚洲企业域名、YGKKK 维护域名、全量域名池，
-   加一份社区汇总的官方大厂域名种子。
-2. 硬门槛：域名经 DoH 解析，A 记录必须落在 Cloudflare 官方网段内
-   （每轮拉官方 ips-v4 核对）。这一步把「反代换域名壳」和非 CF 域名挡掉。
-3. 连通门槛：对解析 IP 做 TLS 握手 + /cdn-cgi/trace（SNI=该域名），
-   证明它确实是活着的 CF 边缘入口。runner 在境外，其延迟/colo
-   不能代表广东联通线路，只作存活门槛和极小权重 tiebreak，不作主排名。
-4. 粘性排名：分数与历史 EMA 混合，上一轮榜首有小额守擂加成，
-   挑战者要明显更好才换榜首，避免每 30 分钟洗牌换掉用户单选的节点。
-5. 多样性：同一维护者后缀最多 1 条进前列，前 3 名尽量不同类别，
-   这样 #1 不行时 #2 是真备选。
-
-输出：ip/fresh.txt 为主名单（14 条），ip/panel.txt 与所有旧名单路径
-同步同一份内容，旧名单在所有入口消失。源失效自动跳过，不阻塞整轮；
-全部源失效时保留上一轮名单不覆盖。
-"""
+"""Fetch dated nominations. Only the Windows probe can qualify an entry."""
+import argparse
+import html
 import ipaddress
 import json
 import os
 import re
-import socket
-import ssl
 import sys
+import tempfile
 import time
+import unittest
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = {"User-Agent": "bestcf-video-fresh/1.0 (+https://github.com/dagai18/bestcf-video)"}
-TIMEOUT = 15
-LIST_SIZE = 14
-
-# (名称, URL, 类别, 基础权重) —— 权重只表达源的证据强度，不是速度
-SOURCES = [
-    ("VPS789监测", "https://bestcf.tools12345.com/vps789/top50.txt", "监测", 30),
-    ("精选迷你", "https://bestcf.tools12345.com/domain/mini.txt", "精选", 22),
-    ("亚洲域名", "https://bestcf.tools12345.com/domain/Domain-Asia.txt", "亚洲", 10),
-    ("YGKKK维护", "https://bestcf.tools12345.com/domain/ygkkk/all.txt", "维护", 14),
-    ("域名全量", "https://bestcf.tools12345.com/domain/all.txt", "全量", 4),
-]
-# 同源镜像兜底（主站拉不到时用，仍算同一个源，不重复计共识）
-MIRRORS = {
-    "VPS789监测": "https://bestcf.pages.dev/vps789/top50.txt",
-    "域名全量": "https://bestcf.pages.dev/domain/all.txt",
-}
-# 社区「CloudFlare 优选域名汇总」里的官方大厂域名种子，每轮都要过解析门槛
-OFFICIAL_SEED = [
-    "www.visa.com.hk", "www.visa.com.tw", "www.visa.com.sg", "www.shopify.com",
-    "mfa.gov.ua", "store.ubi.com", "time.is", "icook.hk", "icook.tw",
-    "japan.com", "singapore.com", "www.digitalocean.com", "staticdelivery.nexusmods.com",
-]
-SEED_WEIGHT = 18
-# 社区维护的三网优选域名种子（维护者用 DNS 把域名指向较好的 CF 入口，
-# 与企业域名是不同路线；每轮同样要过 CF 官方网段解析门槛）
-MAINTAINER_SEED = [
-    "cf.090227.xyz", "saas.sin.fan", "cf.877774.xyz", "cu.877774.xyz",
-    "cloudflare.182682.xyz", "cloudflare-dl.byoip.top",
-]
-MAINTAINER_WEIGHT = 16
-
-# Cloudflare 官方 IPv4 网段（兜底值；每轮优先拉官方 ips-v4 刷新）
-CF_CIDRS_FALLBACK = [
-    "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22",
-    "141.101.64.0/18", "108.162.192.0/18", "190.93.240.0/20", "188.114.96.0/20",
-    "197.234.240.0/22", "198.41.128.0/17", "162.158.0.0/15", "104.16.0.0/13",
-    "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22",
-]
-
-DOMAIN_RE = re.compile(r"^(?=.{4,253}$)([a-z0-9-]+\.)+[a-z]{2,}$")
-IP_RE = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
+ROOT = Path(__file__).resolve().parents[1]
+CFG = json.loads((ROOT / "sources.json").read_text(encoding="utf-8-sig"))
+P = CFG["policy"]
+PIN = tuple(ipaddress.IPv4Network(x) for x in CFG["pinned_ipv4"])
+TAGS = ("wet", "hub", "template", "worker")
+FILES = ("ip/fresh.txt", "ip/panel.txt", "ip/video.txt", "ip/cf.txt", "ip/proxy.txt",
+         "ip/all.txt", "ip/unicom.txt", "ip/proxy-stable.txt", "domain/all.txt")
+HIST, QUEUE = "ip/fresh-history.json", "ip/candidates.json"
+TTL = P["valid_hours"] * 3600
+UA = "bestcf-video/2 (+https://github.com/dagai18/bestcf-video)"
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return r.read().decode("utf-8", "ignore")
+def valid_ip(ip, nets=PIN):
+    try:
+        addr = ipaddress.IPv4Address(ip)
+        return str(addr) == ip and addr.is_global and any(addr in n for n in PIN) and any(addr in n for n in nets)
+    except (ValueError, TypeError):
+        return False
 
 
-def parse_entries(text):
-    """解析 域名:端口#备注 行，只留域名（IP 条目一律丢弃），只留 443。"""
-    out = []
-    for line in text.splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        addr = line.split("#", 1)[0].strip().lower()
-        if ":" in addr:
-            host, _, port = addr.rpartition(":")
-            if port != "443":
+def fetch(url, limit=1200000, timeout=12):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        b = resp.read(limit + 1)
+        if resp.status != 200 or not resp.url.startswith("https://") or len(b) > limit:
+            raise ValueError("invalid HTTPS response")
+        return b.decode("utf-8-sig")
+
+
+def networks(get=fetch):
+    nets = tuple(ipaddress.IPv4Network(s.strip()) for s in get(CFG["ranges_url"]).splitlines() if s.strip())
+    if len(set(nets)) < 10 or any(n.prefixlen < 12 for n in nets):
+        raise ValueError("unexpected ips-v4")
+    return nets
+
+
+def fresh(src, ts, now):
+    return type(ts) is int and -180 <= now - ts <= 60 * CFG[src]["max_age_minutes"]
+
+
+def parse_wet(text):
+    tz = timezone(timedelta(hours=CFG["wet"]["timezone_offset"]))
+    for row in re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", text):
+        cells = {k: html.unescape(re.sub(r"<[^>]*>", "", v)).strip()
+                 for k, v in re.findall(r"""(?is)<td\b[^>]*?data-label=['"]([^'"]+)['"][^>]*>(.*?)</td>""", row)}
+        if cells.get("线路名称") == "联通":
+            try:
+                dt = datetime.strptime(cells["更新时间"], "%Y-%m-%d %H:%M:%S")
+                yield cells["优选地址"], int(dt.replace(tzinfo=tz).timestamp())
+            except (KeyError, ValueError):
                 continue
-        else:
-            host = addr
-        if IP_RE.match(host) or not DOMAIN_RE.match(host):
+
+
+def parse_hub(text):
+    data = json.loads(text)
+    for pool in data["pools"]:
+        if pool.get("isp") == "unicom" and pool.get("family") == 4 and pool.get("published") is True:
+            for item in pool["ips"]:
+                yield item["ip"], data["updated_at"]
+
+
+def collect(now, nets, get=fetch):
+    def source(src):
+        try:
+            parser = parse_hub if src == "hub" else parse_wet
+            rows = list(parser(get(CFG[src]["url"])))
+            entries = sorted({(ip, ts) for ip, ts in rows if valid_ip(ip, nets) and fresh(src, ts, now)})
+            newest = max((ts for _, ts in rows if type(ts) is int), default=0)
+            stamp = time.strftime("%Y-%m-%d %H:%M:%SZ", time.gmtime(newest)) if newest else "missing"
+            print(f"{src} rows={len(rows)} eligible={len(entries)} latest={stamp}")
+            return [{"ip": ip, "src": src, "at": ts} for ip, ts in entries]
+        except Exception as exc:
+            print(f"::warning::source {src} unavailable ({type(exc).__name__})")
+            return []
+
+    pool = {}
+    with ThreadPoolExecutor(2) as ex:
+        for group in ex.map(source, ("wet", "hub")):
+            for item in group:
+                pool.setdefault(item["ip"], item)
+    return list(pool.values())[:60]
+
+
+def blank():
+    return {"version": 2, "seen": 0, "profile": "", "records": {}, "order": [],
+            "challenger": "", "started": False}
+
+
+def integer(n, low, high):
+    return type(n) is int and low <= n <= high
+
+
+def quality(row):
+    # Worst cold start, worst complete block, worst read pause, warm block.
+    if row.get("passes") != 2 or type(row.get("passes")) is not int:
+        return None
+    keys = ("start", "block", "gap", "warm")
+    caps = [P["max_" + k + "_ms"] for k in keys]
+    if any(not integer(row.get(k), 1, limit) for k, limit in zip(keys, caps)):
+        return None
+    if row["warm"] > row["block"] or row["gap"] > row["block"]:
+        return None
+    parts = [row[k] / limit for k, limit in zip(keys, caps)]
+    return round(100 - sum(w * x for w, x in zip((32, 16, 30, 22), parts)), 2)
+
+
+def ingest(h, report, now, nets):
+    if (not isinstance(report, dict) or report.get("v") != 2
+            or not integer(report.get("at"), now - 3600, now + 180)
+            or not re.fullmatch(r"[0-9a-f]{12}", str(report.get("profile", "")))
+            or not isinstance(report.get("items"), list)
+            or not 1 <= len(report["items"]) <= P["max_candidates"]):
+        raise ValueError("invalid or expired local report")
+    ts = report["at"]
+    validated = {}
+    for row in report["items"]:
+        if not isinstance(row, dict):
+            raise ValueError("malformed observation")
+        ip, src = row.get("ip"), row.get("src")
+        if not valid_ip(ip, nets) or src not in TAGS or ip in validated:
+            raise ValueError("invalid or duplicate candidate")
+        validated[ip] = (src, quality(row))
+    if ts <= h["seen"]:
+        print("duplicate/older local report ignored")
+        return False
+    if report["profile"] != h["profile"]:
+        started = h["started"]
+        h.update(blank())
+        h.update(profile=report["profile"], started=started)
+    h["seen"] = ts
+    records = h["records"]
+    for ip, (src, q) in validated.items():
+        if q is None:
+            records.pop(ip, None)
             continue
-        if host not in out:
-            out.append(host)
-    return out
+        old = records.get(ip, {})
+        if ts - old.get("at", 0) > TTL:
+            old = {}
+        records[ip] = {"src": old.get("src", src), "at": ts, "n": min(old.get("n", 0)+1, 12),
+                       "ema": round(0.62*q + 0.38*old.get("ema", q), 2)}
+        h["started"] = True
+    print("report tested=%d qualified=%d" % (len(validated), sum(q is not None for _, q in validated.values())))
+    return True
 
 
-def cf_networks():
-    try:
-        nets = [ipaddress.ip_network(l.strip()) for l in fetch(
-            "https://www.cloudflare.com/ips-v4").splitlines() if l.strip()]
-        if len(nets) >= 10:
-            return nets
-    except Exception as e:
-        print(f"ips-v4 拉取失败，用兜底网段: {e}")
-    return [ipaddress.ip_network(c) for c in CF_CIDRS_FALLBACK]
+def rank(h, now, nets, new):
+    rec = h["records"] = {ip: v for ip, v in h["records"].items()
+                          if valid_ip(ip, nets) and -180 <= now-v["at"] <= TTL and v["src"] in TAGS}
+    # Keep EMA for other addresses, but never promote a stale reserve.
+    active = [ip for ip, r in rec.items() if r["at"] == h["seen"]]
+    last = h["order"][0] if h["order"] else None
+    if not active:
+        h.update(order=[], challenger="")
+        return []
+    def score(ip):
+        r = rec[ip]
+        return r["ema"] + min(4, r["n"]-1)
 
-
-def doh_a(domain):
-    """用 DoH 拿真实 A 记录（绕开本地 fake-IP DNS）。"""
-    url = f"https://cloudflare-dns.com/dns-query?name={domain}&type=A"
-    req = urllib.request.Request(url, headers={**UA, "accept": "application/dns-json"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        j = json.load(r)
-    return [a["data"] for a in j.get("Answer", []) if a.get("type") == 1]
-
-
-def tls_trace(domain, ip):
-    """TLS 握手 + /cdn-cgi/trace，返回 (colo, 秒) 或 (None, 秒)。"""
-    t0 = time.time()
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    try:
-        with socket.create_connection((ip, 443), timeout=8) as s:
-            with ctx.wrap_socket(s, server_hostname=domain) as ss:
-                ss.sendall(f"GET /cdn-cgi/trace HTTP/1.1\r\nHost: {domain}\r\n"
-                           f"User-Agent: curl\r\nConnection: close\r\n\r\n".encode())
-                data = ss.recv(8192).decode("utf-8", "ignore")
-        colo = None
-        for line in data.splitlines():
-            if line.startswith("colo="):
-                colo = line[5:].strip()
-        return colo, time.time() - t0
-    except Exception:
-        return None, time.time() - t0
-
-
-def suffix_key(domain):
-    """多样性键：维护者后缀（如 cf.3666888.xyz / ygkkk.dpdns.org）归为一组。"""
-    parts = domain.split(".")
-    return ".".join(parts[-3:]) if len(parts) >= 4 else domain
-
-
-def load_history():
-    p = os.path.join(ROOT, "ip", "fresh-history.json")
-    try:
-        with open(p, encoding="utf-8") as f:
-            h = json.load(f)
-        if isinstance(h, dict) and h.get("version") == 1:
-            return h
-    except Exception:
-        pass
-    return {"version": 1, "ema": {}, "rounds": {}, "last_top": None}
-
-
-def collect():
-    """拉各源，返回 {域名: {score, sources, category}} 与源状态报告。"""
-    cand = {}
-    report = []
-    for name, url, cat, weight in SOURCES:
-        try:
-            entries = parse_entries(fetch(url))
-        except Exception as e:
-            mirror = MIRRORS.get(name)
-            entries = []
-            if mirror:
-                try:
-                    entries = parse_entries(fetch(mirror))
-                    report.append(f"{name}: 主站失败({e})，镜像拿到 {len(entries)} 条")
-                except Exception as e2:
-                    report.append(f"{name}: 失败跳过 ({e2})")
+    ranked = sorted(active, key=lambda ip: (-score(ip), ip))
+    top = ranked[0]
+    if last in active:
+        top = last
+        if new:
+            best = ranked[0]
+            stronger = (best != last and rec[best]["at"] == h["seen"]
+                        and score(best) >= score(last) + P["switch_margin"])
+            if stronger and h["challenger"] == best:
+                top = best
+                h["challenger"] = ""
             else:
-                report.append(f"{name}: 失败跳过 ({e})")
-        if entries:
-            if not any(name in r for r in report):
-                report.append(f"{name}: {len(entries)} 条域名")
-            n = len(entries)
-            for i, d in enumerate(entries):
-                # 源内名次衰减：榜首拿满权重，末尾拿 40%
-                s = weight * (1 - 0.6 * i / max(n - 1, 1))
-                c = cand.setdefault(d, {"score": 0.0, "sources": [], "category": cat})
-                c["score"] += s
-                c["sources"].append(name)
-                if weight >= 22:
-                    c["category"] = cat
-    for d in OFFICIAL_SEED:
-        c = cand.setdefault(d, {"score": 0.0, "sources": [], "category": "官方"})
-        c["score"] += SEED_WEIGHT
-        c["sources"].append("官方种子")
-        c["category"] = "官方"
-    for d in MAINTAINER_SEED:
-        c = cand.setdefault(d, {"score": 0.0, "sources": [], "category": "维护"})
-        c["score"] += MAINTAINER_WEIGHT
-        c["sources"].append("维护种子")
-        if c["category"] not in ("官方", "监测"):
-            c["category"] = "维护"
-    return cand, report
-
-
-def validate(cand, nets):
-    """解析门槛 + TLS 存活门槛。返回通过者 dict（附 colo/延迟）。"""
-    domains = sorted(cand, key=lambda d: -cand[d]["score"])[:80]
-
-    def check(d):
-        try:
-            ips = doh_a(d)
-        except Exception:
-            return d, None
-        if not ips:
-            return d, None
-        in_cf = [ip for ip in ips
-                 if any(ipaddress.ip_address(ip) in net for net in nets)]
-        # 必须全部解析到 CF 官方网段，才不是反代壳/非 CF 域名
-        if len(in_cf) != len(ips):
-            return d, None
-        colo, secs = tls_trace(d, in_cf[0])
-        return d, {"ips": in_cf, "colo": colo, "secs": secs}
-
-    passed = {}
-    with ThreadPoolExecutor(max_workers=16) as ex:
-        for d, info in ex.map(check, domains):
-            if info:
-                passed[d] = info
-    # TLS 环境异常（如本地 fake-IP 拦截）时全员无 colo：只靠解析门槛，不误杀
-    tls_ok = [d for d, i in passed.items() if i["colo"]]
-    if passed and len(tls_ok) < max(3, len(passed) * 0.2):
-        print(f"警告: TLS trace 仅 {len(tls_ok)}/{len(passed)} 成功，疑似运行环境拦截，"
-              "本轮只用解析门槛")
-        for i in passed.values():
-            i["tls_unavailable"] = True
+                h["challenger"] = best if stronger else ""
     else:
-        passed = {d: i for d, i in passed.items() if i["colo"]}
-    return passed
+        h["challenger"] = ""
+    result = [top]
+    # One /24 per published node. Prefer a distinct /16 and source for #2.
+    while len(result) < P["max_nodes"]:
+        rest = [ip for ip in ranked if all(ip.rsplit(".", 1)[0] != x.rsplit(".", 1)[0] for x in result)]
+        if not rest:
+            break
+        def diversity(ip):
+            group = ip.split(".")[:2]
+            diff = all(group != x.split(".")[:2] for x in result)
+            other = all(rec[ip]["src"] != rec[x]["src"] for x in result)
+            return (int(diff) + int(other), diff, score(ip))
+        result.append(max(rest, key=diversity))
+    h["order"] = result
+    return result
 
 
-def rank(cand, passed, history):
-    ema, rounds = history["ema"], history["rounds"]
-    scored = []
-    for d, info in passed.items():
-        base = cand[d]["score"]
-        # 共识加成：被多个独立源收录
-        base += 6 * (len(set(cand[d]["sources"])) - 1)
-        # 存活轮次加成（封顶），新域名靠共识也能进榜
-        base += min(rounds.get(d, 0), 20) * 0.5
-        # runner 延迟只作极小 tiebreak（不能代表联通线路）
-        if info.get("colo") and not info.get("tls_unavailable"):
-            base += max(0.0, 2.0 - info["secs"])
-        final = 0.65 * base + 0.35 * ema.get(d, base)
-        if d == history.get("last_top"):
-            final *= 1.05  # 守擂加成：挑战者要明显更好才换榜首
-        scored.append((d, final, base))
-    scored.sort(key=lambda x: -x[1])
+def render(h):
+    return "".join(f"{ip}:443#CFv4-{CFG[h['records'][ip]['src']]['label']}-本机双测-{ip}\n" for ip in h["order"])
 
-    # 多样性贪心：同后缀惩罚；前 3 名同类别惩罚
-    picked, used_suffix, used_cat = [], {}, {}
-    pool = list(scored)
-    while pool and len(picked) < LIST_SIZE:
-        best, best_adj = None, -1e18
-        for d, final, base in pool:
-            adj = final
-            if used_suffix.get(suffix_key(d)):
-                adj -= 25
-            if len(picked) < 3 and used_cat.get(cand[d]["category"]):
-                adj -= 20
-            if adj > best_adj:
-                best, best_adj = (d, final, base), adj
-        picked.append(best)
-        pool.remove(best)
-        used_suffix[suffix_key(best[0])] = True
-        used_cat[cand[best[0]]["category"]] = True
-    return picked
+
+def save(path, s):
+    if path.exists() and path.read_bytes() == s.encode("utf-8"):
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        f.write(s.encode("utf-8"))
+    try:
+        os.replace(f.name, path)
+    finally:
+        Path(f.name).unlink(missing_ok=True)
+
+
+def dumps(x):
+    return json.dumps(x, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def read(root, name, default):
+    path = root / name
+    return json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else default
+
+
+def verify(root, now):
+    h = read(root, HIST, blank())
+    if h.get("version") != 2 or not h.get("started"):
+        print("WAITING_LOCAL | legacy lists untouched, no v2 recommendation")
+        return
+    order = h["order"]
+    if (len(order) > P["max_nodes"] or len({ip.rsplit(".", 1)[0] for ip in order}) != len(order)
+            or any(not valid_ip(ip) or h["records"][ip]["at"] != h["seen"]
+                   or not -180 <= now-h["records"][ip]["at"] <= TTL for ip in order)):
+        raise ValueError("invalid publication state")
+    for name in FILES:
+        if (root/name).read_text(encoding="utf-8") != render(h):
+            raise ValueError("inconsistent output " + name)
+    print(f"verified paths={len(FILES)} nodes={len(order)}")
+
+
+def run(root, now, report=None, dry=False, get=fetch, scheduled=False):
+    h = read(root, HIST, blank())
+    if h.get("version") == 1:
+        h = blank()
+    if h.get("version") != 2:
+        raise ValueError("unknown history version")
+    queue = read(root, QUEUE, {})
+    recent = 0 <= now - queue.get("at", 0) < 20*60
+    # Even a duplicate trigger must enforce expiry and ingest a pending observation.
+    if recent and (scheduled or report):
+        nets = tuple(ipaddress.IPv4Network(n) for n in queue["ranges"] if n in CFG["pinned_ipv4"])
+        if len(nets) < 10:
+            raise ValueError("invalid cached ranges")
+        print("using recent source snapshot")
+    else:
+        try:
+            nets = tuple(n for n in networks(get) if n in PIN)
+            if len(nets) < 10:
+                raise ValueError("insufficient overlap with pinned ranges")
+        except Exception as exc:
+            print(f"::warning::ips-v4 unavailable ({type(exc).__name__}), pinned ranges only")
+            nets = PIN
+        rows = collect(now, nets, get)
+        if rows:
+            queue = {"at": now, "ranges": [str(n) for n in nets], "items": rows}
+        else:
+            print("::warning::no new public candidates; previous queue dates unchanged")
+    new = ingest(h, report, now, nets) if report else False
+    order = rank(h, now, nets, new)
+    active = sum(r["at"] == h["seen"] for r in h["records"].values())
+    print(f"queue={len(queue.get('items', []))} valid={active} publish={len(order)}")
+    if not h["started"]:
+        print("WAITING_LOCAL | legacy lists untouched, no v2 recommendation")
+    elif not order:
+        print("::warning::NO_VALID_NODES | no stale or untested fallback")
+    else:
+        print(render(h).strip())
+    if dry:
+        print("dry-run: no writes")
+        return
+    if queue:
+        save(root / QUEUE, dumps(queue))
+    if h["started"]:
+        for path in FILES:
+            save(root / path, render(h))
+    if h["seen"] or h["started"]:
+        save(root / HIST, dumps(h))
+    verify(root, now)
 
 
 def main():
-    if "--self-test" in sys.argv:
-        assert parse_entries("www.shopify.com:443#x\n104.18.1.1:443#ip丢弃\n"
-                             "mfa.gov.ua:8443#非443丢弃\ntime.is\n") == \
-            ["www.shopify.com", "time.is"]
-        assert suffix_key("yg1.ygkkk.dpdns.org") == "ygkkk.dpdns.org"
-        assert suffix_key("www.shopify.com") == "www.shopify.com"
-        nets = [ipaddress.ip_network(c) for c in CF_CIDRS_FALLBACK]
-        assert any(ipaddress.ip_address("104.18.42.54") in n for n in nets)
-        assert not any(ipaddress.ip_address("117.177.57.169") in n for n in nets)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        suite = unittest.defaultTestLoader.discover(str(ROOT / "scripts"), pattern="test_*.py")
+        result = unittest.TextTestRunner(verbosity=1).run(suite)
+        if not result.wasSuccessful() or not result.testsRun:
+            raise SystemExit(1)
         print("self-test ok")
         return
-
-    cand, report = collect()
-    for r in report:
-        print(r)
-    if not cand:
-        print("全部源失效，保留上一轮名单")
+    now = int(time.time())
+    if args.verify:
+        verify(ROOT, now)
         return
-    nets = cf_networks()
-    passed = validate(cand, nets)
-    print(f"候选 {len(cand)} 个域名，解析+连通门槛通过 {len(passed)} 个")
-    if len(passed) < 6:
-        print("通过者太少，保留上一轮名单不覆盖")
-        return
-
-    history = load_history()
-    picked = rank(cand, passed, history)
-
-    lines = []
-    for d, final, base in picked:
-        cat = cand[d]["category"]
-        src = "+".join(sorted(set(cand[d]["sources"])))
-        colo = passed[d].get("colo") or "-"
-        lines.append(f"{d}:443#优选域名-{cat}-{src}")
-        print(f"{d} score={final:.1f} cat={cat} src={src} colo(runner)={colo}")
-    content = "\n".join(lines) + "\n"
-
-    # 主名单 + panel + 所有旧路径同步同一份，旧名单无处可订阅
-    targets = ["ip/fresh.txt", "ip/panel.txt", "ip/video.txt", "ip/cf.txt",
-               "ip/proxy.txt", "ip/all.txt", "ip/unicom.txt",
-               "ip/proxy-stable.txt", "domain/all.txt"]
-    for t in targets:
-        p = os.path.join(ROOT, t)
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(content)
-
-    # 更新历史（EMA + 存活轮次），只保留仍在候选池的
-    for d, final, base in picked:
-        history["ema"][d] = round(0.5 * history["ema"].get(d, base) + 0.5 * base, 2)
-        history["rounds"][d] = history["rounds"].get(d, 0) + 1
-    history["ema"] = {d: v for d, v in history["ema"].items() if d in cand}
-    history["rounds"] = {d: v for d, v in history["rounds"].items() if d in cand}
-    history["last_top"] = picked[0][0]
-    history["updated"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
-    with open(os.path.join(ROOT, "ip", "fresh-history.json"), "w", encoding="utf-8") as f:
-        json.dump(history, f, ensure_ascii=False, indent=1)
-    print(f"已写 {len(lines)} 条到 fresh.txt 等 {len(targets)} 个路径")
+    msg = os.environ.get("LOCAL_REPORT", "")
+    if len(msg) > 5000:
+        raise ValueError("oversized local report")
+    run(ROOT, now, json.loads(msg) if msg else None, args.dry_run,
+        scheduled=os.environ.get("GITHUB_ACTIONS") == "true")
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     main()
