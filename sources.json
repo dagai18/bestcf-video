@@ -1,425 +1,60 @@
 {
-  "comment": "2027-01-01主人要求panel.txt全部中转IP(28条), 不再混CF优选/普通反代。中转IP=非CF官方段的第三方中转服务器(借道把流量转进CF, 入口决定落地机房), kind=relay源取自ym-cfip中转IP池十四源口径(CM打包/IPDB/天诚实测/NiREvil每日池/万物分国/CB验证/千启聚合/RX扫描/Emilia验证/Farel扫描/Wwuyi/IPDB全量/LeilaoMi/家宽); cf.txt/proxy.txt等原榜不变。速度真Mbps; 探针必须下满25MB; 广东探针筛选排名",
-  "sources": [
-    {
-      "kind": "ip",
-      "name": "vvHan-三网带测速",
-      "url": "https://bestcf.pages.dev/vvhan/ipv4.txt"
-    },
-    {
-      "kind": "ip",
-      "name": "Gslege-带测速",
-      "url": "https://bestcf.pages.dev/gslege/Cfxyz.txt"
-    },
-    {
-      "kind": "ip",
-      "name": "WeTest-三网",
-      "url": "https://bestcf.pages.dev/wetest/ipv4.txt"
-    },
-    {
-      "kind": "ip",
-      "name": "CFYes-三网",
-      "url": "https://bestcf.pages.dev/cfyes/ipv4.txt"
-    },
-    {
-      "kind": "ip",
-      "name": "IPDB-官方优选",
-      "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt"
-    },
-    {
-      "kind": "ip",
-      "name": "Yuanxiawan-分地区",
-      "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt"
-    },
-    {
-      "kind": "ip",
-      "name": "LancelotRar-扫描Top50",
-      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/main/best-cf-ip-scanned-top50.txt"
-    },
-    {
-      "kind": "ip",
-      "name": "NiREvil-海外延迟",
-      "url": "https://bestcf.pages.dev/nirevil/ipv4.txt"
-    },
-    {
-      "kind": "domain",
-      "name": "VPS789-TOP50域名",
-      "url": "https://bestcf.pages.dev/vps789/top50.txt"
-    },
-    {
-      "kind": "domain",
-      "name": "BestCF-优选域名全量",
-      "url": "https://bestcf.pages.dev/domain/all.txt"
-    },
-    {
-      "name": "MJZ-联通反代带测速",
-      "url": "https://cf.junzhen.qzz.io/best_ips.txt",
-      "kind": "proxy"
-    },
-    {
-      "name": "CM-反代",
-      "url": "https://bestcf.pages.dev/cmliu/all.txt",
-      "kind": "proxy"
-    },
-    {
-      "name": "天诚-反代",
-      "url": "https://bestcf.pages.dev/tiancheng/all.txt",
-      "kind": "proxy"
-    },
-    {
-      "name": "Mia-反代",
-      "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "kind": "proxy"
-    },
-    {
-      "name": "JieChaoCC-自动优选",
-      "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
-      "kind": "ip"
-    },
-    {
-      "name": "ZhiXuan-优选",
-      "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
-      "kind": "ip"
-    },
-    {
-      "name": "LZ-联通反代",
-      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
-      "kind": "proxy"
-    },
-    {
-      "name": "辣子鸡-反代",
-      "url": "https://bestcf.pages.dev/lzj/all.txt",
-      "kind": "proxy"
-    },
-    {
-      "name": "天诚2-反代",
-      "url": "https://bestcf.pages.dev/tiancheng2/all.txt",
-      "kind": "proxy"
-    },
-    {
-      "name": "IPDB-优选反代",
-      "url": "https://ipdb.api.030101.xyz/?type=bestproxy&country=true",
-      "kind": "proxy"
-    },
-    {
-      "kind": "proxy",
-      "name": "GuardSkill-反代精选",
-      "url": "https://raw.githubusercontent.com/GuardSkill/CFOpt/main/proxyip-best.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "SS-移动反代",
-      "url": "https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "MJZ-电信反代",
-      "url": "https://cf.junzhen.qzz.io/best_ips_bj.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "Cdngogo-反代",
-      "url": "https://raw.githubusercontent.com/cdngogo/CFIP/refs/heads/main/best_ips.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "Bigshark-反代",
-      "url": "https://raw.githubusercontent.com/bigshark1024/cfip/refs/heads/main/best_ips.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "burylove-亚洲反代",
-      "url": "https://raw.githubusercontent.com/burylove-baby/cf-ips/refs/heads/main/asia.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "PAzzxb-家宽反代",
-      "url": "https://raw.githubusercontent.com/PAzzxb/cf-residential-ips/refs/heads/main/%E5%AE%B6%E5%AE%BD%E5%85%A5%E5%8F%A3_%E5%B7%B2%E9%AA%8C%E8%AF%8121.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "sdfiuhwieuh-地区精选",
-      "url": "https://raw.githubusercontent.com/sdfiuhwieuh/cf-node-selector/main/out/regions_best.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "chris202010-反代",
-      "url": "https://raw.githubusercontent.com/chris202010/yxym/main/proxyip.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "KafeMars-美国反代",
-      "url": "https://raw.githubusercontent.com/KafeMars/best-ips-domains/main/BestProxyIPs_US"
-    },
-    {
-      "kind": "proxy",
-      "name": "love-ztm-小池",
-      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/best_ips.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "S5公益-反代",
-      "url": "https://bestcf.pages.dev/s5gy/mini.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "xgonce-实测池",
-      "url": "https://raw.githubusercontent.com/xgonce/Cloudflare_IP/main/result.csv"
-    },
-    {
-      "kind": "proxy",
-      "name": "LeilaoMi-美国精选",
-      "url": "https://raw.githubusercontent.com/LeilaoMi/cf-proxyip-us/main/docs/best.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "CB-X2-Jun-反代",
-      "url": "https://raw.githubusercontent.com/CB-X2-Jun/cf-proxyip-lists/main/proxyip.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "FarelRA-实测池",
-      "url": "https://raw.githubusercontent.com/FarelRA/proxyip-tracker/main/result/tested-ips.csv"
-    },
-    {
-      "kind": "proxy",
-      "name": "Wwuyi123-反代",
-      "url": "https://raw.githubusercontent.com/Wwuyi123/CF-Proxyip/main/ips_with_country/allowed_ips_with_country.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "千启-HK反代",
-      "url": "https://raw.githubusercontent.com/qianqikang900-lang/proxyip/main/proxyip-HK.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "千启-SG反代",
-      "url": "https://raw.githubusercontent.com/qianqikang900-lang/proxyip/main/proxyip-SG.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "qjt0409-HK反代",
-      "url": "https://raw.githubusercontent.com/qjt0409/CFcdn/main/by-region/HK.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "qjt0409-JP反代",
-      "url": "https://raw.githubusercontent.com/qjt0409/CFcdn/main/by-region/JP.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "万物社区-JP反代",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/JP.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "万物社区-SG反代",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/SG.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "RX-JP反代",
-      "url": "https://raw.githubusercontent.com/rxsweet/scan-proxyip/Master/proxy-scaner/proxy_list/proxyList_JP.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "RX-SG反代",
-      "url": "https://raw.githubusercontent.com/rxsweet/scan-proxyip/Master/proxy-scaner/proxy_list/proxyList_SG.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "wshdliu-美国住宅",
-      "url": "https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/main/output/add.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "Romaluo-混合池",
-      "url": "https://raw.githubusercontent.com/Romaluo/cf-ip/refs/heads/main/IP.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "xianyuyimu-家宽池",
-      "url": "https://raw.githubusercontent.com/xianyuyimu/cfip/refs/heads/main/results/ip.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "天诚-JP反代",
-      "url": "https://bestcf.pages.dev/tiancheng/jp.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "天诚-SG反代",
-      "url": "https://bestcf.pages.dev/tiancheng/sg.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "天诚-HK反代",
-      "url": "https://bestcf.pages.dev/tiancheng/hk.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "天诚-KR反代",
-      "url": "https://bestcf.pages.dev/tiancheng/kr.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "天诚-TW反代",
-      "url": "https://bestcf.pages.dev/tiancheng/tw.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "S5公益-JP反代",
-      "url": "https://bestcf.pages.dev/s5gy/jp.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "S5公益-SG反代",
-      "url": "https://bestcf.pages.dev/s5gy/sg.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "S5公益-HK反代",
-      "url": "https://bestcf.pages.dev/s5gy/hk.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "万物社区-KR反代",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/KR.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "万物社区-TW反代",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/TW.txt"
-    },
-    {
-      "kind": "proxy",
-      "name": "万物社区-HK反代",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/HK.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "CM-中转打包",
-      "url": "https://zip.cm.edu.kg/all.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "IPDB-中转优选",
-      "url": "https://ipdb.api.030101.xyz/?type=bestproxy&country=true"
-    },
-    {
-      "kind": "relay",
-      "name": "天诚-中转实测",
-      "url": "https://api.soso.sryze.cc/AutoSubFBot.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "NiREvil-中转每日池",
-      "url": "https://raw.githubusercontent.com/arynsr/proxyip-daily/main/proxy-ips.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "万物-中转HK",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/HK.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "万物-中转JP",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/JP.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "万物-中转SG",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/SG.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "万物-中转KR",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/KR.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "万物-中转TW",
-      "url": "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/TW.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "CB-中转验证",
-      "url": "https://raw.githubusercontent.com/CB-X2-Jun/cf-proxyip-lists/main/public/proxyips.json"
-    },
-    {
-      "kind": "relay",
-      "name": "千启-中转聚合",
-      "url": "https://raw.githubusercontent.com/qianqikang900-lang/proxyip/main/proxyip.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "RX-中转JP",
-      "url": "https://raw.githubusercontent.com/rxsweet/scan-proxyip/Master/proxy-scaner/proxy_list/proxyList_JP.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "RX-中转SG",
-      "url": "https://raw.githubusercontent.com/rxsweet/scan-proxyip/Master/proxy-scaner/proxy_list/proxyList_SG.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "Emilia-中转验证",
-      "url": "https://raw.githubusercontent.com/papapapapdelesia/Emilia/main/Data/alive.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "Farel-中转扫描",
-      "url": "https://raw.githubusercontent.com/FarelRA/proxyip-tracker/main/result/ips.csv"
-    },
-    {
-      "kind": "relay",
-      "name": "Wwuyi-中转",
-      "url": "https://raw.githubusercontent.com/Wwuyi123/CF-Proxyip/main/ips_with_country/all_ips_with_country.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "IPDB-中转全量",
-      "url": "https://ipdb.api.030101.xyz/?type=proxy&country=true"
-    },
-    {
-      "kind": "relay",
-      "name": "LeilaoMi-中转US",
-      "url": "https://raw.githubusercontent.com/LeilaoMi/cf-proxyip-us/main/docs/all.txt"
-    },
-    {
-      "kind": "relay",
-      "name": "家宽-中转US",
-      "url": "https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/main/output/proxyip.txt"
-    },
-    {
-      "name": "LuoLi-洛璃亚洲",
-      "kind": "proxy",
-      "url": "https://bestcf.tools12345.com/luoli/all.txt"
-    },
-    {
-      "name": "Joname-聚合优选",
-      "kind": "ip",
-      "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt"
-    },
-    {
-      "name": "duduskying-HK反代",
-      "kind": "proxy",
-      "url": "https://raw.githubusercontent.com/duduskying/bestcf-IP/main/hk.txt"
-    },
-    {
-      "name": "duduskying-JP反代",
-      "kind": "proxy",
-      "url": "https://raw.githubusercontent.com/duduskying/bestcf-IP/main/jp.txt"
-    },
-    {
-      "name": "duduskying-SG反代",
-      "kind": "proxy",
-      "url": "https://raw.githubusercontent.com/duduskying/bestcf-IP/main/sg.txt"
-    },
-    {
-      "name": "duduskying-TW反代",
-      "kind": "proxy",
-      "url": "https://raw.githubusercontent.com/duduskying/bestcf-IP/main/tw.txt"
-    }
-  ]
+ "comment": "2027-01-02 推倒重来：只用优选域名源。旧 CF优选/反代/中转/本地画像源全部删除。权重只表达源的证据强度，不是速度。脚本内嵌同一份配置，本文件仅作说明。",
+ "official_seed": [
+  "www.visa.com.hk",
+  "www.visa.com.tw",
+  "www.visa.com.sg",
+  "www.shopify.com",
+  "mfa.gov.ua",
+  "store.ubi.com",
+  "time.is",
+  "icook.hk",
+  "icook.tw",
+  "japan.com",
+  "singapore.com",
+  "www.digitalocean.com",
+  "staticdelivery.nexusmods.com"
+ ],
+ "sources": [
+  {
+   "kind": "domain",
+   "mirror": "https://bestcf.pages.dev/vps789/top50.txt",
+   "name": "VPS789监测",
+   "url": "https://bestcf.tools12345.com/vps789/top50.txt",
+   "weight": 30
+  },
+  {
+   "kind": "domain",
+   "name": "精选迷你",
+   "url": "https://bestcf.tools12345.com/domain/mini.txt",
+   "weight": 22
+  },
+  {
+   "kind": "domain",
+   "name": "亚洲域名",
+   "url": "https://bestcf.tools12345.com/domain/Domain-Asia.txt",
+   "weight": 10
+  },
+  {
+   "kind": "domain",
+   "name": "YGKKK维护",
+   "url": "https://bestcf.tools12345.com/domain/ygkkk/all.txt",
+   "weight": 14
+  },
+  {
+   "kind": "domain",
+   "mirror": "https://bestcf.pages.dev/domain/all.txt",
+   "name": "域名全量",
+   "url": "https://bestcf.tools12345.com/domain/all.txt",
+   "weight": 4
+  }
+ ],
+ "maintainer_seed": [
+  "cf.090227.xyz",
+  "saas.sin.fan",
+  "cf.877774.xyz",
+  "cu.877774.xyz",
+  "cloudflare.182682.xyz",
+  "cloudflare-dl.byoip.top"
+ ]
 }

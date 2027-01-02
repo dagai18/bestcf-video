@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "ema": {
+  "www.shopify.com": 78.13,
+  "cu.877774.xyz": 56.75,
+  "store.ubi.com": 71.04,
+  "staticdelivery.nexusmods.com": 45.92,
+  "jobsdb.com": 44.74,
+  "saas.sin.fan": 43.64,
+  "cloudflare.182682.xyz": 41.21,
+  "cf.090227.xyz": 39.85,
+  "yg1.ygkkk.dpdns.org": 36.68,
+  "www.asda.com": 30.68,
+  "www.mfyx.cn": 30.0,
+  "kickstarter.com": 29.63,
+  "serviceshub.samsclub.com": 29.57,
+  "www.bis.gov": 29.27
+ },
+ "rounds": {
+  "www.shopify.com": 1,
+  "cu.877774.xyz": 1,
+  "store.ubi.com": 1,
+  "staticdelivery.nexusmods.com": 1,
+  "jobsdb.com": 1,
+  "saas.sin.fan": 1,
+  "cloudflare.182682.xyz": 1,
+  "cf.090227.xyz": 1,
+  "yg1.ygkkk.dpdns.org": 1,
+  "www.asda.com": 1,
+  "www.mfyx.cn": 1,
+  "kickstarter.com": 1,
+  "serviceshub.samsclub.com": 1,
+  "www.bis.gov": 1
+ },
+ "last_top": "www.shopify.com",
+ "updated": "2027-01-02 01:35 UTC"
+}
