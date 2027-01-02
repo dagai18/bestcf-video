@@ -1,7 +1,7 @@
 {
-  "at": 1798889863392,
+  "at": 1798891661528,
   "mode": "published",
-  "lastPublished": 1798889863392,
+  "lastPublished": 1798891661528,
   "discovery": {
     "skipped": true
   },
@@ -121,14 +121,14 @@
     {
       "id": "lzj",
       "status": "active",
-      "count": 9,
-      "updated": 1798884180000
+      "count": 11,
+      "updated": 1798891380000
     },
     {
       "id": "cm",
       "status": "active",
-      "count": 22,
-      "updated": 1798889520000
+      "count": 20,
+      "updated": 1798891320000
     },
     {
       "id": "mjz",
@@ -140,7 +140,7 @@
       "id": "ipdb",
       "status": "active",
       "count": 114,
-      "updated": 1798889863392
+      "updated": 1798891661528
     },
     {
       "id": "bury",
@@ -245,7 +245,7 @@
       "updated": 1794264375000
     }
   ],
-  "pool": 1176,
+  "pool": 1175,
   "checked": {
     "8.35.211.41:443": {
       "key": "8.35.211.41:443",
@@ -262,20 +262,20 @@
         "sdf"
       ]
     },
-    "45.149.186.133:443": {
-      "key": "45.149.186.133:443",
+    "45.76.208.253:443": {
+      "key": "45.76.208.253:443",
       "groups": [
         "gh/duduskying",
         "gh/qjt0409",
         "gh/love-ztm"
       ],
-      "region": "HK",
+      "region": "JP",
       "unicom": true,
       "source": "LZ联通",
       "sourceId": "lz",
       "sourceIds": [
-        "dudu-hk",
-        "cfcdn-hk",
+        "dudu-jp",
+        "cfcdn-jp",
         "lz"
       ]
     },
@@ -296,137 +296,6 @@
         "dudu-tw",
         "guard",
         "apac"
-      ]
-    },
-    "82.22.31.122:443": {
-      "key": "82.22.31.122:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/guardskill",
-        "gh/bigshark1024"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "Bigshark",
-      "sourceId": "bigshark",
-      "sourceIds": [
-        "tc2",
-        "dudu-hk",
-        "cfcdn-hk",
-        "guard",
-        "bigshark"
-      ]
-    },
-    "96.9.228.241:443": {
-      "key": "96.9.228.241:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/guardskill"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "CFcdnHK",
-      "sourceId": "cfcdn-hk",
-      "sourceIds": [
-        "tc2",
-        "dudu-hk",
-        "cfcdn-hk",
-        "guard"
-      ]
-    },
-    "57.182.89.177:443": {
-      "key": "57.182.89.177:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/guardskill",
-        "gh/romaluo"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "duduskyingJP",
-      "sourceId": "dudu-jp",
-      "sourceIds": [
-        "tc2",
-        "dudu-jp",
-        "guard",
-        "romaluo"
-      ]
-    },
-    "13.115.139.162:443": {
-      "key": "13.115.139.162:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/guardskill"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "CFcdnJP",
-      "sourceId": "cfcdn-jp",
-      "sourceIds": [
-        "tc2",
-        "dudu-jp",
-        "cfcdn-jp",
-        "guard"
-      ]
-    },
-    "80.96.156.58:443": {
-      "key": "80.96.156.58:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/love-ztm"
-      ],
-      "region": "JP",
-      "unicom": true,
-      "source": "LZ联通",
-      "sourceId": "lz",
-      "sourceIds": [
-        "dudu-jp",
-        "cfcdn-jp",
-        "lz"
-      ]
-    },
-    "103.143.81.178:443": {
-      "key": "103.143.81.178:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/guardskill",
-        "gh/weduolijia"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "APAC反代",
-      "sourceId": "apac",
-      "sourceIds": [
-        "dudu-hk",
-        "cfcdn-hk",
-        "guard",
-        "apac"
-      ]
-    },
-    "151.242.189.238:443": {
-      "key": "151.242.189.238:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "TW",
-      "unicom": false,
-      "source": "duduskyingTW",
-      "sourceId": "dudu-tw",
-      "sourceIds": [
-        "tc-tw",
-        "dudu-tw",
-        "sdf"
       ]
     },
     "85.121.245.104:443": {
@@ -450,176 +319,27 @@
         "bigshark"
       ]
     },
-    "168.138.165.174:443": {
-      "key": "168.138.165.174:443",
-      "groups": [
-        "030101.xyz",
-        "gh/rxsweet"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "IPDB反代",
-      "sourceId": "ipdb",
-      "sourceIds": [
-        "ipdb",
-        "rx-sg"
-      ]
-    },
-    "198.13.38.68:443": {
-      "key": "198.13.38.68:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "CFcdnJP",
-      "sourceId": "cfcdn-jp",
-      "sourceIds": [
-        "tc-jp",
-        "dudu-jp",
-        "cfcdn-jp",
-        "sdf"
-      ]
-    },
-    "213.110.71.130:443": {
-      "key": "213.110.71.130:443",
-      "groups": [
-        "gh/qianqikang900-lang"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "千启HK",
-      "sourceId": "qq-hk",
-      "sourceIds": [
-        "qq-hk"
-      ]
-    },
-    "149.28.19.44:443": {
-      "key": "149.28.19.44:443",
+    "45.149.186.133:443": {
+      "key": "45.149.186.133:443",
       "groups": [
         "gh/duduskying",
         "gh/qjt0409",
         "gh/love-ztm"
       ],
-      "region": "JP",
+      "region": "HK",
       "unicom": true,
       "source": "LZ联通",
       "sourceId": "lz",
       "sourceIds": [
-        "dudu-jp",
-        "cfcdn-jp",
+        "dudu-hk",
+        "cfcdn-hk",
         "lz"
       ]
     },
-    "140.245.65.122:443": {
-      "key": "140.245.65.122:443",
-      "groups": [
-        "gh/wanwushequ",
-        "gh/romaluo"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "Romaluo",
-      "sourceId": "romaluo",
-      "sourceIds": [
-        "ww-kr",
-        "romaluo"
-      ]
-    },
-    "38.55.192.169:443": {
-      "key": "38.55.192.169:443",
-      "groups": [
-        "gh/burylove-baby",
-        "gh/duduskying",
-        "gh/guardskill"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "burylove亚洲",
-      "sourceId": "bury",
-      "sourceIds": [
-        "bury",
-        "dudu-hk",
-        "guard"
-      ]
-    },
-    "149.28.25.176:443": {
-      "key": "149.28.25.176:443",
-      "groups": [
-        "gh/wwuyi123"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "Wwuyi",
-      "sourceId": "wwuyi",
-      "sourceIds": [
-        "wwuyi"
-      ]
-    },
-    "43.254.164.45:8443": {
-      "key": "43.254.164.45:8443",
+    "96.9.228.241:443": {
+      "key": "96.9.228.241:443",
       "groups": [
         "pages.dev",
-        "gh/duduskying",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "duduskyingHK",
-      "sourceId": "dudu-hk",
-      "sourceIds": [
-        "tc-hk",
-        "dudu-hk",
-        "sdf"
-      ]
-    },
-    "156.233.230.237:443": {
-      "key": "156.233.230.237:443",
-      "groups": [
-        "gh/qianqikang900-lang"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "千启HK",
-      "sourceId": "qq-hk",
-      "sourceIds": [
-        "qq-hk"
-      ]
-    },
-    "56.68.92.77:443": {
-      "key": "56.68.92.77:443",
-      "groups": [
-        "gh/love-ztm",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "MY",
-      "unicom": true,
-      "source": "LZ联通",
-      "sourceId": "lz",
-      "sourceIds": [
-        "lz",
-        "sdf"
-      ]
-    },
-    "206.237.19.51:443": {
-      "key": "206.237.19.51:443",
-      "groups": [
-        "gh/romaluo"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "Romaluo",
-      "sourceId": "romaluo",
-      "sourceIds": [
-        "romaluo"
-      ]
-    },
-    "149.104.6.15:443": {
-      "key": "149.104.6.15:443",
-      "groups": [
         "gh/duduskying",
         "gh/qjt0409",
         "gh/guardskill"
@@ -629,93 +349,10 @@
       "source": "CFcdnHK",
       "sourceId": "cfcdn-hk",
       "sourceIds": [
+        "tc2",
         "dudu-hk",
         "cfcdn-hk",
         "guard"
-      ]
-    },
-    "123.111.169.70:2096": {
-      "key": "123.111.169.70:2096",
-      "groups": [
-        "pages.dev",
-        "gh/guardskill",
-        "gh/weduolijia"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "APAC反代",
-      "sourceId": "apac",
-      "sourceIds": [
-        "tc2",
-        "guard",
-        "apac"
-      ]
-    },
-    "140.245.70.145:443": {
-      "key": "140.245.70.145:443",
-      "groups": [
-        "gh/wanwushequ"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "万物KR",
-      "sourceId": "ww-kr",
-      "sourceIds": [
-        "ww-kr"
-      ]
-    },
-    "150.230.63.93:443": {
-      "key": "150.230.63.93:443",
-      "groups": [
-        "030101.xyz"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "IPDB反代",
-      "sourceId": "ipdb",
-      "sourceIds": [
-        "ipdb"
-      ]
-    },
-    "64.176.62.94:443": {
-      "key": "64.176.62.94:443",
-      "groups": [
-        "gh/wwuyi123"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "Wwuyi",
-      "sourceId": "wwuyi",
-      "sourceIds": [
-        "wwuyi"
-      ]
-    },
-    "172.104.161.151:443": {
-      "key": "172.104.161.151:443",
-      "groups": [
-        "gh/rxsweet"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "RXSG",
-      "sourceId": "rx-sg",
-      "sourceIds": [
-        "rx-sg"
-      ]
-    },
-    "202.182.111.175:443": {
-      "key": "202.182.111.175:443",
-      "groups": [
-        "pages.dev",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "地区精选",
-      "sourceId": "sdf",
-      "sourceIds": [
-        "tc-jp",
-        "sdf"
       ]
     },
     "178.239.117.224:443": {
@@ -737,282 +374,63 @@
         "sdf"
       ]
     },
-    "154.12.25.131:8443": {
-      "key": "154.12.25.131:8443",
-      "groups": [
-        "gh/qianqikang900-lang"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "千启HK",
-      "sourceId": "qq-hk",
-      "sourceIds": [
-        "qq-hk"
-      ]
-    },
-    "38.55.198.63:443": {
-      "key": "38.55.198.63:443",
-      "groups": [
-        "gh/burylove-baby"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "burylove亚洲",
-      "sourceId": "bury",
-      "sourceIds": [
-        "bury"
-      ]
-    },
-    "159.65.1.74:443": {
-      "key": "159.65.1.74:443",
+    "82.22.31.122:443": {
+      "key": "82.22.31.122:443",
       "groups": [
         "pages.dev",
-        "gh/burylove-baby",
         "gh/duduskying",
+        "gh/qjt0409",
+        "gh/guardskill",
         "gh/bigshark1024"
       ],
-      "region": "SG",
+      "region": "HK",
       "unicom": false,
       "source": "Bigshark",
       "sourceId": "bigshark",
       "sourceIds": [
         "tc2",
-        "bury",
-        "dudu-sg",
+        "dudu-hk",
+        "cfcdn-hk",
+        "guard",
         "bigshark"
       ]
     },
-    "14.198.167.222:8443": {
-      "key": "14.198.167.222:8443",
+    "103.143.81.178:443": {
+      "key": "103.143.81.178:443",
       "groups": [
-        "gh/romaluo"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "Romaluo",
-      "sourceId": "romaluo",
-      "sourceIds": [
-        "romaluo"
-      ]
-    },
-    "78.105.183.11:8443": {
-      "key": "78.105.183.11:8443",
-      "groups": [
-        "pages.dev",
         "gh/duduskying",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "TW",
-      "unicom": false,
-      "source": "duduskyingTW",
-      "sourceId": "dudu-tw",
-      "sourceIds": [
-        "tc-tw",
-        "dudu-tw",
-        "sdf"
-      ]
-    },
-    "192.46.231.158:443": {
-      "key": "192.46.231.158:443",
-      "groups": [
-        "gh/rxsweet"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "RXSG",
-      "sourceId": "rx-sg",
-      "sourceIds": [
-        "rx-sg"
-      ]
-    },
-    "130.94.29.155:443": {
-      "key": "130.94.29.155:443",
-      "groups": [
-        "gh/wanwushequ"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "万物KR",
-      "sourceId": "ww-kr",
-      "sourceIds": [
-        "ww-kr"
-      ]
-    },
-    "161.33.135.154:443": {
-      "key": "161.33.135.154:443",
-      "groups": [
-        "gh/wwuyi123"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "Wwuyi",
-      "sourceId": "wwuyi",
-      "sourceIds": [
-        "wwuyi"
-      ]
-    },
-    "8.219.97.248:443": {
-      "key": "8.219.97.248:443",
-      "groups": [
-        "030101.xyz"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "IPDB反代",
-      "sourceId": "ipdb",
-      "sourceIds": [
-        "ipdb"
-      ]
-    },
-    "151.242.188.203:443": {
-      "key": "151.242.188.203:443",
-      "groups": [
+        "gh/qjt0409",
+        "gh/guardskill",
         "gh/weduolijia"
       ],
-      "region": "TW",
+      "region": "HK",
       "unicom": false,
       "source": "APAC反代",
       "sourceId": "apac",
       "sourceIds": [
+        "dudu-hk",
+        "cfcdn-hk",
+        "guard",
         "apac"
       ]
     },
-    "154.94.225.83:443": {
-      "key": "154.94.225.83:443",
-      "groups": [
-        "gh/qianqikang900-lang"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "千启HK",
-      "sourceId": "qq-hk",
-      "sourceIds": [
-        "qq-hk"
-      ]
-    },
-    "219.76.13.169:443": {
-      "key": "219.76.13.169:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/wwuyi123"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "duduskyingHK",
-      "sourceId": "dudu-hk",
-      "sourceIds": [
-        "dudu-hk",
-        "wwuyi"
-      ]
-    },
-    "64.110.79.66:8443": {
-      "key": "64.110.79.66:8443",
+    "57.182.89.177:443": {
+      "key": "57.182.89.177:443",
       "groups": [
         "pages.dev",
-        "gh/guardskill"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "GuardSkill",
-      "sourceId": "guard",
-      "sourceIds": [
-        "tc-kr",
-        "guard"
-      ]
-    },
-    "141.98.198.177:443": {
-      "key": "141.98.198.177:443",
-      "groups": [
+        "gh/duduskying",
+        "gh/guardskill",
         "gh/romaluo"
       ],
       "region": "JP",
       "unicom": false,
-      "source": "Romaluo",
-      "sourceId": "romaluo",
+      "source": "duduskyingJP",
+      "sourceId": "dudu-jp",
       "sourceIds": [
+        "tc2",
+        "dudu-jp",
+        "guard",
         "romaluo"
-      ]
-    },
-    "95.182.95.204:443": {
-      "key": "95.182.95.204:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/guardskill"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "CFcdnHK",
-      "sourceId": "cfcdn-hk",
-      "sourceIds": [
-        "dudu-hk",
-        "cfcdn-hk",
-        "guard"
-      ]
-    },
-    "161.118.197.115:443": {
-      "key": "161.118.197.115:443",
-      "groups": [
-        "gh/burylove-baby"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "burylove亚洲",
-      "sourceId": "bury",
-      "sourceIds": [
-        "bury"
-      ]
-    },
-    "132.226.224.232:443": {
-      "key": "132.226.224.232:443",
-      "groups": [
-        "030101.xyz"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "IPDB反代",
-      "sourceId": "ipdb",
-      "sourceIds": [
-        "ipdb"
-      ]
-    },
-    "157.245.150.6:443": {
-      "key": "157.245.150.6:443",
-      "groups": [
-        "gh/rxsweet"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "RXSG",
-      "sourceId": "rx-sg",
-      "sourceIds": [
-        "rx-sg"
-      ]
-    },
-    "154.37.155.122:443": {
-      "key": "154.37.155.122:443",
-      "groups": [
-        "gh/qianqikang900-lang"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "千启HK",
-      "sourceId": "qq-hk",
-      "sourceIds": [
-        "qq-hk"
-      ]
-    },
-    "131.186.26.94:443": {
-      "key": "131.186.26.94:443",
-      "groups": [
-        "gh/wanwushequ"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "万物KR",
-      "sourceId": "ww-kr",
-      "sourceIds": [
-        "ww-kr"
       ]
     },
     "108.160.135.122:443": {
@@ -1032,25 +450,252 @@
         "lz"
       ]
     },
-    "159.138.34.52:443": {
-      "key": "159.138.34.52:443",
+    "156.244.57.227:443": {
+      "key": "156.244.57.227:443",
       "groups": [
-        "pages.dev"
+        "gh/duduskying",
+        "gh/bigshark1024",
+        "gh/wwuyi123"
       ],
       "region": "HK",
       "unicom": false,
-      "source": "天诚HK",
-      "sourceId": "tc-hk",
+      "source": "Wwuyi",
+      "sourceId": "wwuyi",
       "sourceIds": [
-        "tc-hk"
+        "dudu-sg",
+        "bigshark",
+        "wwuyi"
       ]
     },
-    "5.226.49.161:443": {
-      "key": "5.226.49.161:443",
+    "23.225.64.71:443": {
+      "key": "23.225.64.71:443",
+      "groups": [
+        "gh/qianqikang900-lang"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "千启HK",
+      "sourceId": "qq-hk",
+      "sourceIds": [
+        "qq-hk"
+      ]
+    },
+    "18.162.147.146:443": {
+      "key": "18.162.147.146:443",
+      "groups": [
+        "gh/romaluo"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "Romaluo",
+      "sourceId": "romaluo",
+      "sourceIds": [
+        "romaluo"
+      ]
+    },
+    "168.138.165.174:443": {
+      "key": "168.138.165.174:443",
+      "groups": [
+        "030101.xyz",
+        "gh/rxsweet"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "IPDB反代",
+      "sourceId": "ipdb",
+      "sourceIds": [
+        "ipdb",
+        "rx-sg"
+      ]
+    },
+    "78.105.183.11:8443": {
+      "key": "78.105.183.11:8443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "TW",
+      "unicom": false,
+      "source": "duduskyingTW",
+      "sourceId": "dudu-tw",
+      "sourceIds": [
+        "tc-tw",
+        "dudu-tw",
+        "sdf"
+      ]
+    },
+    "13.115.139.162:443": {
+      "key": "13.115.139.162:443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/guardskill"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "CFcdnJP",
+      "sourceId": "cfcdn-jp",
+      "sourceIds": [
+        "tc2",
+        "dudu-jp",
+        "cfcdn-jp",
+        "guard"
+      ]
+    },
+    "103.41.5.166:443": {
+      "key": "103.41.5.166:443",
+      "groups": [
+        "gh/qianqikang900-lang"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "千启HK",
+      "sourceId": "qq-hk",
+      "sourceIds": [
+        "qq-hk"
+      ]
+    },
+    "80.96.156.58:443": {
+      "key": "80.96.156.58:443",
+      "groups": [
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/love-ztm"
+      ],
+      "region": "JP",
+      "unicom": true,
+      "source": "LZ联通",
+      "sourceId": "lz",
+      "sourceIds": [
+        "dudu-jp",
+        "cfcdn-jp",
+        "lz"
+      ]
+    },
+    "103.141.183.85:443": {
+      "key": "103.141.183.85:443",
+      "groups": [
+        "pages.dev",
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "地区精选",
+      "sourceId": "sdf",
+      "sourceIds": [
+        "tc-jp",
+        "sdf"
+      ]
+    },
+    "139.162.24.28:443": {
+      "key": "139.162.24.28:443",
+      "groups": [
+        "gh/burylove-baby"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "burylove亚洲",
+      "sourceId": "bury",
+      "sourceIds": [
+        "bury"
+      ]
+    },
+    "23.156.153.40:443": {
+      "key": "23.156.153.40:443",
+      "groups": [
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/guardskill"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "CFcdnHK",
+      "sourceId": "cfcdn-hk",
+      "sourceIds": [
+        "dudu-hk",
+        "cfcdn-hk",
+        "guard"
+      ]
+    },
+    "131.186.26.94:443": {
+      "key": "131.186.26.94:443",
+      "groups": [
+        "gh/wanwushequ"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "万物KR",
+      "sourceId": "ww-kr",
+      "sourceIds": [
+        "ww-kr"
+      ]
+    },
+    "172.104.161.205:443": {
+      "key": "172.104.161.205:443",
+      "groups": [
+        "gh/rxsweet"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "RXSG",
+      "sourceId": "rx-sg",
+      "sourceIds": [
+        "rx-sg"
+      ]
+    },
+    "101.33.68.172:443": {
+      "key": "101.33.68.172:443",
+      "groups": [
+        "pages.dev",
+        "gh/guardskill",
+        "gh/bigshark1024"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "Bigshark",
+      "sourceId": "bigshark",
+      "sourceIds": [
+        "tc-kr",
+        "guard",
+        "bigshark"
+      ]
+    },
+    "140.245.65.122:443": {
+      "key": "140.245.65.122:443",
+      "groups": [
+        "gh/wanwushequ",
+        "gh/romaluo"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "Romaluo",
+      "sourceId": "romaluo",
+      "sourceIds": [
+        "ww-kr",
+        "romaluo"
+      ]
+    },
+    "154.44.25.191:8443": {
+      "key": "154.44.25.191:8443",
+      "groups": [
+        "gh/qianqikang900-lang"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "千启HK",
+      "sourceId": "qq-hk",
+      "sourceIds": [
+        "qq-hk"
+      ]
+    },
+    "151.242.189.32:443": {
+      "key": "151.242.189.32:443",
       "groups": [
         "gh/weduolijia"
       ],
-      "region": "JP",
+      "region": "TW",
       "unicom": false,
       "source": "APAC反代",
       "sourceId": "apac",
@@ -1058,8 +703,221 @@
         "apac"
       ]
     },
-    "8.39.125.124:8443": {
-      "key": "8.39.125.124:8443",
+    "43.254.164.45:8443": {
+      "key": "43.254.164.45:8443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "duduskyingHK",
+      "sourceId": "dudu-hk",
+      "sourceIds": [
+        "tc-hk",
+        "dudu-hk",
+        "sdf"
+      ]
+    },
+    "152.70.253.44:443": {
+      "key": "152.70.253.44:443",
+      "groups": [
+        "030101.xyz"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "IPDB反代",
+      "sourceId": "ipdb",
+      "sourceIds": [
+        "ipdb"
+      ]
+    },
+    "161.33.135.154:443": {
+      "key": "161.33.135.154:443",
+      "groups": [
+        "gh/wwuyi123"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "Wwuyi",
+      "sourceId": "wwuyi",
+      "sourceIds": [
+        "wwuyi"
+      ]
+    },
+    "161.118.197.115:443": {
+      "key": "161.118.197.115:443",
+      "groups": [
+        "gh/burylove-baby"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "burylove亚洲",
+      "sourceId": "bury",
+      "sourceIds": [
+        "bury"
+      ]
+    },
+    "56.68.92.77:443": {
+      "key": "56.68.92.77:443",
+      "groups": [
+        "gh/love-ztm",
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "MY",
+      "unicom": true,
+      "source": "LZ联通",
+      "sourceId": "lz",
+      "sourceIds": [
+        "lz",
+        "sdf"
+      ]
+    },
+    "198.13.38.68:443": {
+      "key": "198.13.38.68:443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "CFcdnJP",
+      "sourceId": "cfcdn-jp",
+      "sourceIds": [
+        "tc-jp",
+        "dudu-jp",
+        "cfcdn-jp",
+        "sdf"
+      ]
+    },
+    "140.245.70.145:443": {
+      "key": "140.245.70.145:443",
+      "groups": [
+        "gh/wanwushequ"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "万物KR",
+      "sourceId": "ww-kr",
+      "sourceIds": [
+        "ww-kr"
+      ]
+    },
+    "219.94.235.111:443": {
+      "key": "219.94.235.111:443",
+      "groups": [
+        "gh/romaluo"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "Romaluo",
+      "sourceId": "romaluo",
+      "sourceIds": [
+        "romaluo"
+      ]
+    },
+    "157.245.150.6:443": {
+      "key": "157.245.150.6:443",
+      "groups": [
+        "gh/rxsweet"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "RXSG",
+      "sourceId": "rx-sg",
+      "sourceIds": [
+        "rx-sg"
+      ]
+    },
+    "152.70.237.30:8443": {
+      "key": "152.70.237.30:8443",
+      "groups": [
+        "pages.dev",
+        "gh/guardskill"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "GuardSkill",
+      "sourceId": "guard",
+      "sourceIds": [
+        "tc2",
+        "guard"
+      ]
+    },
+    "154.44.27.127:443": {
+      "key": "154.44.27.127:443",
+      "groups": [
+        "gh/qianqikang900-lang"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "千启HK",
+      "sourceId": "qq-hk",
+      "sourceIds": [
+        "qq-hk"
+      ]
+    },
+    "68.64.182.205:443": {
+      "key": "68.64.182.205:443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/qjt0409"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "CFcdnHK",
+      "sourceId": "cfcdn-hk",
+      "sourceIds": [
+        "tc2",
+        "dudu-hk",
+        "cfcdn-hk"
+      ]
+    },
+    "8.222.223.112:443": {
+      "key": "8.222.223.112:443",
+      "groups": [
+        "030101.xyz"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "IPDB反代",
+      "sourceId": "ipdb",
+      "sourceIds": [
+        "ipdb"
+      ]
+    },
+    "149.104.5.141:443": {
+      "key": "149.104.5.141:443",
+      "groups": [
+        "gh/weduolijia"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "APAC反代",
+      "sourceId": "apac",
+      "sourceIds": [
+        "apac"
+      ]
+    },
+    "64.176.62.94:443": {
+      "key": "64.176.62.94:443",
+      "groups": [
+        "gh/wwuyi123"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "Wwuyi",
+      "sourceId": "wwuyi",
+      "sourceIds": [
+        "wwuyi"
+      ]
+    },
+    "8.39.125.124:2096": {
+      "key": "8.39.125.124:2096",
       "groups": [
         "gh/sdfiuhwieuh"
       ],
@@ -1071,17 +929,17 @@
         "sdf"
       ]
     },
-    "45.159.48.94:443": {
-      "key": "45.159.48.94:443",
+    "38.55.198.63:443": {
+      "key": "38.55.198.63:443",
       "groups": [
-        "gh/romaluo"
+        "gh/burylove-baby"
       ],
-      "region": "JP",
+      "region": "SG",
       "unicom": false,
-      "source": "Romaluo",
-      "sourceId": "romaluo",
+      "source": "burylove亚洲",
+      "sourceId": "bury",
       "sourceIds": [
-        "romaluo"
+        "bury"
       ]
     },
     "160.16.103.102:443": {
@@ -1116,17 +974,30 @@
         "ww-kr"
       ]
     },
-    "89.34.227.117:443": {
-      "key": "89.34.227.117:443",
+    "144.24.88.177:443": {
+      "key": "144.24.88.177:443",
       "groups": [
-        "gh/burylove-baby"
+        "030101.xyz"
       ],
-      "region": "SG",
+      "region": "KR",
       "unicom": false,
-      "source": "burylove亚洲",
-      "sourceId": "bury",
+      "source": "IPDB反代",
+      "sourceId": "ipdb",
       "sourceIds": [
-        "bury"
+        "ipdb"
+      ]
+    },
+    "156.233.228.19:443": {
+      "key": "156.233.228.19:443",
+      "groups": [
+        "gh/qianqikang900-lang"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "千启HK",
+      "sourceId": "qq-hk",
+      "sourceIds": [
+        "qq-hk"
       ]
     },
     "54.248.15.203:443": {
@@ -1148,12 +1019,124 @@
         "bigshark"
       ]
     },
-    "138.2.81.71:443": {
-      "key": "138.2.81.71:443",
+    "192.46.231.158:443": {
+      "key": "192.46.231.158:443",
+      "groups": [
+        "gh/rxsweet"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "RXSG",
+      "sourceId": "rx-sg",
+      "sourceIds": [
+        "rx-sg"
+      ]
+    },
+    "14.198.167.222:8443": {
+      "key": "14.198.167.222:8443",
+      "groups": [
+        "gh/romaluo"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "Romaluo",
+      "sourceId": "romaluo",
+      "sourceIds": [
+        "romaluo"
+      ]
+    },
+    "43.156.116.194:443": {
+      "key": "43.156.116.194:443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/rxsweet"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "duduskyingSG",
+      "sourceId": "dudu-sg",
+      "sourceIds": [
+        "tc2",
+        "dudu-sg",
+        "rx-sg"
+      ]
+    },
+    "130.94.29.155:443": {
+      "key": "130.94.29.155:443",
+      "groups": [
+        "gh/wanwushequ"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "万物KR",
+      "sourceId": "ww-kr",
+      "sourceIds": [
+        "ww-kr"
+      ]
+    },
+    "151.242.188.203:443": {
+      "key": "151.242.188.203:443",
+      "groups": [
+        "gh/weduolijia"
+      ],
+      "region": "TW",
+      "unicom": false,
+      "source": "APAC反代",
+      "sourceId": "apac",
+      "sourceIds": [
+        "apac"
+      ]
+    },
+    "161.118.153.136:443": {
+      "key": "161.118.153.136:443",
+      "groups": [
+        "gh/guardskill"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "GuardSkill",
+      "sourceId": "guard",
+      "sourceIds": [
+        "guard"
+      ]
+    },
+    "154.85.20.127:2083": {
+      "key": "154.85.20.127:2083",
+      "groups": [
+        "pages.dev"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "天诚HK",
+      "sourceId": "tc-hk",
+      "sourceIds": [
+        "tc-hk"
+      ]
+    },
+    "34.96.247.17:443": {
+      "key": "34.96.247.17:443",
+      "groups": [
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/guardskill"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "CFcdnHK",
+      "sourceId": "cfcdn-hk",
+      "sourceIds": [
+        "dudu-hk",
+        "cfcdn-hk",
+        "guard"
+      ]
+    },
+    "132.226.16.97:443": {
+      "key": "132.226.16.97:443",
       "groups": [
         "030101.xyz"
       ],
-      "region": "SG",
+      "region": "KR",
       "unicom": false,
       "source": "IPDB反代",
       "sourceId": "ipdb",
@@ -1161,8 +1144,8 @@
         "ipdb"
       ]
     },
-    "149.30.252.157:443": {
-      "key": "149.30.252.157:443",
+    "154.44.31.151:443": {
+      "key": "154.44.31.151:443",
       "groups": [
         "gh/qianqikang900-lang"
       ],
@@ -1174,2418 +1157,2349 @@
         "qq-hk"
       ]
     },
-    "195.85.19.194:8443": {
-      "key": "195.85.19.194:8443",
+    "89.34.227.117:443": {
+      "key": "89.34.227.117:443",
       "groups": [
-        "gh/guardskill"
+        "gh/burylove-baby"
       ],
       "region": "SG",
       "unicom": false,
-      "source": "GuardSkill",
-      "sourceId": "guard",
+      "source": "burylove亚洲",
+      "sourceId": "bury",
       "sourceIds": [
-        "guard"
+        "bury"
       ]
     },
-    "43.198.87.58:443": {
-      "key": "43.198.87.58:443",
+    "202.181.102.7:443": {
+      "key": "202.181.102.7:443",
       "groups": [
-        "pages.dev",
-        "gh/qjt0409"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "CFcdnHK",
-      "sourceId": "cfcdn-hk",
-      "sourceIds": [
-        "tc-hk",
-        "cfcdn-hk"
-      ]
-    },
-    "45.192.243.63:443": {
-      "key": "45.192.243.63:443",
-      "groups": [
-        "gh/weduolijia"
+        "gh/romaluo"
       ],
       "region": "JP",
       "unicom": false,
-      "source": "APAC反代",
-      "sourceId": "apac",
+      "source": "Romaluo",
+      "sourceId": "romaluo",
       "sourceIds": [
-        "apac"
+        "romaluo"
+      ]
+    },
+    "156.224.79.105:443": {
+      "key": "156.224.79.105:443",
+      "groups": [
+        "gh/duduskying",
+        "gh/guardskill"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "duduskyingHK",
+      "sourceId": "dudu-hk",
+      "sourceIds": [
+        "dudu-hk",
+        "guard"
+      ]
+    },
+    "64.176.233.219:443": {
+      "key": "64.176.233.219:443",
+      "groups": [
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "地区精选",
+      "sourceId": "sdf",
+      "sourceIds": [
+        "sdf"
       ]
     }
   },
   "tests": {
     "8.35.211.41:443": {
       "ok": true,
-      "score": 99.77,
-      "worstMbps": 72.05,
-      "medianMbps": 76.03,
-      "gapMs": 6,
+      "score": 99.78,
+      "worstMbps": 77.86,
+      "medianMbps": 82.53,
+      "gapMs": 5,
       "firstMs": 40,
       "samples": [
         [
-          40,
-          5,
-          67,
-          603445
-        ],
-        [
-          39,
-          6,
-          64,
-          603445
-        ],
-        [
-          33,
-          6,
+          37,
+          4,
           58,
           603445
         ],
         [
-          35,
-          6,
-          63,
+          39,
+          4,
+          62,
+          603445
+        ],
+        [
+          32,
+          5,
+          54,
           603445
         ],
         [
           37,
           5,
-          66,
+          59,
           603445
         ],
         [
-          31,
+          33,
           5,
-          56,
+          55,
+          603445
+        ],
+        [
+          40,
+          5,
+          61,
           603445
         ]
       ]
     },
-    "45.149.186.133:443": {
+    "45.76.208.253:443": {
       "ok": true,
-      "score": 50.98,
-      "worstMbps": 3.18,
-      "medianMbps": 3.24,
-      "gapMs": 149,
-      "firstMs": 556,
-      "samples": [
-        [
-          556,
-          143,
-          1516,
-          603445
-        ],
-        [
-          547,
-          149,
-          1481,
-          603445
-        ],
-        [
-          542,
-          148,
-          1489,
-          603445
-        ],
-        [
-          548,
-          137,
-          1479,
-          603445
-        ],
-        [
-          543,
-          138,
-          1489,
-          603445
-        ],
-        [
-          549,
-          138,
-          1510,
-          603445
-        ]
-      ]
-    },
-    "140.115.53.51:443": {
-      "ok": true,
-      "score": 43.22,
-      "worstMbps": 2.41,
-      "medianMbps": 2.76,
-      "gapMs": 169,
-      "firstMs": 891,
-      "samples": [
-        [
-          891,
-          161,
-          2007,
-          603445
-        ],
-        [
-          644,
-          161,
-          1737,
-          603445
-        ],
-        [
-          571,
-          144,
-          1551,
-          603445
-        ],
-        [
-          569,
-          144,
-          1547,
-          603445
-        ],
-        [
-          642,
-          162,
-          1756,
-          603445
-        ],
-        [
-          637,
-          169,
-          1784,
-          603445
-        ]
-      ]
-    },
-    "82.22.31.122:443": {
-      "ok": true,
-      "score": 51.54,
-      "worstMbps": 3.27,
-      "medianMbps": 3.41,
-      "gapMs": 174,
-      "firstMs": 612,
-      "samples": [
-        [
-          554,
-          174,
-          1425,
-          603445
-        ],
-        [
-          612,
-          173,
-          1477,
-          603445
-        ],
-        [
-          543,
-          174,
-          1414,
-          603445
-        ],
-        [
-          547,
-          174,
-          1416,
-          603445
-        ],
-        [
-          548,
-          174,
-          1418,
-          603445
-        ],
-        [
-          543,
-          174,
-          1413,
-          603445
-        ]
-      ]
-    },
-    "96.9.228.241:443": {
-      "ok": true,
-      "score": 40.73,
-      "worstMbps": 2.27,
-      "medianMbps": 2.32,
-      "gapMs": 192,
-      "firstMs": 841,
-      "samples": [
-        [
-          828,
-          174,
-          2065,
-          603445
-        ],
-        [
-          841,
-          192,
-          2106,
-          603445
-        ],
-        [
-          834,
-          186,
-          2124,
-          603445
-        ],
-        [
-          831,
-          181,
-          2092,
-          603445
-        ],
-        [
-          804,
-          181,
-          2023,
-          603445
-        ],
-        [
-          821,
-          191,
-          2055,
-          603445
-        ]
-      ]
-    },
-    "57.182.89.177:443": {
-      "ok": true,
-      "score": 60.33,
-      "worstMbps": 4.08,
-      "medianMbps": 4.15,
-      "gapMs": 112,
-      "firstMs": 437,
-      "samples": [
-        [
-          428,
-          106,
-          1162,
-          603445
-        ],
-        [
-          425,
-          106,
-          1155,
-          603445
-        ],
-        [
-          425,
-          106,
-          1167,
-          603445
-        ],
-        [
-          435,
-          110,
-          1177,
-          603445
-        ],
-        [
-          437,
-          105,
-          1159,
-          603445
-        ],
-        [
-          427,
-          112,
-          1184,
-          603445
-        ]
-      ]
-    },
-    "13.115.139.162:443": {
-      "ok": true,
-      "score": 60.65,
-      "worstMbps": 4.11,
-      "medianMbps": 4.17,
-      "gapMs": 110,
-      "firstMs": 434,
-      "samples": [
-        [
-          424,
-          110,
-          1164,
-          603445
-        ],
-        [
-          424,
-          106,
-          1146,
-          603445
-        ],
-        [
-          427,
-          106,
-          1149,
-          603445
-        ],
-        [
-          433,
-          106,
-          1175,
-          603445
-        ],
-        [
-          423,
-          106,
-          1132,
-          603445
-        ],
-        [
-          434,
-          106,
-          1174,
-          603445
-        ]
-      ]
-    },
-    "80.96.156.58:443": {
-      "ok": true,
-      "score": 62.88,
-      "worstMbps": 4.38,
-      "medianMbps": 4.43,
-      "gapMs": 134,
-      "firstMs": 433,
-      "samples": [
-        [
-          423,
-          133,
-          1086,
-          603445
-        ],
-        [
-          424,
-          134,
-          1093,
-          603445
-        ],
-        [
-          433,
-          133,
-          1101,
-          603445
-        ],
-        [
-          417,
-          134,
-          1084,
-          603445
-        ],
-        [
-          417,
-          134,
-          1083,
-          603445
-        ],
-        [
-          423,
-          133,
-          1092,
-          603445
-        ]
-      ]
-    },
-    "103.143.81.178:443": {
-      "ok": true,
-      "score": 44.04,
-      "worstMbps": 2.46,
-      "medianMbps": 2.49,
-      "gapMs": 146,
-      "firstMs": 573,
-      "samples": [
-        [
-          568,
-          134,
-          1959,
-          603445
-        ],
-        [
-          569,
-          137,
-          1942,
-          603445
-        ],
-        [
-          549,
-          83,
-          1928,
-          603445
-        ],
-        [
-          561,
-          139,
-          1940,
-          603445
-        ],
-        [
-          573,
-          146,
-          1963,
-          603445
-        ],
-        [
-          547,
-          75,
-          1916,
-          603445
-        ]
-      ]
-    },
-    "151.242.189.238:443": {
-      "ok": true,
-      "score": 53.17,
-      "worstMbps": 3.39,
-      "medianMbps": 3.41,
-      "gapMs": 130,
-      "firstMs": 518,
-      "samples": [
-        [
-          514,
-          130,
-          1424,
-          603445
-        ],
-        [
-          516,
-          124,
-          1390,
-          603445
-        ],
-        [
-          518,
-          130,
-          1417,
-          603445
-        ],
-        [
-          508,
-          130,
-          1414,
-          603445
-        ],
-        [
-          509,
-          127,
-          1382,
-          603445
-        ],
-        [
-          516,
-          129,
-          1415,
-          603445
-        ]
-      ]
-    },
-    "85.121.245.104:443": {
-      "ok": true,
-      "score": 46.04,
-      "worstMbps": 2.38,
-      "medianMbps": 3.31,
-      "gapMs": 198,
-      "firstMs": 581,
-      "samples": [
-        [
-          567,
-          177,
-          1455,
-          603445
-        ],
-        [
-          559,
-          176,
-          1459,
-          603445
-        ],
-        [
-          556,
-          177,
-          1444,
-          603445
-        ],
-        [
-          555,
-          177,
-          1442,
-          603445
-        ],
-        [
-          581,
-          198,
-          2025,
-          603445
-        ],
-        [
-          564,
-          186,
-          1460,
-          603445
-        ]
-      ]
-    },
-    "168.138.165.174:443": {
-      "ok": true,
-      "score": 45.49,
-      "worstMbps": 2.64,
-      "medianMbps": 2.77,
-      "gapMs": 167,
-      "firstMs": 667,
-      "samples": [
-        [
-          642,
-          164,
-          1767,
-          603445
-        ],
-        [
-          630,
-          160,
-          1704,
-          603445
-        ],
-        [
-          637,
-          167,
-          1762,
-          603445
-        ],
-        [
-          633,
-          161,
-          1729,
-          603445
-        ],
-        [
-          649,
-          144,
-          1719,
-          603445
-        ],
-        [
-          667,
-          162,
-          1826,
-          603445
-        ]
-      ]
-    },
-    "198.13.38.68:443": {
-      "ok": true,
-      "score": 61.26,
-      "worstMbps": 4.17,
-      "medianMbps": 4.23,
-      "gapMs": 108,
-      "firstMs": 423,
-      "samples": [
-        [
-          423,
-          105,
-          1151,
-          603445
-        ],
-        [
-          418,
-          106,
-          1154,
-          603445
-        ],
-        [
-          418,
-          105,
-          1124,
-          603445
-        ],
-        [
-          421,
-          104,
-          1159,
-          603445
-        ],
-        [
-          423,
-          108,
-          1131,
-          603445
-        ],
-        [
-          418,
-          106,
-          1125,
-          603445
-        ]
-      ]
-    },
-    "213.110.71.130:443": {
-      "ok": true,
-      "score": 49.14,
-      "worstMbps": 3.08,
-      "medianMbps": 3.12,
-      "gapMs": 198,
-      "firstMs": 604,
-      "samples": [
-        [
-          604,
-          191,
-          1563,
-          603445
-        ],
-        [
-          604,
-          191,
-          1563,
-          603445
-        ],
-        [
-          586,
-          187,
-          1523,
-          603445
-        ],
-        [
-          601,
-          198,
-          1568,
-          603445
-        ],
-        [
-          592,
-          187,
-          1528,
-          603445
-        ],
-        [
-          588,
-          187,
-          1524,
-          603445
-        ]
-      ]
-    },
-    "149.28.19.44:443": {
-      "ok": true,
-      "score": 60.5,
-      "worstMbps": 4.07,
-      "medianMbps": 4.17,
+      "score": 61.73,
+      "worstMbps": 4.23,
+      "medianMbps": 4.25,
       "gapMs": 106,
       "firstMs": 425,
       "samples": [
         [
           424,
           106,
-          1187,
+          1140,
           603445
         ],
         [
-          418,
-          105,
-          1133,
+          419,
+          106,
+          1134,
           603445
         ],
         [
-          418,
+          419,
           105,
-          1128,
+          1132,
+          603445
+        ],
+        [
+          425,
+          106,
+          1139,
           603445
         ],
         [
           423,
           106,
-          1151,
-          603445
-        ],
-        [
-          425,
-          105,
-          1163,
+          1137,
           603445
         ],
         [
           422,
           105,
-          1165,
+          1135,
           603445
         ]
       ]
     },
-    "140.245.65.122:443": {
+    "140.115.53.51:443": {
       "ok": true,
-      "score": 48.01,
-      "worstMbps": 2.79,
-      "medianMbps": 3.15,
-      "gapMs": 158,
-      "firstMs": 631,
+      "score": 46.97,
+      "worstMbps": 2.77,
+      "medianMbps": 2.94,
+      "gapMs": 168,
+      "firstMs": 637,
       "samples": [
         [
-          513,
-          130,
-          1414,
+          581,
+          146,
+          1570,
           603445
         ],
-        [
-          515,
-          130,
-          1407,
-          603445
-        ],
-        [
-          627,
-          158,
-          1701,
-          603445
-        ],
-        [
-          631,
-          158,
-          1731,
-          603445
-        ],
-        [
-          522,
-          129,
-          1415,
-          603445
-        ],
-        [
-          601,
-          151,
-          1669,
-          603445
-        ]
-      ]
-    },
-    "38.55.192.169:443": {
-      "ok": true,
-      "score": 50.7,
-      "worstMbps": 3.16,
-      "medianMbps": 3.2,
-      "gapMs": 145,
-      "firstMs": 567,
-      "samples": [
-        [
-          561,
-          139,
-          1508,
-          603445
-        ],
-        [
-          560,
-          140,
-          1526,
-          603445
-        ],
-        [
-          553,
-          137,
-          1480,
-          603445
-        ],
-        [
-          549,
-          138,
-          1510,
-          603445
-        ],
-        [
-          566,
-          140,
-          1510,
-          603445
-        ],
-        [
-          567,
-          145,
-          1515,
-          603445
-        ]
-      ]
-    },
-    "149.28.25.176:443": {
-      "ok": false,
-      "reason": "down-Host: cdnjs.cloudflare.com. is not in the cert's altnames: DNS:*.google.com, DNS:*.admin.google.com, DNS:*.appengine.google.com, DNS:*.bdn.dev, DNS:*.origin-test.bdn.dev, DNS:*.cloud.google.com, DNS:*.crowdsource.google.com, DNS:*.datacompute.google.com, DNS:*.google.ca, DNS:*.google.cl, DNS:*.google.co.in, DNS:*.google.co.jp, DNS:*.google.co.uk, DNS:*.google.com.ar, DNS:*.google.com.au, DNS:*.google.com.br, DNS:*.google.com.co, DNS:*.google.com.mx, DNS:*.google.com.tr, DNS:*.google.com.vn, DNS:*.google.de, DNS:*.google.es, DNS:*.google.fr, DNS:*.google.hu, DNS:*.google.it, DNS:*.google.nl, DNS:*.google.pl, DNS:*.google.pt, DNS:*.gemini.cloud.google.com, DNS:*.gstatic.com, DNS:*.metric.gstatic.com, DNS:*.gvt1.com, DNS:*.gcpcdn.gvt1.com, DNS:*.gvt2.com, DNS:*.gcp.gvt2.com, DNS:*.url.google.com, DNS:*.youtube-nocookie.com, DNS:*.ytimg.com, DNS:ai.android, DNS:android.com, DNS:*.android.com, DNS:*.flash.android.com, DNS:g.co, DNS:*.g.co, DNS:goo.gl, DNS:www.goo.gl, DNS:google-analytics.com, DNS:*.google-analytics.com, DNS:google.com, DNS:googlecommerce.com, DNS:*.googlecommerce.com, DNS:urchin.com, DNS:*.urchin.com, DNS:youtu.be, DNS:youtube.com, DNS:*.youtube.com, DNS:music.youtube.com, DNS:*.music.youtube.com, DNS:youtubeeducation.com, DNS:*.youtubeeducation.com, DNS:youtubekids.com, DNS:*.youtubekids.com, DNS:yt.be, DNS:*.yt.be, DNS:android.clients.google.com, DNS:*.aistudio.google.com, DNS:*.labs.google.com",
-      "completed": 0
-    },
-    "43.254.164.45:8443": {
-      "ok": true,
-      "score": 51.31,
-      "worstMbps": 3.21,
-      "medianMbps": 3.26,
-      "gapMs": 141,
-      "firstMs": 553,
-      "samples": [
-        [
-          541,
-          137,
-          1474,
-          603445
-        ],
-        [
-          553,
-          126,
-          1485,
-          603445
-        ],
-        [
-          547,
-          140,
-          1505,
-          603445
-        ],
-        [
-          547,
-          124,
-          1450,
-          603445
-        ],
-        [
-          550,
-          140,
-          1505,
-          603445
-        ],
-        [
-          537,
-          141,
-          1460,
-          603445
-        ]
-      ]
-    },
-    "156.233.230.237:443": {
-      "ok": false,
-      "reason": "down-http403",
-      "completed": 0
-    },
-    "56.68.92.77:443": {
-      "ok": true,
-      "score": 42.88,
-      "worstMbps": 2.48,
-      "medianMbps": 2.52,
-      "gapMs": 170,
-      "firstMs": 845,
-      "samples": [
-        [
-          845,
-          161,
-          1918,
-          603445
-        ],
-        [
-          838,
-          170,
-          1925,
-          603445
-        ],
-        [
-          837,
-          162,
-          1902,
-          603445
-        ],
-        [
-          843,
-          169,
-          1916,
-          603445
-        ],
-        [
-          834,
-          170,
-          1910,
-          603445
-        ],
-        [
-          839,
-          163,
-          1948,
-          603445
-        ]
-      ]
-    },
-    "206.237.19.51:443": {
-      "ok": true,
-      "score": 50.58,
-      "worstMbps": 3.09,
-      "medianMbps": 3.12,
-      "gapMs": 80,
-      "firstMs": 635,
-      "samples": [
         [
           635,
-          76,
-          1551,
-          603445
-        ],
-        [
-          593,
-          77,
-          1533,
-          603445
-        ],
-        [
-          623,
-          76,
-          1555,
-          603445
-        ],
-        [
-          603,
-          74,
-          1520,
-          603445
-        ],
-        [
-          597,
-          80,
-          1560,
-          603445
-        ],
-        [
-          627,
-          72,
-          1541,
-          603445
-        ]
-      ]
-    },
-    "149.104.6.15:443": {
-      "ok": false,
-      "reason": "down-timeout",
-      "completed": 0
-    },
-    "123.111.169.70:2096": {
-      "ok": false,
-      "reason": "down-timeout",
-      "completed": 1
-    },
-    "140.245.70.145:443": {
-      "ok": true,
-      "score": 46.55,
-      "worstMbps": 2.77,
-      "medianMbps": 2.81,
-      "gapMs": 164,
-      "firstMs": 626,
-      "samples": [
-        [
-          514,
-          129,
-          1414,
-          603445
-        ],
-        [
-          626,
-          164,
+          168,
           1733,
           603445
         ],
         [
-          623,
-          158,
-          1743,
+          540,
+          131,
+          1459,
           603445
         ],
         [
-          515,
-          130,
-          1426,
+          572,
+          144,
+          1557,
           603445
         ],
         [
-          626,
-          157,
+          637,
+          162,
+          1740,
+          603445
+        ],
+        [
+          631,
+          162,
           1724,
           603445
-        ],
-        [
-          624,
-          159,
-          1715,
-          603445
         ]
       ]
     },
-    "150.230.63.93:443": {
-      "ok": false,
-      "reason": "down-Host: cdnjs.cloudflare.com. is not in the cert's altnames: DNS:osk1.ra66bit.com",
-      "completed": 0
-    },
-    "64.176.62.94:443": {
+    "85.121.245.104:443": {
       "ok": true,
-      "score": 59.16,
-      "worstMbps": 3.95,
-      "medianMbps": 4.04,
-      "gapMs": 115,
-      "firstMs": 447,
+      "score": 50.48,
+      "worstMbps": 3.21,
+      "medianMbps": 3.27,
+      "gapMs": 202,
+      "firstMs": 580,
       "samples": [
-        [
-          446,
-          110,
-          1203,
-          603445
-        ],
-        [
-          447,
-          115,
-          1221,
-          603445
-        ],
-        [
-          433,
-          110,
-          1195,
-          603445
-        ],
-        [
-          437,
-          111,
-          1193,
-          603445
-        ],
-        [
-          441,
-          109,
-          1195,
-          603445
-        ],
-        [
-          437,
-          110,
-          1181,
-          603445
-        ]
-      ]
-    },
-    "172.104.161.151:443": {
-      "ok": true,
-      "score": 45.86,
-      "worstMbps": 2.65,
-      "medianMbps": 2.96,
-      "gapMs": 201,
-      "firstMs": 652,
-      "samples": [
-        [
-          652,
-          201,
-          1656,
-          603445
-        ],
-        [
-          626,
-          198,
-          1614,
-          603445
-        ],
-        [
-          635,
-          198,
-          1626,
-          603445
-        ],
-        [
-          635,
-          200,
-          1639,
-          603445
-        ],
-        [
-          641,
-          195,
-          1823,
-          603445
-        ],
-        [
-          630,
-          198,
-          1618,
-          603445
-        ]
-      ]
-    },
-    "202.182.111.175:443": {
-      "ok": false,
-      "reason": "down-timeout",
-      "completed": 0
-    },
-    "178.239.117.224:443": {
-      "ok": true,
-      "score": 46.44,
-      "worstMbps": 2.6,
-      "medianMbps": 3.35,
-      "gapMs": 287,
-      "firstMs": 546,
-      "samples": [
-        [
-          442,
-          167,
-          1460,
-          603445
-        ],
-        [
-          451,
-          136,
-          1423,
-          603445
-        ],
-        [
-          460,
-          166,
-          1311,
-          603445
-        ],
-        [
-          435,
-          146,
-          1270,
-          603445
-        ],
-        [
-          546,
-          287,
-          1854,
-          603445
-        ],
-        [
-          438,
-          136,
-          1576,
-          603445
-        ]
-      ]
-    },
-    "154.12.25.131:8443": {
-      "ok": false,
-      "reason": "down-http403",
-      "completed": 0
-    },
-    "38.55.198.63:443": {
-      "ok": true,
-      "score": 50.41,
-      "worstMbps": 3.12,
-      "medianMbps": 3.2,
-      "gapMs": 151,
-      "firstMs": 564,
-      "samples": [
-        [
-          560,
-          140,
-          1505,
-          603445
-        ],
         [
           564,
-          151,
-          1546,
+          177,
+          1457,
           603445
         ],
         [
           555,
-          136,
+          188,
+          1467,
+          603445
+        ],
+        [
+          576,
+          180,
+          1489,
+          603445
+        ],
+        [
+          572,
+          183,
+          1471,
+          603445
+        ],
+        [
+          577,
+          202,
+          1503,
+          603445
+        ],
+        [
+          580,
+          186,
+          1484,
+          603445
+        ]
+      ]
+    },
+    "45.149.186.133:443": {
+      "ok": true,
+      "score": 51.28,
+      "worstMbps": 3.22,
+      "medianMbps": 3.27,
+      "gapMs": 144,
+      "firstMs": 567,
+      "samples": [
+        [
+          548,
+          138,
+          1479,
+          603445
+        ],
+        [
+          567,
+          144,
+          1500,
+          603445
+        ],
+        [
+          549,
+          137,
           1478,
           603445
         ],
         [
-          561,
-          141,
-          1505,
+          549,
+          137,
+          1481,
           603445
         ],
         [
-          560,
+          547,
+          137,
+          1476,
+          603445
+        ],
+        [
+          547,
+          137,
+          1475,
+          603445
+        ]
+      ]
+    },
+    "96.9.228.241:443": {
+      "ok": true,
+      "score": 41.33,
+      "worstMbps": 2.34,
+      "medianMbps": 2.36,
+      "gapMs": 191,
+      "firstMs": 828,
+      "samples": [
+        [
+          818,
+          175,
+          2048,
+          603445
+        ],
+        [
+          817,
+          182,
+          2037,
+          603445
+        ],
+        [
+          811,
+          182,
+          2033,
+          603445
+        ],
+        [
+          824,
+          191,
+          2063,
+          603445
+        ],
+        [
+          828,
+          185,
+          2062,
+          603445
+        ],
+        [
+          811,
+          189,
+          2035,
+          603445
+        ]
+      ]
+    },
+    "178.239.117.224:443": {
+      "ok": true,
+      "score": 61.06,
+      "worstMbps": 4.22,
+      "medianMbps": 4.34,
+      "gapMs": 171,
+      "firstMs": 444,
+      "samples": [
+        [
+          444,
+          138,
+          1127,
+          603445
+        ],
+        [
+          430,
+          171,
+          1145,
+          603445
+        ],
+        [
+          435,
           140,
-          1514,
+          1118,
           603445
         ],
         [
-          563,
-          140,
-          1514,
+          426,
+          135,
+          1105,
+          603445
+        ],
+        [
+          426,
+          138,
+          1105,
+          603445
+        ],
+        [
+          427,
+          136,
+          1109,
           603445
         ]
       ]
     },
-    "159.65.1.74:443": {
+    "82.22.31.122:443": {
       "ok": true,
-      "score": 46.91,
-      "worstMbps": 2.82,
-      "medianMbps": 2.83,
-      "gapMs": 160,
-      "firstMs": 645,
+      "score": 52.56,
+      "worstMbps": 3.4,
+      "medianMbps": 3.42,
+      "gapMs": 174,
+      "firstMs": 551,
       "samples": [
         [
-          615,
-          155,
-          1706,
-          603445
-        ],
-        [
-          609,
-          160,
-          1706,
-          603445
-        ],
-        [
-          613,
-          156,
-          1709,
-          603445
-        ],
-        [
-          614,
-          155,
-          1703,
-          603445
-        ],
-        [
-          645,
-          148,
-          1710,
-          603445
-        ],
-        [
-          610,
-          155,
-          1661,
-          603445
-        ]
-      ]
-    },
-    "14.198.167.222:8443": {
-      "ok": true,
-      "score": 50.34,
-      "worstMbps": 3.14,
-      "medianMbps": 3.15,
-      "gapMs": 148,
-      "firstMs": 572,
-      "samples": [
-        [
-          568,
-          148,
-          1533,
-          603445
-        ],
-        [
-          569,
-          146,
-          1539,
-          603445
-        ],
-        [
-          565,
-          142,
-          1523,
-          603445
-        ],
-        [
-          572,
-          141,
-          1533,
-          603445
-        ],
-        [
-          568,
-          143,
-          1528,
-          603445
-        ],
-        [
-          572,
-          143,
-          1528,
-          603445
-        ]
-      ]
-    },
-    "78.105.183.11:8443": {
-      "ok": true,
-      "score": 53.11,
-      "worstMbps": 3.38,
-      "medianMbps": 3.4,
-      "gapMs": 128,
-      "firstMs": 508,
-      "samples": [
-        [
-          507,
-          128,
-          1419,
-          603445
-        ],
-        [
-          503,
-          127,
-          1424,
-          603445
-        ],
-        [
-          502,
-          127,
-          1387,
-          603445
-        ],
-        [
-          507,
-          128,
-          1429,
-          603445
-        ],
-        [
-          506,
-          127,
+          542,
+          174,
           1412,
           603445
         ],
         [
-          508,
-          128,
-          1423,
-          603445
-        ]
-      ]
-    },
-    "192.46.231.158:443": {
-      "ok": true,
-      "score": 46.3,
-      "worstMbps": 2.67,
-      "medianMbps": 3,
-      "gapMs": 198,
-      "firstMs": 633,
-      "samples": [
-        [
-          623,
-          197,
-          1805,
+          539,
+          174,
+          1408,
           603445
         ],
         [
-          623,
-          196,
-          1605,
-          603445
-        ],
-        [
-          617,
-          197,
-          1603,
-          603445
-        ],
-        [
-          618,
-          198,
-          1610,
-          603445
-        ],
-        [
-          633,
-          195,
-          1614,
-          603445
-        ],
-        [
-          612,
-          197,
-          1595,
-          603445
-        ]
-      ]
-    },
-    "130.94.29.155:443": {
-      "ok": true,
-      "score": 52.48,
-      "worstMbps": 3.33,
-      "medianMbps": 3.44,
-      "gapMs": 148,
-      "firstMs": 571,
-      "samples": [
-        [
-          512,
-          148,
-          1398,
+          550,
+          174,
+          1421,
           603445
         ],
         [
           538,
-          126,
-          1374,
+          173,
+          1404,
           603445
         ],
         [
-          555,
-          130,
-          1392,
+          551,
+          174,
+          1421,
           603445
         ],
         [
-          571,
-          127,
-          1450,
-          603445
-        ],
-        [
-          560,
-          140,
-          1412,
-          603445
-        ],
-        [
-          556,
-          137,
-          1419,
+          539,
+          174,
+          1410,
           603445
         ]
       ]
     },
-    "161.33.135.154:443": {
+    "103.143.81.178:443": {
       "ok": true,
-      "score": 61.2,
-      "worstMbps": 4.17,
-      "medianMbps": 4.21,
-      "gapMs": 106,
-      "firstMs": 432,
+      "score": 43.82,
+      "worstMbps": 2.42,
+      "medianMbps": 2.49,
+      "gapMs": 140,
+      "firstMs": 589,
       "samples": [
         [
-          423,
+          568,
+          134,
+          1941,
+          603445
+        ],
+        [
+          551,
+          140,
+          1925,
+          603445
+        ],
+        [
+          589,
+          91,
+          1997,
+          603445
+        ],
+        [
+          547,
+          132,
+          1908,
+          603445
+        ],
+        [
+          571,
+          138,
+          1953,
+          603445
+        ],
+        [
+          573,
+          140,
+          1941,
+          603445
+        ]
+      ]
+    },
+    "57.182.89.177:443": {
+      "ok": true,
+      "score": 60.99,
+      "worstMbps": 4.15,
+      "medianMbps": 4.2,
+      "gapMs": 107,
+      "firstMs": 444,
+      "samples": [
+        [
+          428,
+          107,
+          1149,
+          603445
+        ],
+        [
+          441,
           105,
-          1129,
+          1162,
+          603445
+        ],
+        [
+          427,
+          106,
+          1148,
+          603445
+        ],
+        [
+          444,
+          106,
+          1162,
+          603445
+        ],
+        [
+          428,
+          105,
+          1146,
           603445
         ],
         [
           432,
           106,
-          1142,
-          603445
-        ],
-        [
-          420,
-          105,
-          1150,
-          603445
-        ],
-        [
-          429,
-          105,
-          1144,
-          603445
-        ],
-        [
-          422,
-          106,
-          1153,
-          603445
-        ],
-        [
-          427,
-          105,
-          1157,
-          603445
-        ]
-      ]
-    },
-    "8.219.97.248:443": {
-      "ok": false,
-      "reason": "down-timeout",
-      "completed": 0
-    },
-    "151.242.188.203:443": {
-      "ok": true,
-      "score": 53.45,
-      "worstMbps": 3.4,
-      "medianMbps": 3.46,
-      "gapMs": 130,
-      "firstMs": 514,
-      "samples": [
-        [
-          511,
-          121,
-          1412,
-          603445
-        ],
-        [
-          512,
-          128,
-          1377,
-          603445
-        ],
-        [
-          511,
-          129,
-          1380,
-          603445
-        ],
-        [
-          510,
-          129,
-          1384,
-          603445
-        ],
-        [
-          510,
-          129,
-          1405,
-          603445
-        ],
-        [
-          514,
-          130,
-          1418,
-          603445
-        ]
-      ]
-    },
-    "154.94.225.83:443": {
-      "ok": false,
-      "reason": "down-http403",
-      "completed": 0
-    },
-    "219.76.13.169:443": {
-      "ok": true,
-      "score": 34.55,
-      "worstMbps": 1.45,
-      "medianMbps": 1.54,
-      "gapMs": 175,
-      "firstMs": 558,
-      "samples": [
-        [
-          558,
-          174,
-          3119,
-          603445
-        ],
-        [
-          547,
-          174,
-          3134,
-          603445
-        ],
-        [
-          544,
-          163,
-          3100,
-          603445
-        ],
-        [
-          547,
-          174,
-          3108,
-          603445
-        ],
-        [
-          549,
-          175,
-          3145,
-          603445
-        ],
-        [
-          554,
-          162,
-          3318,
-          603445
-        ]
-      ]
-    },
-    "64.110.79.66:8443": {
-      "ok": true,
-      "score": 54.1,
-      "worstMbps": 3.47,
-      "medianMbps": 3.54,
-      "gapMs": 126,
-      "firstMs": 529,
-      "samples": [
-        [
-          519,
-          121,
-          1358,
-          603445
-        ],
-        [
-          514,
-          124,
-          1376,
-          603445
-        ],
-        [
-          521,
-          117,
-          1349,
-          603445
-        ],
-        [
-          519,
-          123,
-          1361,
-          603445
-        ],
-        [
-          529,
-          126,
-          1391,
-          603445
-        ],
-        [
-          507,
-          123,
-          1367,
-          603445
-        ]
-      ]
-    },
-    "141.98.198.177:443": {
-      "ok": true,
-      "score": 51.04,
-      "worstMbps": 3.18,
-      "medianMbps": 3.36,
-      "gapMs": 179,
-      "firstMs": 560,
-      "samples": [
-        [
-          559,
-          179,
-          1456,
-          603445
-        ],
-        [
-          504,
-          161,
-          1311,
-          603445
-        ],
-        [
-          536,
-          171,
-          1395,
-          603445
-        ],
-        [
-          557,
-          177,
-          1443,
-          603445
-        ],
-        [
-          560,
-          174,
-          1429,
-          603445
-        ],
-        [
-          522,
-          166,
-          1516,
-          603445
-        ]
-      ]
-    },
-    "95.182.95.204:443": {
-      "ok": true,
-      "score": 44.54,
-      "worstMbps": 2.49,
-      "medianMbps": 2.82,
-      "gapMs": 206,
-      "firstMs": 621,
-      "samples": [
-        [
-          585,
-          200,
-          1748,
-          603445
-        ],
-        [
-          612,
-          206,
-          1937,
-          603445
-        ],
-        [
-          621,
-          146,
-          1675,
-          603445
-        ],
-        [
-          593,
-          142,
-          1634,
-          603445
-        ],
-        [
-          567,
-          193,
-          1666,
-          603445
-        ],
-        [
-          586,
-          192,
-          1807,
-          603445
-        ]
-      ]
-    },
-    "161.118.197.115:443": {
-      "ok": true,
-      "score": 45.61,
-      "worstMbps": 2.66,
-      "medianMbps": 2.79,
-      "gapMs": 165,
-      "firstMs": 689,
-      "samples": [
-        [
-          629,
-          160,
-          1729,
-          603445
-        ],
-        [
-          644,
-          162,
-          1731,
-          603445
-        ],
-        [
-          689,
-          165,
-          1813,
-          603445
-        ],
-        [
-          634,
-          159,
-          1706,
-          603445
-        ],
-        [
-          634,
-          159,
-          1735,
-          603445
-        ],
-        [
-          632,
-          160,
-          1740,
-          603445
-        ]
-      ]
-    },
-    "132.226.224.232:443": {
-      "ok": false,
-      "reason": "down-timeout",
-      "completed": 0
-    },
-    "157.245.150.6:443": {
-      "ok": true,
-      "score": 40.8,
-      "worstMbps": 1.72,
-      "medianMbps": 2.98,
-      "gapMs": 197,
-      "firstMs": 655,
-      "samples": [
-        [
-          655,
-          196,
-          1636,
-          603445
-        ],
-        [
-          619,
-          195,
-          1597,
-          603445
-        ],
-        [
-          620,
-          197,
-          1603,
-          603445
-        ],
-        [
-          610,
-          196,
-          1590,
-          603445
-        ],
-        [
-          610,
-          196,
-          2799,
-          603445
-        ],
-        [
-          639,
-          196,
-          2792,
-          603445
-        ]
-      ]
-    },
-    "154.37.155.122:443": {
-      "ok": false,
-      "reason": "down-http403",
-      "completed": 0
-    },
-    "131.186.26.94:443": {
-      "ok": true,
-      "score": 55.02,
-      "worstMbps": 3.57,
-      "medianMbps": 3.64,
-      "gapMs": 132,
-      "firstMs": 516,
-      "samples": [
-        [
-          487,
-          123,
-          1344,
-          603445
-        ],
-        [
-          480,
-          132,
-          1309,
-          603445
-        ],
-        [
-          516,
-          111,
-          1352,
-          603445
-        ],
-        [
-          490,
-          121,
-          1320,
-          603445
-        ],
-        [
-          488,
-          122,
-          1317,
-          603445
-        ],
-        [
-          484,
-          122,
-          1332,
+          1152,
           603445
         ]
       ]
     },
     "108.160.135.122:443": {
       "ok": true,
-      "score": 51.13,
-      "worstMbps": 2.84,
-      "medianMbps": 3.54,
+      "score": 48.01,
+      "worstMbps": 2.76,
+      "medianMbps": 2.83,
       "gapMs": 111,
-      "firstMs": 428,
+      "firstMs": 429,
       "samples": [
         [
-          421,
-          105,
-          1132,
+          420,
+          111,
+          1703,
           603445
         ],
         [
-          426,
-          105,
-          1149,
+          429,
+          111,
+          1712,
           603445
         ],
         [
-          428,
-          105,
-          1139,
+          427,
+          111,
+          1752,
           603445
         ],
         [
           421,
           111,
-          1682,
+          1709,
           603445
         ],
         [
           425,
-          109,
-          1690,
+          111,
+          1687,
           603445
         ],
         [
-          426,
+          422,
           110,
-          1700,
+          1656,
           603445
         ]
       ]
     },
-    "159.138.34.52:443": {
+    "156.244.57.227:443": {
       "ok": true,
-      "score": 52,
-      "worstMbps": 3.34,
-      "medianMbps": 3.37,
-      "gapMs": 175,
-      "firstMs": 556,
+      "score": 48.32,
+      "worstMbps": 2.99,
+      "medianMbps": 3.09,
+      "gapMs": 174,
+      "firstMs": 737,
       "samples": [
         [
-          556,
+          666,
+          140,
+          1542,
+          603445
+        ],
+        [
+          679,
+          138,
+          1555,
+          603445
+        ],
+        [
+          684,
           174,
-          1427,
+          1558,
           603445
         ],
         [
-          542,
-          175,
-          1432,
+          737,
+          133,
+          1612,
           603445
         ],
         [
-          550,
-          175,
-          1447,
+          693,
+          140,
+          1571,
           603445
         ],
         [
-          544,
-          174,
-          1431,
-          603445
-        ],
-        [
-          548,
-          175,
-          1427,
-          603445
-        ],
-        [
-          550,
-          175,
-          1438,
+          688,
+          133,
+          1563,
           603445
         ]
       ]
     },
-    "5.226.49.161:443": {
+    "23.225.64.71:443": {
+      "ok": false,
+      "reason": "down-http403",
+      "completed": 0
+    },
+    "18.162.147.146:443": {
       "ok": true,
-      "score": 60.41,
-      "worstMbps": 4.07,
-      "medianMbps": 4.14,
-      "gapMs": 105,
-      "firstMs": 429,
+      "score": 50.73,
+      "worstMbps": 3.17,
+      "medianMbps": 3.19,
+      "gapMs": 142,
+      "firstMs": 572,
       "samples": [
         [
-          426,
-          103,
-          1153,
+          571,
+          142,
+          1522,
           603445
         ],
         [
-          418,
-          104,
-          1169,
+          560,
+          141,
+          1508,
           603445
         ],
         [
-          420,
-          104,
-          1167,
+          570,
+          141,
+          1515,
           603445
         ],
         [
-          417,
-          104,
-          1166,
+          572,
+          141,
+          1515,
           603445
         ],
         [
-          417,
+          566,
+          140,
+          1514,
+          603445
+        ],
+        [
+          564,
+          141,
+          1519,
+          603445
+        ]
+      ]
+    },
+    "168.138.165.174:443": {
+      "ok": true,
+      "score": 46.35,
+      "worstMbps": 2.74,
+      "medianMbps": 2.82,
+      "gapMs": 161,
+      "firstMs": 656,
+      "samples": [
+        [
+          624,
+          160,
+          1709,
+          603445
+        ],
+        [
+          656,
+          161,
+          1763,
+          603445
+        ],
+        [
+          634,
+          160,
+          1713,
+          603445
+        ],
+        [
+          630,
+          159,
+          1727,
+          603445
+        ],
+        [
+          632,
+          145,
+          1699,
+          603445
+        ],
+        [
+          625,
+          158,
+          1697,
+          603445
+        ]
+      ]
+    },
+    "78.105.183.11:8443": {
+      "ok": true,
+      "score": 53.09,
+      "worstMbps": 3.36,
+      "medianMbps": 3.47,
+      "gapMs": 128,
+      "firstMs": 553,
+      "samples": [
+        [
+          509,
+          128,
+          1393,
+          603445
+        ],
+        [
+          508,
+          128,
+          1392,
+          603445
+        ],
+        [
+          504,
+          127,
+          1388,
+          603445
+        ],
+        [
+          507,
+          128,
+          1395,
+          603445
+        ],
+        [
+          505,
+          127,
+          1393,
+          603445
+        ],
+        [
+          553,
+          128,
+          1436,
+          603445
+        ]
+      ]
+    },
+    "13.115.139.162:443": {
+      "ok": true,
+      "score": 61.5,
+      "worstMbps": 4.21,
+      "medianMbps": 4.23,
+      "gapMs": 107,
+      "firstMs": 432,
+      "samples": [
+        [
+          430,
           104,
-          1151,
+          1142,
+          603445
+        ],
+        [
+          425,
+          107,
+          1139,
+          603445
+        ],
+        [
+          424,
+          107,
+          1140,
+          603445
+        ],
+        [
+          421,
+          106,
+          1129,
           603445
         ],
         [
           429,
-          105,
-          1185,
+          106,
+          1142,
+          603445
+        ],
+        [
+          432,
+          106,
+          1146,
           603445
         ]
       ]
     },
-    "8.39.125.124:8443": {
+    "103.41.5.166:443": {
+      "ok": false,
+      "reason": "down-http403",
+      "completed": 0
+    },
+    "80.96.156.58:443": {
       "ok": true,
-      "score": 99.77,
-      "worstMbps": 70.99,
-      "medianMbps": 77.29,
-      "gapMs": 6,
-      "firstMs": 40,
+      "score": 62.94,
+      "worstMbps": 4.4,
+      "medianMbps": 4.42,
+      "gapMs": 134,
+      "firstMs": 430,
       "samples": [
         [
-          37,
-          5,
-          68,
+          417,
+          133,
+          1082,
           603445
         ],
         [
-          31,
-          6,
-          59,
+          425,
+          133,
+          1090,
           603445
         ],
         [
-          36,
-          5,
-          61,
+          430,
+          133,
+          1096,
           603445
         ],
         [
-          39,
-          6,
-          64,
+          423,
+          134,
+          1093,
           603445
         ],
         [
-          34,
-          6,
-          61,
+          418,
+          133,
+          1087,
           603445
         ],
         [
-          40,
-          5,
-          65,
+          430,
+          134,
+          1097,
           603445
         ]
       ]
     },
-    "45.159.48.94:443": {
+    "103.141.183.85:443": {
+      "ok": false,
+      "reason": "down-duration",
+      "completed": 0
+    },
+    "139.162.24.28:443": {
       "ok": true,
-      "score": 51.46,
-      "worstMbps": 3.18,
-      "medianMbps": 3.35,
-      "gapMs": 141,
-      "firstMs": 560,
+      "score": 48.11,
+      "worstMbps": 2.99,
+      "medianMbps": 3.01,
+      "gapMs": 198,
+      "firstMs": 630,
       "samples": [
         [
-          560,
-          141,
-          1517,
+          619,
+          196,
+          1601,
+          603445
+        ],
+        [
+          609,
+          197,
+          1594,
+          603445
+        ],
+        [
+          614,
+          198,
+          1603,
+          603445
+        ],
+        [
+          630,
+          197,
+          1616,
+          603445
+        ],
+        [
+          620,
+          197,
+          1604,
+          603445
+        ],
+        [
+          614,
+          196,
+          1595,
+          603445
+        ]
+      ]
+    },
+    "23.156.153.40:443": {
+      "ok": false,
+      "reason": "down-first",
+      "completed": 1
+    },
+    "131.186.26.94:443": {
+      "ok": true,
+      "score": 55.58,
+      "worstMbps": 3.62,
+      "medianMbps": 3.67,
+      "gapMs": 123,
+      "firstMs": 495,
+      "samples": [
+        [
+          482,
+          123,
+          1315,
+          603445
+        ],
+        [
+          484,
+          122,
+          1315,
+          603445
+        ],
+        [
+          494,
+          120,
+          1324,
+          603445
+        ],
+        [
+          486,
+          122,
+          1319,
+          603445
+        ],
+        [
+          483,
+          122,
+          1315,
+          603445
+        ],
+        [
+          495,
+          123,
+          1334,
+          603445
+        ]
+      ]
+    },
+    "172.104.161.205:443": {
+      "ok": true,
+      "score": 47.12,
+      "worstMbps": 2.88,
+      "medianMbps": 2.97,
+      "gapMs": 202,
+      "firstMs": 677,
+      "samples": [
+        [
+          635,
+          197,
+          1621,
+          603445
+        ],
+        [
+          634,
+          199,
+          1627,
+          603445
+        ],
+        [
+          632,
+          196,
+          1623,
+          603445
+        ],
+        [
+          633,
+          197,
+          1620,
+          603445
+        ],
+        [
+          677,
+          202,
+          1676,
+          603445
+        ],
+        [
+          634,
+          198,
+          1625,
+          603445
+        ]
+      ]
+    },
+    "101.33.68.172:443": {
+      "ok": false,
+      "reason": "down-http403",
+      "completed": 3
+    },
+    "140.245.65.122:443": {
+      "ok": true,
+      "score": 49.67,
+      "worstMbps": 2.92,
+      "medianMbps": 3.37,
+      "gapMs": 152,
+      "firstMs": 614,
+      "samples": [
+        [
+          601,
+          152,
+          1625,
+          603445
+        ],
+        [
+          533,
+          132,
+          1430,
+          603445
+        ],
+        [
+          516,
+          129,
+          1399,
+          603445
+        ],
+        [
+          614,
+          152,
+          1656,
           603445
         ],
         [
           514,
-          127,
-          1419,
+          129,
+          1390,
           603445
         ],
         [
-          539,
-          136,
-          1464,
+          534,
+          135,
+          1437,
+          603445
+        ]
+      ]
+    },
+    "154.44.25.191:8443": {
+      "ok": false,
+      "reason": "down-http403",
+      "completed": 0
+    },
+    "151.242.189.32:443": {
+      "ok": true,
+      "score": 53.82,
+      "worstMbps": 3.48,
+      "medianMbps": 3.52,
+      "gapMs": 148,
+      "firstMs": 521,
+      "samples": [
+        [
+          521,
+          148,
+          1388,
           603445
         ],
         [
-          520,
-          131,
-          1409,
+          510,
+          147,
+          1375,
           603445
         ],
         [
-          518,
-          131,
-          1402,
+          508,
+          147,
+          1369,
+          603445
+        ],
+        [
+          506,
+          146,
+          1367,
+          603445
+        ],
+        [
+          508,
+          132,
+          1374,
+          603445
+        ],
+        [
+          509,
+          146,
+          1371,
+          603445
+        ]
+      ]
+    },
+    "43.254.164.45:8443": {
+      "ok": true,
+      "score": 50.92,
+      "worstMbps": 3.19,
+      "medianMbps": 3.22,
+      "gapMs": 149,
+      "firstMs": 560,
+      "samples": [
+        [
+          548,
+          140,
+          1501,
           603445
         ],
         [
           556,
           141,
+          1507,
+          603445
+        ],
+        [
+          535,
+          137,
+          1439,
+          603445
+        ],
+        [
+          549,
+          146,
+          1501,
+          603445
+        ],
+        [
+          560,
+          147,
           1512,
+          603445
+        ],
+        [
+          536,
+          149,
+          1469,
+          603445
+        ]
+      ]
+    },
+    "152.70.253.44:443": {
+      "ok": false,
+      "reason": "down-http403",
+      "completed": 0
+    },
+    "161.33.135.154:443": {
+      "ok": true,
+      "score": 61.69,
+      "worstMbps": 4.23,
+      "medianMbps": 4.27,
+      "gapMs": 115,
+      "firstMs": 430,
+      "samples": [
+        [
+          421,
+          97,
+          1115,
+          603445
+        ],
+        [
+          422,
+          105,
+          1127,
+          603445
+        ],
+        [
+          422,
+          110,
+          1132,
+          603445
+        ],
+        [
+          430,
+          106,
+          1140,
+          603445
+        ],
+        [
+          424,
+          94,
+          1117,
+          603445
+        ],
+        [
+          421,
+          115,
+          1132,
+          603445
+        ]
+      ]
+    },
+    "161.118.197.115:443": {
+      "ok": true,
+      "score": 45.84,
+      "worstMbps": 2.71,
+      "medianMbps": 2.75,
+      "gapMs": 166,
+      "firstMs": 667,
+      "samples": [
+        [
+          656,
+          166,
+          1768,
+          603445
+        ],
+        [
+          646,
+          161,
+          1731,
+          603445
+        ],
+        [
+          630,
+          160,
+          1706,
+          603445
+        ],
+        [
+          667,
+          165,
+          1779,
+          603445
+        ],
+        [
+          641,
+          164,
+          1740,
+          603445
+        ],
+        [
+          665,
+          164,
+          1772,
+          603445
+        ]
+      ]
+    },
+    "56.68.92.77:443": {
+      "ok": true,
+      "score": 43.05,
+      "worstMbps": 2.51,
+      "medianMbps": 2.52,
+      "gapMs": 171,
+      "firstMs": 843,
+      "samples": [
+        [
+          837,
+          164,
+          1915,
+          603445
+        ],
+        [
+          837,
+          169,
+          1903,
+          603445
+        ],
+        [
+          836,
+          170,
+          1910,
+          603445
+        ],
+        [
+          839,
+          161,
+          1909,
+          603445
+        ],
+        [
+          843,
+          168,
+          1927,
+          603445
+        ],
+        [
+          840,
+          171,
+          1918,
+          603445
+        ]
+      ]
+    },
+    "198.13.38.68:443": {
+      "ok": true,
+      "score": 61.99,
+      "worstMbps": 4.27,
+      "medianMbps": 4.27,
+      "gapMs": 107,
+      "firstMs": 426,
+      "samples": [
+        [
+          424,
+          105,
+          1129,
+          603445
+        ],
+        [
+          425,
+          105,
+          1131,
+          603445
+        ],
+        [
+          423,
+          105,
+          1128,
+          603445
+        ],
+        [
+          426,
+          103,
+          1131,
+          603445
+        ],
+        [
+          425,
+          105,
+          1130,
+          603445
+        ],
+        [
+          418,
+          107,
+          1130,
+          603445
+        ]
+      ]
+    },
+    "140.245.70.145:443": {
+      "ok": true,
+      "score": 49.91,
+      "worstMbps": 2.94,
+      "medianMbps": 3.38,
+      "gapMs": 151,
+      "firstMs": 605,
+      "samples": [
+        [
+          511,
+          130,
+          1388,
+          603445
+        ],
+        [
+          605,
+          151,
+          1642,
+          603445
+        ],
+        [
+          527,
+          133,
+          1428,
+          603445
+        ],
+        [
+          519,
+          129,
+          1390,
+          603445
+        ],
+        [
+          527,
+          132,
+          1428,
+          603445
+        ],
+        [
+          533,
+          134,
+          1457,
+          603445
+        ]
+      ]
+    },
+    "219.94.235.111:443": {
+      "ok": true,
+      "score": 58.7,
+      "worstMbps": 3.89,
+      "medianMbps": 4.04,
+      "gapMs": 116,
+      "firstMs": 466,
+      "samples": [
+        [
+          436,
+          110,
+          1192,
+          603445
+        ],
+        [
+          466,
+          114,
+          1217,
+          603445
+        ],
+        [
+          439,
+          116,
+          1195,
+          603445
+        ],
+        [
+          440,
+          116,
+          1195,
+          603445
+        ],
+        [
+          459,
+          109,
+          1242,
+          603445
+        ],
+        [
+          439,
+          111,
+          1195,
+          603445
+        ]
+      ]
+    },
+    "157.245.150.6:443": {
+      "ok": true,
+      "score": 46.02,
+      "worstMbps": 2.75,
+      "medianMbps": 2.96,
+      "gapMs": 197,
+      "firstMs": 773,
+      "samples": [
+        [
+          621,
+          196,
+          1602,
+          603445
+        ],
+        [
+          673,
+          195,
+          1652,
+          603445
+        ],
+        [
+          671,
+          196,
+          1650,
+          603445
+        ],
+        [
+          633,
+          196,
+          1616,
+          603445
+        ],
+        [
+          773,
+          195,
+          1753,
+          603445
+        ],
+        [
+          611,
+          197,
+          1603,
+          603445
+        ]
+      ]
+    },
+    "152.70.237.30:8443": {
+      "ok": true,
+      "score": 55.43,
+      "worstMbps": 3.62,
+      "medianMbps": 3.65,
+      "gapMs": 127,
+      "firstMs": 501,
+      "samples": [
+        [
+          501,
+          127,
+          1325,
+          603445
+        ],
+        [
+          481,
+          122,
+          1302,
+          603445
+        ],
+        [
+          480,
+          122,
+          1309,
+          603445
+        ],
+        [
+          490,
+          122,
+          1321,
+          603445
+        ],
+        [
+          498,
+          124,
+          1335,
+          603445
+        ],
+        [
+          490,
+          124,
+          1329,
+          603445
+        ]
+      ]
+    },
+    "154.44.27.127:443": {
+      "ok": false,
+      "reason": "down-http403",
+      "completed": 0
+    },
+    "68.64.182.205:443": {
+      "ok": false,
+      "reason": "down-timeout",
+      "completed": 0
+    },
+    "8.222.223.112:443": {
+      "ok": false,
+      "reason": "down-network",
+      "completed": 0
+    },
+    "149.104.5.141:443": {
+      "ok": false,
+      "reason": "down-timeout",
+      "completed": 0
+    },
+    "64.176.62.94:443": {
+      "ok": true,
+      "score": 60.06,
+      "worstMbps": 4.08,
+      "medianMbps": 4.1,
+      "gapMs": 119,
+      "firstMs": 441,
+      "samples": [
+        [
+          436,
+          100,
+          1160,
+          603445
+        ],
+        [
+          435,
+          110,
+          1174,
+          603445
+        ],
+        [
+          433,
+          111,
+          1175,
+          603445
+        ],
+        [
+          439,
+          115,
+          1180,
+          603445
+        ],
+        [
+          441,
+          119,
+          1184,
+          603445
+        ],
+        [
+          438,
+          111,
+          1182,
+          603445
+        ]
+      ]
+    },
+    "8.39.125.124:2096": {
+      "ok": true,
+      "score": 99.79,
+      "worstMbps": 80.46,
+      "medianMbps": 87.8,
+      "gapMs": 5,
+      "firstMs": 38,
+      "samples": [
+        [
+          33,
+          4,
+          54,
+          603445
+        ],
+        [
+          34,
+          4,
+          53,
+          603445
+        ],
+        [
+          30,
+          5,
+          51,
+          603445
+        ],
+        [
+          37,
+          5,
+          58,
+          603445
+        ],
+        [
+          35,
+          5,
+          56,
+          603445
+        ],
+        [
+          38,
+          5,
+          60,
+          603445
+        ]
+      ]
+    },
+    "38.55.198.63:443": {
+      "ok": true,
+      "score": 50.89,
+      "worstMbps": 3.18,
+      "medianMbps": 3.22,
+      "gapMs": 141,
+      "firstMs": 574,
+      "samples": [
+        [
+          569,
+          138,
+          1499,
+          603445
+        ],
+        [
+          561,
+          141,
+          1504,
+          603445
+        ],
+        [
+          574,
+          138,
+          1499,
+          603445
+        ],
+        [
+          561,
+          128,
+          1485,
+          603445
+        ],
+        [
+          567,
+          141,
+          1512,
+          603445
+        ],
+        [
+          574,
+          139,
+          1518,
           603445
         ]
       ]
     },
     "160.16.103.102:443": {
       "ok": true,
-      "score": 60.99,
-      "worstMbps": 4.13,
+      "score": 61.4,
+      "worstMbps": 4.2,
       "medianMbps": 4.24,
-      "gapMs": 115,
-      "firstMs": 428,
+      "gapMs": 112,
+      "firstMs": 433,
       "samples": [
         [
-          421,
-          107,
-          1136,
+          429,
+          112,
+          1149,
           603445
         ],
         [
           428,
           106,
-          1168,
+          1147,
+          603445
+        ],
+        [
+          432,
+          101,
+          1130,
+          603445
+        ],
+        [
+          423,
+          105,
+          1143,
           603445
         ],
         [
           420,
-          109,
-          1138,
+          100,
+          1134,
           603445
         ],
         [
-          421,
-          115,
-          1140,
-          603445
-        ],
-        [
-          418,
-          115,
-          1154,
-          603445
-        ],
-        [
-          422,
-          106,
-          1116,
+          433,
+          97,
+          1134,
           603445
         ]
       ]
     },
     "193.122.119.241:443": {
       "ok": true,
-      "score": 55.63,
-      "worstMbps": 3.63,
-      "medianMbps": 3.67,
-      "gapMs": 129,
-      "firstMs": 486,
+      "score": 55.52,
+      "worstMbps": 3.62,
+      "medianMbps": 3.66,
+      "gapMs": 128,
+      "firstMs": 496,
       "samples": [
         [
-          483,
-          122,
-          1312,
+          488,
+          128,
+          1324,
           603445
         ],
         [
-          486,
+          484,
+          122,
+          1313,
+          603445
+        ],
+        [
+          481,
+          122,
+          1308,
+          603445
+        ],
+        [
+          492,
+          123,
+          1327,
+          603445
+        ],
+        [
+          483,
           122,
           1310,
           603445
         ],
         [
-          483,
+          496,
           122,
-          1326,
-          603445
-        ],
-        [
-          480,
-          122,
-          1302,
-          603445
-        ],
-        [
-          486,
-          121,
-          1329,
-          603445
-        ],
-        [
-          486,
-          129,
-          1320,
+          1333,
           603445
         ]
       ]
     },
-    "89.34.227.117:443": {
-      "ok": true,
-      "score": 46,
-      "worstMbps": 2.72,
-      "medianMbps": 2.8,
-      "gapMs": 160,
-      "firstMs": 701,
-      "samples": [
-        [
-          626,
-          154,
-          1709,
-          603445
-        ],
-        [
-          669,
-          155,
-          1744,
-          603445
-        ],
-        [
-          701,
-          160,
-          1773,
-          603445
-        ],
-        [
-          621,
-          156,
-          1692,
-          603445
-        ],
-        [
-          616,
-          155,
-          1665,
-          603445
-        ],
-        [
-          687,
-          155,
-          1772,
-          603445
-        ]
-      ]
-    },
-    "54.248.15.203:443": {
-      "ok": true,
-      "score": 60.56,
-      "worstMbps": 4.11,
-      "medianMbps": 4.14,
-      "gapMs": 111,
-      "firstMs": 427,
-      "samples": [
-        [
-          426,
-          107,
-          1172,
-          603445
-        ],
-        [
-          427,
-          111,
-          1174,
-          603445
-        ],
-        [
-          425,
-          106,
-          1170,
-          603445
-        ],
-        [
-          425,
-          107,
-          1148,
-          603445
-        ],
-        [
-          424,
-          107,
-          1159,
-          603445
-        ],
-        [
-          426,
-          110,
-          1162,
-          603445
-        ]
-      ]
-    },
-    "138.2.81.71:443": {
+    "144.24.88.177:443": {
       "ok": false,
       "reason": "down-network",
       "completed": 0
     },
-    "149.30.252.157:443": {
+    "156.233.228.19:443": {
       "ok": false,
       "reason": "down-http403",
       "completed": 0
     },
-    "195.85.19.194:8443": {
+    "54.248.15.203:443": {
       "ok": true,
-      "score": 48.3,
-      "worstMbps": 3.01,
-      "medianMbps": 3.03,
-      "gapMs": 197,
-      "firstMs": 624,
+      "score": 60.92,
+      "worstMbps": 4.15,
+      "medianMbps": 4.2,
+      "gapMs": 111,
+      "firstMs": 443,
       "samples": [
         [
-          619,
-          196,
-          1598,
+          443,
+          107,
+          1163,
           603445
         ],
         [
-          609,
-          196,
-          1589,
+          431,
+          107,
+          1154,
           603445
         ],
         [
-          624,
+          426,
+          105,
+          1145,
+          603445
+        ],
+        [
+          427,
+          106,
+          1148,
+          603445
+        ],
+        [
+          432,
+          102,
+          1153,
+          603445
+        ],
+        [
+          421,
+          111,
+          1146,
+          603445
+        ]
+      ]
+    },
+    "192.46.231.158:443": {
+      "ok": true,
+      "score": 47.81,
+      "worstMbps": 2.95,
+      "medianMbps": 3,
+      "gapMs": 201,
+      "firstMs": 630,
+      "samples": [
+        [
+          625,
           197,
-          1606,
+          1613,
+          603445
+        ],
+        [
+          615,
+          198,
+          1604,
+          603445
+        ],
+        [
+          630,
+          201,
+          1637,
+          603445
+        ],
+        [
+          625,
+          197,
+          1608,
           603445
         ],
         [
           612,
+          197,
+          1598,
+          603445
+        ],
+        [
+          626,
+          196,
+          1608,
+          603445
+        ]
+      ]
+    },
+    "14.198.167.222:8443": {
+      "ok": true,
+      "score": 50.42,
+      "worstMbps": 3.15,
+      "medianMbps": 3.19,
+      "gapMs": 153,
+      "firstMs": 588,
+      "samples": [
+        [
+          574,
+          142,
+          1516,
+          603445
+        ],
+        [
+          567,
+          140,
+          1507,
+          603445
+        ],
+        [
+          574,
+          144,
+          1515,
+          603445
+        ],
+        [
+          569,
+          138,
+          1508,
+          603445
+        ],
+        [
+          572,
+          153,
+          1519,
+          603445
+        ],
+        [
+          588,
+          147,
+          1531,
+          603445
+        ]
+      ]
+    },
+    "43.156.116.194:443": {
+      "ok": true,
+      "score": 48.32,
+      "worstMbps": 3.01,
+      "medianMbps": 3.02,
+      "gapMs": 197,
+      "firstMs": 623,
+      "samples": [
+        [
+          614,
           196,
           1593,
           603445
         ],
         [
-          613,
+          612,
+          196,
+          1591,
+          603445
+        ],
+        [
+          617,
+          197,
+          1602,
+          603445
+        ],
+        [
+          616,
           196,
           1595,
           603445
         ],
         [
-          618,
+          623,
           196,
-          1596,
+          1602,
+          603445
+        ],
+        [
+          617,
+          197,
+          1602,
           603445
         ]
       ]
     },
-    "43.198.87.58:443": {
+    "130.94.29.155:443": {
       "ok": true,
-      "score": 49.51,
-      "worstMbps": 2.95,
-      "medianMbps": 3.31,
-      "gapMs": 179,
-      "firstMs": 575,
+      "score": 52.09,
+      "worstMbps": 3.26,
+      "medianMbps": 3.4,
+      "gapMs": 137,
+      "firstMs": 568,
       "samples": [
         [
-          558,
-          178,
-          1450,
+          563,
+          136,
+          1431,
           603445
         ],
         [
-          560,
-          179,
-          1453,
+          568,
+          131,
+          1482,
           603445
         ],
         [
-          562,
-          179,
-          1457,
+          551,
+          137,
+          1409,
           603445
         ],
         [
-          575,
-          179,
-          1469,
+          563,
+          137,
+          1432,
           603445
         ],
         [
-          564,
-          179,
-          1456,
+          502,
+          128,
+          1354,
           603445
         ],
         [
-          562,
-          179,
-          1634,
+          510,
+          125,
+          1361,
           603445
         ]
       ]
     },
-    "45.192.243.63:443": {
+    "151.242.188.203:443": {
+      "ok": true,
+      "score": 54.14,
+      "worstMbps": 3.49,
+      "medianMbps": 3.51,
+      "gapMs": 129,
+      "firstMs": 514,
+      "samples": [
+        [
+          512,
+          128,
+          1376,
+          603445
+        ],
+        [
+          507,
+          129,
+          1372,
+          603445
+        ],
+        [
+          508,
+          129,
+          1375,
+          603445
+        ],
+        [
+          514,
+          129,
+          1379,
+          603445
+        ],
+        [
+          509,
+          129,
+          1382,
+          603445
+        ],
+        [
+          505,
+          129,
+          1374,
+          603445
+        ]
+      ]
+    },
+    "161.118.153.136:443": {
+      "ok": true,
+      "score": 55.38,
+      "worstMbps": 3.59,
+      "medianMbps": 3.66,
+      "gapMs": 125,
+      "firstMs": 497,
+      "samples": [
+        [
+          497,
+          124,
+          1343,
+          603445
+        ],
+        [
+          485,
+          122,
+          1308,
+          603445
+        ],
+        [
+          490,
+          123,
+          1320,
+          603445
+        ],
+        [
+          490,
+          122,
+          1314,
+          603445
+        ],
+        [
+          486,
+          123,
+          1321,
+          603445
+        ],
+        [
+          489,
+          125,
+          1325,
+          603445
+        ]
+      ]
+    },
+    "154.85.20.127:2083": {
+      "ok": true,
+      "score": 44.92,
+      "worstMbps": 2.68,
+      "medianMbps": 2.69,
+      "gapMs": 139,
+      "firstMs": 880,
+      "samples": [
+        [
+          864,
+          137,
+          1792,
+          603445
+        ],
+        [
+          874,
+          139,
+          1796,
+          603445
+        ],
+        [
+          865,
+          139,
+          1786,
+          603445
+        ],
+        [
+          880,
+          137,
+          1801,
+          603445
+        ],
+        [
+          872,
+          137,
+          1794,
+          603445
+        ],
+        [
+          870,
+          137,
+          1791,
+          603445
+        ]
+      ]
+    },
+    "34.96.247.17:443": {
       "ok": false,
-      "reason": "down-network",
+      "reason": "down-timeout",
       "completed": 0
+    },
+    "132.226.16.97:443": {
+      "ok": false,
+      "reason": "down-tls",
+      "completed": 0
+    },
+    "154.44.31.151:443": {
+      "ok": false,
+      "reason": "down-http403",
+      "completed": 0
+    },
+    "89.34.227.117:443": {
+      "ok": true,
+      "score": 47.22,
+      "worstMbps": 2.84,
+      "medianMbps": 2.88,
+      "gapMs": 163,
+      "firstMs": 633,
+      "samples": [
+        [
+          616,
+          155,
+          1670,
+          603445
+        ],
+        [
+          624,
+          155,
+          1675,
+          603445
+        ],
+        [
+          628,
+          156,
+          1677,
+          603445
+        ],
+        [
+          633,
+          154,
+          1683,
+          603445
+        ],
+        [
+          619,
+          163,
+          1672,
+          603445
+        ],
+        [
+          621,
+          155,
+          1698,
+          603445
+        ]
+      ]
+    },
+    "202.181.102.7:443": {
+      "ok": true,
+      "score": 60.63,
+      "worstMbps": 4.11,
+      "medianMbps": 4.21,
+      "gapMs": 113,
+      "firstMs": 456,
+      "samples": [
+        [
+          423,
+          112,
+          1153,
+          603445
+        ],
+        [
+          422,
+          101,
+          1173,
+          603445
+        ],
+        [
+          456,
+          106,
+          1176,
+          603445
+        ],
+        [
+          421,
+          113,
+          1138,
+          603445
+        ],
+        [
+          419,
+          111,
+          1142,
+          603445
+        ],
+        [
+          422,
+          96,
+          1121,
+          603445
+        ]
+      ]
+    },
+    "156.224.79.105:443": {
+      "ok": true,
+      "score": 51.45,
+      "worstMbps": 3.25,
+      "medianMbps": 3.25,
+      "gapMs": 144,
+      "firstMs": 553,
+      "samples": [
+        [
+          551,
+          137,
+          1483,
+          603445
+        ],
+        [
+          553,
+          138,
+          1487,
+          603445
+        ],
+        [
+          552,
+          144,
+          1487,
+          603445
+        ],
+        [
+          544,
+          137,
+          1476,
+          603445
+        ],
+        [
+          550,
+          137,
+          1485,
+          603445
+        ],
+        [
+          550,
+          138,
+          1481,
+          603445
+        ]
+      ]
+    },
+    "64.176.233.219:443": {
+      "ok": true,
+      "score": 55.46,
+      "worstMbps": 3.61,
+      "medianMbps": 3.65,
+      "gapMs": 124,
+      "firstMs": 499,
+      "samples": [
+        [
+          486,
+          124,
+          1323,
+          603445
+        ],
+        [
+          489,
+          124,
+          1330,
+          603445
+        ],
+        [
+          488,
+          124,
+          1324,
+          603445
+        ],
+        [
+          484,
+          123,
+          1315,
+          603445
+        ],
+        [
+          484,
+          122,
+          1322,
+          603445
+        ],
+        [
+          499,
+          121,
+          1336,
+          603445
+        ]
+      ]
     }
   },
   "qualified": [
@@ -3603,11 +3517,11 @@
         "dudu-sg",
         "sdf"
       ],
-      "score": 107.77,
+      "score": 107.78,
       "vote": 0
     },
     {
-      "key": "8.39.125.124:8443",
+      "key": "8.39.125.124:2096",
       "groups": [
         "gh/sdfiuhwieuh"
       ],
@@ -3618,28 +3532,7 @@
       "sourceIds": [
         "sdf"
       ],
-      "score": 100.77,
-      "vote": 0
-    },
-    {
-      "key": "57.182.89.177:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/guardskill",
-        "gh/romaluo"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "duduskyingJP",
-      "sourceId": "dudu-jp",
-      "sourceIds": [
-        "tc2",
-        "dudu-jp",
-        "guard",
-        "romaluo"
-      ],
-      "score": 74.87,
+      "score": 100.79,
       "vote": 0
     },
     {
@@ -3660,7 +3553,28 @@
         "cfcdn-jp",
         "guard"
       ],
-      "score": 74.85,
+      "score": 75.4,
+      "vote": 0
+    },
+    {
+      "key": "57.182.89.177:443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/guardskill",
+        "gh/romaluo"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "duduskyingJP",
+      "sourceId": "dudu-jp",
+      "sourceIds": [
+        "tc2",
+        "dudu-jp",
+        "guard",
+        "romaluo"
+      ],
+      "score": 75.25,
       "vote": 0
     },
     {
@@ -3681,7 +3595,7 @@
         "cfcdn-jp",
         "sdf"
       ],
-      "score": 74.62,
+      "score": 75.21,
       "vote": 0
     },
     {
@@ -3702,7 +3616,7 @@
         "cfcdn-jp",
         "bigshark"
       ],
-      "score": 73.83,
+      "score": 75.03,
       "vote": 0
     },
     {
@@ -3721,7 +3635,28 @@
         "cfcdn-jp",
         "lz"
       ],
-      "score": 70.88,
+      "score": 71.93,
+      "vote": 0
+    },
+    {
+      "key": "178.239.117.224:443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "CFcdnJP",
+      "sourceId": "cfcdn-jp",
+      "sourceIds": [
+        "tc-jp",
+        "dudu-jp",
+        "cfcdn-jp",
+        "sdf"
+      ],
+      "score": 73.56,
       "vote": 0
     },
     {
@@ -3740,11 +3675,11 @@
         "romaluo",
         "wwuyi"
       ],
-      "score": 72.23,
+      "score": 72.48,
       "vote": 0
     },
     {
-      "key": "149.28.19.44:443",
+      "key": "45.76.208.253:443",
       "groups": [
         "gh/duduskying",
         "gh/qjt0409",
@@ -3759,7 +3694,7 @@
         "cfcdn-jp",
         "lz"
       ],
-      "score": 68.5,
+      "score": 68.64,
       "vote": 0
     },
     {
@@ -3782,26 +3717,7 @@
         "guard",
         "bigshark"
       ],
-      "score": 64.93,
-      "vote": 0
-    },
-    {
-      "key": "151.242.189.238:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "TW",
-      "unicom": false,
-      "source": "duduskyingTW",
-      "sourceId": "dudu-tw",
-      "sourceIds": [
-        "tc-tw",
-        "dudu-tw",
-        "sdf"
-      ],
-      "score": 64.12,
+      "score": 65.69,
       "vote": 0
     },
     {
@@ -3820,151 +3736,7 @@
         "dudu-tw",
         "sdf"
       ],
-      "score": 63.89,
-      "vote": 0
-    },
-    {
-      "key": "178.239.117.224:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "CFcdnJP",
-      "sourceId": "cfcdn-jp",
-      "sourceIds": [
-        "tc-jp",
-        "dudu-jp",
-        "cfcdn-jp",
-        "sdf"
-      ],
-      "score": 64.14,
-      "vote": 0
-    },
-    {
-      "key": "108.160.135.122:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/love-ztm"
-      ],
-      "region": "JP",
-      "unicom": true,
-      "source": "LZ联通",
-      "sourceId": "lz",
-      "sourceIds": [
-        "dudu-jp",
-        "cfcdn-jp",
-        "lz"
-      ],
-      "score": 61.08,
-      "vote": 0
-    },
-    {
-      "key": "43.254.164.45:8443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "duduskyingHK",
-      "sourceId": "dudu-hk",
-      "sourceIds": [
-        "tc-hk",
-        "dudu-hk",
-        "sdf"
-      ],
-      "score": 61.92,
-      "vote": 0
-    },
-    {
-      "key": "64.176.62.94:443",
-      "groups": [
-        "gh/wwuyi123"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "Wwuyi",
-      "sourceId": "wwuyi",
-      "sourceIds": [
-        "wwuyi"
-      ],
-      "score": 62.4,
-      "vote": 0
-    },
-    {
-      "key": "45.149.186.133:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/love-ztm"
-      ],
-      "region": "HK",
-      "unicom": true,
-      "source": "LZ联通",
-      "sourceId": "lz",
-      "sourceIds": [
-        "dudu-hk",
-        "cfcdn-hk",
-        "lz"
-      ],
-      "score": 59.62,
-      "vote": 0
-    },
-    {
-      "key": "193.122.119.241:443",
-      "groups": [
-        "pages.dev",
-        "gh/wanwushequ"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "天诚2",
-      "sourceId": "tc2",
-      "sourceIds": [
-        "tc2",
-        "ww-kr"
-      ],
-      "score": 62.51,
-      "vote": 0
-    },
-    {
-      "key": "161.33.135.154:443",
-      "groups": [
-        "gh/wwuyi123"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "Wwuyi",
-      "sourceId": "wwuyi",
-      "sourceIds": [
-        "wwuyi"
-      ],
-      "score": 61.2,
-      "vote": 0
-    },
-    {
-      "key": "38.55.192.169:443",
-      "groups": [
-        "gh/burylove-baby",
-        "gh/duduskying",
-        "gh/guardskill"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "burylove亚洲",
-      "sourceId": "bury",
-      "sourceIds": [
-        "bury",
-        "dudu-hk",
-        "guard"
-      ],
-      "score": 60.34,
+      "score": 63.91,
       "vote": 0
     },
     {
@@ -3987,22 +3759,92 @@
         "guard",
         "bigshark"
       ],
-      "score": 60.32,
+      "score": 63.32,
       "vote": 0
     },
     {
-      "key": "5.226.49.161:443",
+      "key": "45.149.186.133:443",
       "groups": [
-        "gh/weduolijia"
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/love-ztm"
+      ],
+      "region": "HK",
+      "unicom": true,
+      "source": "LZ联通",
+      "sourceId": "lz",
+      "sourceIds": [
+        "dudu-hk",
+        "cfcdn-hk",
+        "lz"
+      ],
+      "score": 61.18,
+      "vote": 0
+    },
+    {
+      "key": "64.176.62.94:443",
+      "groups": [
+        "gh/wwuyi123"
       ],
       "region": "JP",
       "unicom": false,
-      "source": "APAC反代",
-      "sourceId": "apac",
+      "source": "Wwuyi",
+      "sourceId": "wwuyi",
       "sourceIds": [
-        "apac"
+        "wwuyi"
       ],
-      "score": 60.41,
+      "score": 63.74,
+      "vote": 0
+    },
+    {
+      "key": "193.122.119.241:443",
+      "groups": [
+        "pages.dev",
+        "gh/wanwushequ"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "天诚2",
+      "sourceId": "tc2",
+      "sourceIds": [
+        "tc2",
+        "ww-kr"
+      ],
+      "score": 63.45,
+      "vote": 0
+    },
+    {
+      "key": "161.33.135.154:443",
+      "groups": [
+        "gh/wwuyi123"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "Wwuyi",
+      "sourceId": "wwuyi",
+      "sourceIds": [
+        "wwuyi"
+      ],
+      "score": 62.6,
+      "vote": 0
+    },
+    {
+      "key": "43.254.164.45:8443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "duduskyingHK",
+      "sourceId": "dudu-hk",
+      "sourceIds": [
+        "tc-hk",
+        "dudu-hk",
+        "sdf"
+      ],
+      "score": 61.7,
       "vote": 0
     },
     {
@@ -4023,7 +3865,41 @@
         "guard",
         "apac"
       ],
-      "score": 59.34,
+      "score": 61.61,
+      "vote": 0
+    },
+    {
+      "key": "108.160.135.122:443",
+      "groups": [
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/love-ztm"
+      ],
+      "region": "JP",
+      "unicom": true,
+      "source": "LZ联通",
+      "sourceId": "lz",
+      "sourceIds": [
+        "dudu-jp",
+        "cfcdn-jp",
+        "lz"
+      ],
+      "score": 59.41,
+      "vote": 0
+    },
+    {
+      "key": "202.181.102.7:443",
+      "groups": [
+        "gh/romaluo"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "Romaluo",
+      "sourceId": "romaluo",
+      "sourceIds": [
+        "romaluo"
+      ],
+      "score": 60.78,
       "vote": 0
     },
     {
@@ -4038,7 +3914,22 @@
       "sourceIds": [
         "ww-kr"
       ],
-      "score": 59.26,
+      "score": 59.74,
+      "vote": 0
+    },
+    {
+      "key": "219.94.235.111:443",
+      "groups": [
+        "gh/romaluo"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "Romaluo",
+      "sourceId": "romaluo",
+      "sourceIds": [
+        "romaluo"
+      ],
+      "score": 58.7,
       "vote": 0
     },
     {
@@ -4059,32 +3950,28 @@
         "guard",
         "apac"
       ],
-      "score": 56.87,
+      "score": 57.75,
       "vote": 0
     },
     {
-      "key": "159.65.1.74:443",
+      "key": "156.224.79.105:443",
       "groups": [
-        "pages.dev",
-        "gh/burylove-baby",
         "gh/duduskying",
-        "gh/bigshark1024"
+        "gh/guardskill"
       ],
-      "region": "SG",
+      "region": "HK",
       "unicom": false,
-      "source": "Bigshark",
-      "sourceId": "bigshark",
+      "source": "duduskyingHK",
+      "sourceId": "dudu-hk",
       "sourceIds": [
-        "tc2",
-        "bury",
-        "dudu-sg",
-        "bigshark"
+        "dudu-hk",
+        "guard"
       ],
-      "score": 57.59,
+      "score": 57.53,
       "vote": 0
     },
     {
-      "key": "64.110.79.66:8443",
+      "key": "152.70.237.30:8443",
       "groups": [
         "pages.dev",
         "gh/guardskill"
@@ -4094,10 +3981,29 @@
       "source": "GuardSkill",
       "sourceId": "guard",
       "sourceIds": [
-        "tc-kr",
+        "tc2",
         "guard"
       ],
-      "score": 57.1,
+      "score": 58.43,
+      "vote": 0
+    },
+    {
+      "key": "156.244.57.227:443",
+      "groups": [
+        "gh/duduskying",
+        "gh/bigshark1024",
+        "gh/wwuyi123"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "Wwuyi",
+      "sourceId": "wwuyi",
+      "sourceIds": [
+        "dudu-sg",
+        "bigshark",
+        "wwuyi"
+      ],
+      "score": 56.97,
       "vote": 0
     },
     {
@@ -4114,22 +4020,22 @@
         "ww-kr",
         "romaluo"
       ],
-      "score": 56.99,
+      "score": 57.99,
       "vote": 0
     },
     {
-      "key": "130.94.29.155:443",
+      "key": "151.242.188.203:443",
       "groups": [
-        "gh/wanwushequ"
+        "gh/weduolijia"
       ],
-      "region": "KR",
+      "region": "TW",
       "unicom": false,
-      "source": "万物KR",
-      "sourceId": "ww-kr",
+      "source": "APAC反代",
+      "sourceId": "apac",
       "sourceIds": [
-        "ww-kr"
+        "apac"
       ],
-      "score": 56.79,
+      "score": 56.54,
       "vote": 0
     },
     {
@@ -4150,11 +4056,41 @@
         "cfcdn-hk",
         "guard"
       ],
-      "score": 55.5,
+      "score": 55.81,
       "vote": 0
     },
     {
-      "key": "151.242.188.203:443",
+      "key": "130.94.29.155:443",
+      "groups": [
+        "gh/wanwushequ"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "万物KR",
+      "sourceId": "ww-kr",
+      "sourceIds": [
+        "ww-kr"
+      ],
+      "score": 56.61,
+      "vote": 0
+    },
+    {
+      "key": "161.118.153.136:443",
+      "groups": [
+        "gh/guardskill"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "GuardSkill",
+      "sourceId": "guard",
+      "sourceIds": [
+        "guard"
+      ],
+      "score": 56.36,
+      "vote": 0
+    },
+    {
+      "key": "151.242.189.32:443",
       "groups": [
         "gh/weduolijia"
       ],
@@ -4165,7 +4101,7 @@
       "sourceIds": [
         "apac"
       ],
-      "score": 54.9,
+      "score": 54.76,
       "vote": 0
     },
     {
@@ -4180,7 +4116,22 @@
       "sourceIds": [
         "romaluo"
       ],
-      "score": 54.46,
+      "score": 54.64,
+      "vote": 0
+    },
+    {
+      "key": "64.176.233.219:443",
+      "groups": [
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "地区精选",
+      "sourceId": "sdf",
+      "sourceIds": [
+        "sdf"
+      ],
+      "score": 55.83,
       "vote": 0
     },
     {
@@ -4195,54 +4146,41 @@
       "sourceIds": [
         "bury"
       ],
-      "score": 55.15,
+      "score": 55.5,
       "vote": 0
     },
     {
-      "key": "206.237.19.51:443",
-      "groups": [
-        "gh/romaluo"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "Romaluo",
-      "sourceId": "romaluo",
-      "sourceIds": [
-        "romaluo"
-      ],
-      "score": 53.71,
-      "vote": 0
-    },
-    {
-      "key": "159.138.34.52:443",
-      "groups": [
-        "pages.dev"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "天诚HK",
-      "sourceId": "tc-hk",
-      "sourceIds": [
-        "tc-hk"
-      ],
-      "score": 52.97,
-      "vote": 0
-    },
-    {
-      "key": "43.198.87.58:443",
+      "key": "43.156.116.194:443",
       "groups": [
         "pages.dev",
-        "gh/qjt0409"
+        "gh/duduskying",
+        "gh/rxsweet"
       ],
-      "region": "HK",
+      "region": "SG",
       "unicom": false,
-      "source": "CFcdnHK",
-      "sourceId": "cfcdn-hk",
+      "source": "duduskyingSG",
+      "sourceId": "dudu-sg",
       "sourceIds": [
-        "tc-hk",
-        "cfcdn-hk"
+        "tc2",
+        "dudu-sg",
+        "rx-sg"
       ],
-      "score": 52.51,
+      "score": 55.29,
+      "vote": 0
+    },
+    {
+      "key": "140.245.70.145:443",
+      "groups": [
+        "gh/wanwushequ"
+      ],
+      "region": "KR",
+      "unicom": false,
+      "source": "万物KR",
+      "sourceId": "ww-kr",
+      "sourceIds": [
+        "ww-kr"
+      ],
+      "score": 55.12,
       "vote": 0
     },
     {
@@ -4259,7 +4197,22 @@
         "lz",
         "sdf"
       ],
-      "score": 52.09,
+      "score": 53.18,
+      "vote": 0
+    },
+    {
+      "key": "18.162.147.146:443",
+      "groups": [
+        "gh/romaluo"
+      ],
+      "region": "HK",
+      "unicom": false,
+      "source": "Romaluo",
+      "sourceId": "romaluo",
+      "sourceIds": [
+        "romaluo"
+      ],
+      "score": 53.2,
       "vote": 0
     },
     {
@@ -4276,86 +4229,7 @@
         "ipdb",
         "rx-sg"
       ],
-      "score": 53.42,
-      "vote": 0
-    },
-    {
-      "key": "45.159.48.94:443",
-      "groups": [
-        "gh/romaluo"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "Romaluo",
-      "sourceId": "romaluo",
-      "sourceIds": [
-        "romaluo"
-      ],
-      "score": 52.65,
-      "vote": 0
-    },
-    {
-      "key": "95.182.95.204:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/guardskill"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "CFcdnHK",
-      "sourceId": "cfcdn-hk",
-      "sourceIds": [
-        "dudu-hk",
-        "cfcdn-hk",
-        "guard"
-      ],
-      "score": 51.97,
-      "vote": 0
-    },
-    {
-      "key": "141.98.198.177:443",
-      "groups": [
-        "gh/romaluo"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "Romaluo",
-      "sourceId": "romaluo",
-      "sourceIds": [
-        "romaluo"
-      ],
-      "score": 52.52,
-      "vote": 0
-    },
-    {
-      "key": "140.245.70.145:443",
-      "groups": [
-        "gh/wanwushequ"
-      ],
-      "region": "KR",
-      "unicom": false,
-      "source": "万物KR",
-      "sourceId": "ww-kr",
-      "sourceIds": [
-        "ww-kr"
-      ],
-      "score": 53.04,
-      "vote": 0
-    },
-    {
-      "key": "213.110.71.130:443",
-      "groups": [
-        "gh/qianqikang900-lang"
-      ],
-      "region": "HK",
-      "unicom": false,
-      "source": "千启HK",
-      "sourceId": "qq-hk",
-      "sourceIds": [
-        "qq-hk"
-      ],
-      "score": 51.1,
+      "score": 54.01,
       "vote": 0
     },
     {
@@ -4370,7 +4244,22 @@
       "sourceIds": [
         "rx-sg"
       ],
-      "score": 51.43,
+      "score": 52.44,
+      "vote": 0
+    },
+    {
+      "key": "139.162.24.28:443",
+      "groups": [
+        "gh/burylove-baby"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "burylove亚洲",
+      "sourceId": "bury",
+      "sourceIds": [
+        "bury"
+      ],
+      "score": 52.34,
       "vote": 0
     },
     {
@@ -4385,52 +4274,7 @@
       "sourceIds": [
         "bury"
       ],
-      "score": 50.2,
-      "vote": 0
-    },
-    {
-      "key": "161.118.197.115:443",
-      "groups": [
-        "gh/burylove-baby"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "burylove亚洲",
-      "sourceId": "bury",
-      "sourceIds": [
-        "bury"
-      ],
-      "score": 49.45,
-      "vote": 0
-    },
-    {
-      "key": "172.104.161.151:443",
-      "groups": [
-        "gh/rxsweet"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "RXSG",
-      "sourceId": "rx-sg",
-      "sourceIds": [
-        "rx-sg"
-      ],
-      "score": 49.03,
-      "vote": 0
-    },
-    {
-      "key": "195.85.19.194:8443",
-      "groups": [
-        "gh/guardskill"
-      ],
-      "region": "SG",
-      "unicom": false,
-      "source": "GuardSkill",
-      "sourceId": "guard",
-      "sourceIds": [
-        "guard"
-      ],
-      "score": 48.3,
+      "score": 52.01,
       "vote": 0
     },
     {
@@ -4445,24 +4289,52 @@
       "sourceIds": [
         "rx-sg"
       ],
-      "score": 47.6,
+      "score": 50.91,
       "vote": 0
     },
     {
-      "key": "219.76.13.169:443",
+      "key": "161.118.197.115:443",
       "groups": [
-        "gh/duduskying",
-        "gh/wwuyi123"
+        "gh/burylove-baby"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "burylove亚洲",
+      "sourceId": "bury",
+      "sourceIds": [
+        "bury"
+      ],
+      "score": 50.64,
+      "vote": 0
+    },
+    {
+      "key": "172.104.161.205:443",
+      "groups": [
+        "gh/rxsweet"
+      ],
+      "region": "SG",
+      "unicom": false,
+      "source": "RXSG",
+      "sourceId": "rx-sg",
+      "sourceIds": [
+        "rx-sg"
+      ],
+      "score": 48.79,
+      "vote": 0
+    },
+    {
+      "key": "154.85.20.127:2083",
+      "groups": [
+        "pages.dev"
       ],
       "region": "HK",
       "unicom": false,
-      "source": "duduskyingHK",
-      "sourceId": "dudu-hk",
+      "source": "天诚HK",
+      "sourceId": "tc-hk",
       "sourceIds": [
-        "dudu-hk",
-        "wwuyi"
+        "tc-hk"
       ],
-      "score": 38.78,
+      "score": 44.92,
       "vote": 0
     }
   ],
@@ -4481,11 +4353,11 @@
         "dudu-sg",
         "sdf"
       ],
-      "score": 107.77,
+      "score": 107.78,
       "vote": 0
     },
     {
-      "key": "8.39.125.124:8443",
+      "key": "8.39.125.124:2096",
       "groups": [
         "gh/sdfiuhwieuh"
       ],
@@ -4496,28 +4368,7 @@
       "sourceIds": [
         "sdf"
       ],
-      "score": 100.77,
-      "vote": 0
-    },
-    {
-      "key": "57.182.89.177:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/guardskill",
-        "gh/romaluo"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "duduskyingJP",
-      "sourceId": "dudu-jp",
-      "sourceIds": [
-        "tc2",
-        "dudu-jp",
-        "guard",
-        "romaluo"
-      ],
-      "score": 74.87,
+      "score": 100.79,
       "vote": 0
     },
     {
@@ -4538,7 +4389,28 @@
         "cfcdn-jp",
         "guard"
       ],
-      "score": 74.85,
+      "score": 75.4,
+      "vote": 0
+    },
+    {
+      "key": "57.182.89.177:443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/guardskill",
+        "gh/romaluo"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "duduskyingJP",
+      "sourceId": "dudu-jp",
+      "sourceIds": [
+        "tc2",
+        "dudu-jp",
+        "guard",
+        "romaluo"
+      ],
+      "score": 75.25,
       "vote": 0
     },
     {
@@ -4559,7 +4431,7 @@
         "cfcdn-jp",
         "bigshark"
       ],
-      "score": 73.83,
+      "score": 75.03,
       "vote": 0
     },
     {
@@ -4580,26 +4452,7 @@
         "cfcdn-jp",
         "sdf"
       ],
-      "score": 74.62,
-      "vote": 0
-    },
-    {
-      "key": "160.16.103.102:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/romaluo",
-        "gh/wwuyi123"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "duduskyingJP",
-      "sourceId": "dudu-jp",
-      "sourceIds": [
-        "dudu-jp",
-        "romaluo",
-        "wwuyi"
-      ],
-      "score": 72.23,
+      "score": 75.21,
       "vote": 0
     },
     {
@@ -4618,7 +4471,47 @@
         "cfcdn-jp",
         "lz"
       ],
-      "score": 70.88,
+      "score": 71.93,
+      "vote": 0
+    },
+    {
+      "key": "178.239.117.224:443",
+      "groups": [
+        "pages.dev",
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/sdfiuhwieuh"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "CFcdnJP",
+      "sourceId": "cfcdn-jp",
+      "sourceIds": [
+        "tc-jp",
+        "dudu-jp",
+        "cfcdn-jp",
+        "sdf"
+      ],
+      "score": 73.56,
+      "vote": 0
+    },
+    {
+      "key": "160.16.103.102:443",
+      "groups": [
+        "gh/duduskying",
+        "gh/romaluo",
+        "gh/wwuyi123"
+      ],
+      "region": "JP",
+      "unicom": false,
+      "source": "duduskyingJP",
+      "sourceId": "dudu-jp",
+      "sourceIds": [
+        "dudu-jp",
+        "romaluo",
+        "wwuyi"
+      ],
+      "score": 72.48,
       "vote": 0
     },
     {
@@ -4641,47 +4534,7 @@
         "guard",
         "bigshark"
       ],
-      "score": 64.93,
-      "vote": 0
-    },
-    {
-      "key": "178.239.117.224:443",
-      "groups": [
-        "pages.dev",
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/sdfiuhwieuh"
-      ],
-      "region": "JP",
-      "unicom": false,
-      "source": "CFcdnJP",
-      "sourceId": "cfcdn-jp",
-      "sourceIds": [
-        "tc-jp",
-        "dudu-jp",
-        "cfcdn-jp",
-        "sdf"
-      ],
-      "score": 64.14,
-      "vote": 0
-    },
-    {
-      "key": "149.28.19.44:443",
-      "groups": [
-        "gh/duduskying",
-        "gh/qjt0409",
-        "gh/love-ztm"
-      ],
-      "region": "JP",
-      "unicom": true,
-      "source": "LZ联通",
-      "sourceId": "lz",
-      "sourceIds": [
-        "dudu-jp",
-        "cfcdn-jp",
-        "lz"
-      ],
-      "score": 68.5,
+      "score": 65.69,
       "vote": 0
     },
     {
@@ -4702,7 +4555,26 @@
         "guard",
         "apac"
       ],
-      "score": 59.34,
+      "score": 61.61,
+      "vote": 0
+    },
+    {
+      "key": "45.76.208.253:443",
+      "groups": [
+        "gh/duduskying",
+        "gh/qjt0409",
+        "gh/love-ztm"
+      ],
+      "region": "JP",
+      "unicom": true,
+      "source": "LZ联通",
+      "sourceId": "lz",
+      "sourceIds": [
+        "dudu-jp",
+        "cfcdn-jp",
+        "lz"
+      ],
+      "score": 68.64,
       "vote": 0
     }
   ],
