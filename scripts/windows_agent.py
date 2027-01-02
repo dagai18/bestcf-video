@@ -178,7 +178,7 @@ def gui():
     ttk.Button(frm, text="创建令牌", command=lambda: webbrowser.open(
         "https://github.com/settings/personal-access-tokens/new?name=BestCFVideo-Windows&actions=write")).grid(row=row-1, column=2)
     label("令牌只选 bestcf-video 这一个仓库，权限选 Actions 读写。不要从 Worker 导出 GH_TOKEN。")
-    label("启用后保存到当前用户 DPAPI，添加登录启动项。每 30 分钟最多 8 个地址，基础分段流量最多约 24 MiB/轮。")
+    label("启用后保存到当前用户 DPAPI，添加登录启动项。每 30 分钟最多 16 个地址，基础分段流量最多约 48 MiB/轮。")
     label("GitHub 会收到 CF 地址、来源、时间、随机配置编号和测试指标。节点密钥和域名仅在本机处理。")
     buttons = ttk.Frame(frm)
     buttons.grid(row=row, column=0, columnspan=3, sticky="w", pady=9)

@@ -61,7 +61,7 @@
     "cloud_max_nodes": 8,
     "discovery_hours": 6,
     "max_block_ms": 2400,
-    "max_candidates": 8,
+    "max_candidates": 16,
     "max_gap_ms": 1200,
     "max_nodes": 4,
     "max_start_ms": 3500,
