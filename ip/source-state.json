@@ -3,7 +3,7 @@
   "last_discovery": 1798862373,
   "sources": {
     "cfyes": {
-      "checked": 12,
+      "checked": 13,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "e322aa1c679968e0",
@@ -14,13 +14,13 @@
       "last_ok": 1798869732,
       "ok_rounds": 5,
       "overlap": 0.0,
-      "passed": 12,
+      "passed": 13,
       "status": "active",
       "tier": "active",
       "url": "https://bestcf.tools12345.com/cfyes/ipv4.txt"
     },
     "hub": {
-      "checked": 27,
+      "checked": 29,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "c32df68cfc5ebad1",
@@ -31,13 +31,13 @@
       "last_ok": 1798869732,
       "ok_rounds": 5,
       "overlap": 0,
-      "passed": 27,
+      "passed": 29,
       "status": "seed",
       "tier": "seed",
       "url": "https://cfhub.1molchuan.top/api/v1/pools"
     },
     "joname": {
-      "checked": 33,
+      "checked": 34,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "75dbd36703a989e6",
@@ -48,13 +48,13 @@
       "last_ok": 1798869732,
       "ok_rounds": 5,
       "overlap": 0.0,
-      "passed": 33,
+      "passed": 34,
       "status": "active",
       "tier": "active",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt"
     },
     "wet": {
-      "checked": 26,
+      "checked": 29,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "9393b017bd3b6bd1",
@@ -65,13 +65,13 @@
       "last_ok": 1798869732,
       "ok_rounds": 5,
       "overlap": 0,
-      "passed": 26,
+      "passed": 29,
       "status": "seed",
       "tier": "seed",
       "url": "https://www.wetest.vip/page/cloudflare/address_v4.html"
     },
     "zhixuan": {
-      "checked": 37,
+      "checked": 40,
       "cooldown_until": 0,
       "fail_rounds": 0,
       "hash": "b18e41d1e3848c4e",
@@ -82,7 +82,7 @@
       "last_ok": 1798869732,
       "ok_rounds": 5,
       "overlap": 0.0,
-      "passed": 37,
+      "passed": 40,
       "status": "active",
       "tier": "active",
       "url": "https://bestcf.tools12345.com/zhixuanwang/ipv4-onlyip.txt"
