@@ -249,11 +249,14 @@ def addresses(host):
 
 
 def choose(now, queue, previous, original, worker, resolve=addresses):
-    groups = {k: [] for k in a.TAGS}
+    # Every managed source (seed/backup/discovered) may nominate candidates;
+    # the local double test, not the source, decides the ranking.
+    groups = {}
     for item in queue.get("items", []):
         src = item.get("src")
-        if src in ("wet", "hub") and a.fresh(src, item.get("at"), now) and a.valid_ip(item.get("ip")):
-            groups[src].append(item["ip"])
+        if (isinstance(src, str) and src not in ("template", "worker")
+                and a.fresh(src, item.get("at"), now) and a.valid_ip(item.get("ip"))):
+            groups.setdefault(src, []).append(item["ip"])
     groups["template"] = resolve(original)
     groups["worker"] = resolve(worker)
     rng = random.Random(now // 1800)
@@ -261,7 +264,7 @@ def choose(now, queue, previous, original, worker, resolve=addresses):
         rng.shuffle(group)
     chosen = {}
     for item in previous[:a.P["max_nodes"]]:
-        if item.get("src") in a.TAGS and a.valid_ip(item.get("ip")):
+        if isinstance(item.get("src"), str) and a.valid_ip(item.get("ip")):
             chosen[item["ip"]] = item["src"]
     while len(chosen) < a.P["max_candidates"] and any(groups.values()):
         for src, pool in groups.items():
@@ -278,10 +281,10 @@ def choose(now, queue, previous, original, worker, resolve=addresses):
 def candidates(now, original, worker, log):
     try:
         q = public(a.QUEUE)
-        if not any(x["src"] in ("hub", "wet") and a.fresh(x["src"], x["at"], now) for x in q["items"]):
+        if not any(a.fresh(x["src"], x["at"], now) for x in q["items"]):
             raise ValueError()
     except Exception:
-        log("公开候选队列缺失或过期，直接读取两份联通源")
+        log("公开候选队列缺失或过期，直接读取联通候选源")
         q = {"items": a.collect(now, a.PIN)}
     previous = []
     try:

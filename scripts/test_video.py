@@ -53,7 +53,8 @@ class TestVideo(unittest.TestCase):
         self.addCleanup(ctx.__exit__, None, None, None)
 
     def runat(self, report=None, ts=NOW, get=feed, dry=False):
-        a.run(self.root, ts, report, dry, get=get)
+        a.run(self.root, ts, report, dry, get=get, check=lambda ip: True,
+              discover_sources=False)
         return a.read(self.root, a.HIST, a.blank())
 
     def text(self):
@@ -89,10 +90,11 @@ class TestVideo(unittest.TestCase):
     def test_first_migration(self):
         a.save(self.root/a.HIST, '{"version":1,"last_top":"old"}')
         a.save(self.root/a.FILES[0], "old\n")
-        self.runat()
-        self.assertEqual(self.text(), "old\n")
-        self.runat(msg([row(passes=0)]))
-        self.assertEqual(self.text(), "old\n")
+        self.runat()  # hybrid: no local report yet -> cloud list replaces legacy
+        self.assertIn("-云端-", self.text())
+        cloud = self.text()
+        self.runat(msg([row(passes=0)]))  # local all-fail retains previous list
+        self.assertEqual(self.text(), cloud)
         self.runat(msg([row()],NOW+1), NOW+1)
         self.assertNotIn("old", self.text())
         self.assertTrue(self.text().startswith(A+":443#CFv4-"))
@@ -134,15 +136,15 @@ class TestVideo(unittest.TestCase):
         self.runat(msg([row()]))
         self.runat(None,NOW+3600,offline)
         self.assertIn(A,self.text())
-        self.runat(None,NOW+a.TTL+1,offline)
-        self.assertEqual(self.text(),"")
+        self.runat(None,NOW+a.TTL+1,offline)  # expired + sources down: never clear
+        self.assertIn(A,self.text())
         self.assertEqual(a.read(self.root,a.QUEUE,{})["at"],NOW)
 
     def test_all_measured_failures_cannot_receive_credit(self):
         self.runat(msg([row()]))
         h=self.runat(msg([row(passes=0)],NOW+1800),NOW+1800)
         self.assertFalse(h["order"])
-        self.assertEqual(self.text(),"")
+        self.assertIn(A,self.text())  # retained, not cleared
 
     def test_report_age_cannot_revalidate_expired(self):
         self.runat(msg([row()]))
@@ -155,7 +157,7 @@ class TestVideo(unittest.TestCase):
         h=self.runat(msg([row(A,passes=0),row(C,"hub",passes=1)],NOW+1800),NOW+1800)
         self.assertIn(B,h["records"])
         self.assertFalse(h["order"])
-        self.assertEqual(self.text(),"")
+        self.assertIn(A,self.text())  # retained, not cleared
 
     def test_profile_change_replaces_history(self):
         self.runat(msg([row(A)]))

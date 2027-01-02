@@ -1,32 +1,74 @@
 {
   "ranges_url": "https://www.cloudflare.com/ips-v4",
   "pinned_ipv4": [
-    "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22",
-    "141.101.64.0/18", "108.162.192.0/18", "190.93.240.0/20", "188.114.96.0/20",
-    "197.234.240.0/22", "198.41.128.0/17", "162.158.0.0/15", "104.16.0.0/13",
-    "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22"
+    "173.245.48.0/20",
+    "103.21.244.0/22",
+    "103.22.200.0/22",
+    "103.31.4.0/22",
+    "141.101.64.0/18",
+    "108.162.192.0/18",
+    "190.93.240.0/20",
+    "188.114.96.0/20",
+    "197.234.240.0/22",
+    "198.41.128.0/17",
+    "162.158.0.0/15",
+    "104.16.0.0/13",
+    "104.24.0.0/14",
+    "172.64.0.0/13",
+    "131.0.72.0/22"
   ],
   "wet": {
     "label": "WeTest联通",
-    "url": "https://www.wetest.vip/page/cloudflare/address_v4.html",
+    "max_age_minutes": 120,
     "timezone_offset": 8,
-    "max_age_minutes": 120
+    "url": "https://www.wetest.vip/page/cloudflare/address_v4.html"
   },
   "hub": {
     "label": "CFHub联通",
-    "url": "https://cfhub.1molchuan.top/api/v1/pools",
-    "max_age_minutes": 120
+    "max_age_minutes": 120,
+    "url": "https://cfhub.1molchuan.top/api/v1/pools"
   },
-  "template": {"label": "模板A"},
-  "worker": {"label": "面板A"},
+  "backup_sources": [
+    {
+      "id": "cfyes",
+      "kind": "labeled",
+      "label": "CFYes联通",
+      "max_age_minutes": 360,
+      "url": "https://bestcf.tools12345.com/cfyes/ipv4.txt"
+    },
+    {
+      "id": "zhixuan",
+      "kind": "plain",
+      "label": "ZhiXuan",
+      "max_age_minutes": 360,
+      "url": "https://bestcf.tools12345.com/zhixuanwang/ipv4-onlyip.txt"
+    },
+    {
+      "id": "joname",
+      "kind": "plain",
+      "label": "Joname聚合",
+      "max_age_minutes": 720,
+      "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt"
+    }
+  ],
+  "template": {
+    "label": "模板A"
+  },
+  "worker": {
+    "label": "面板A"
+  },
   "policy": {
-    "valid_hours": 12,
-    "max_nodes": 4,
-    "max_candidates": 8,
-    "max_start_ms": 3500,
+    "cloud_max_nodes": 8,
+    "discovery_hours": 6,
     "max_block_ms": 2400,
+    "max_candidates": 8,
     "max_gap_ms": 1200,
+    "max_nodes": 4,
+    "max_start_ms": 3500,
     "max_warm_ms": 850,
-    "switch_margin": 10
+    "source_fail_limit": 3,
+    "switch_margin": 10,
+    "trial_cloud_cap": 2,
+    "valid_hours": 12
   }
 }
