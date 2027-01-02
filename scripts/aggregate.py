@@ -337,17 +337,7 @@ LOCAL_TOP = {  # ip:port -> (本地持续Mbps, 源, 实测日期) 日期用于�
     "140.115.53.51:443": (4.0, "天诚-反代", "2027-01-01"),
     "207.148.99.230:443": (3.8, "Wwuyi123-反代", "2027-01-01"),
     "167.179.95.9:443": (3.1, "qjt0409-JP反代", "2027-01-01"),
-    # 本地快的官方CF IP也混排(主人: 不是反代也可以, 按本地带宽排不限类型)
-    "104.16.0.145:443": (10.6, "NiREvil-海外延迟", "2027-01-02"),
-    "104.19.116.111:443": (11.0, "CFYes-三网", "2027-01-02"),
-    "104.16.87.66:443": (9.8, "LancelotRar-扫描Top50", "2027-01-02"),
-    "104.17.117.15:443": (5.7, "IPDB-官方优选", "2027-01-01"),
-    "162.159.198.1:8443": (5.7, "BestCF-优选域名全量", "2027-01-01"),
-    "104.16.152.242:443": (5.7, "WeTest-三网", "2027-01-01"),
-    "104.17.108.183:443": (5.5, "IPDB-官方优选", "2027-01-01"),
-    "104.16.147.127:443": (5.4, "NiREvil-海外延迟", "2027-01-01"),
-    "104.17.100.170:443": (5.3, "WeTest-三网", "2027-01-01"),
-    "104.17.147.94:443": (5.1, "IPDB-官方优选", "2027-01-01"),
+    # panel全反代(主人2027-01-02): CF官方IP不进panel, 本地CF数据只作参考不置顶
 }
 LOCAL_RANK_FACTOR = {  # 昨晚快/流畅但今早不可用: 降位保留, 待晚高峰复测
     "154.26.190.226:8443": 0.45,   # 天诚2 晚11.1且播放流畅, 早不可用
@@ -711,10 +701,13 @@ def build_panel(proxy_cands, stable_picked):
             rounds = []
     stable_keys = {f'{r["host"]}:{r["port"]}' for r in (stable_picked or [])}
     prev_pos = prev_panel_positions()
+    cf_nets = [ipaddress.ip_network(x) for x in CF_FALLBACK]
+    def is_cf_host(host):  # panel全反代: CF官方网段硬排除
+        return bool(IPV4.match(host)) and any(ipaddress.ip_address(host) in n for n in cf_nets)
     pool = []
     for r in proxy_cands:
         k = f'{r["host"]}:{r["port"]}'
-        if r["port"] not in PANEL_PORTS or k in PANEL_DENY:
+        if r["port"] not in PANEL_PORTS or k in PANEL_DENY or is_cf_host(r["host"]):
             continue
         if r["source"] in LOCAL_SRC_DISABLE:
             continue
