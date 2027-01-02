@@ -384,3 +384,41 @@ test('工作流文件名、时刻、离线测试、校验和无强推约束',
   assert.ok(!wf.includes('--force'));
   assert.ok(wf.indexOf('--verify')<wf.indexOf('git commit'));
 });
+
+test('源信任权重压过云分，降权源只占试用名额，反代合格有发布配额',()=>{
+  const item=(key,score,sourceId,type='CF段')=>({key,score,sourceId,type,
+    vote:0,affinity:1,groups:[sourceId]});
+  const rows=[
+    ...Array.from({length:12},(_,i)=>item('104.19.'+i+'.1:443',99-i,'wet')),
+    item('172.67.9.1:443',88,'hub'),
+    item('104.17.9.1:443',87,'han'),
+    item('23.45.9.1:443',70,'rev','反代候选'),
+    item('23.46.9.1:443',69,'rev','反代候选')
+  ];
+  const order=rank(rows,[],{},t0);
+  assert.equal(order[0].sourceId,'hub');
+  assert.ok(order.some(x=>x.sourceId==='han'));
+  assert.equal(order.filter(x=>x.type==='反代候选').length,2);
+  // Demoted WeTest entries appear only at the tail, after trusted/reverse.
+  const firstWet=order.findIndex(x=>x.sourceId==='wet');
+  assert.ok(firstWet>=4);
+});
+
+test('候选选择给反代保底名额，降权源不 flooding 测试预算',async()=>{
+  const mk=(keys,id,hint)=>keys.map(key=>[key,[{key,group:id,id,label:id,
+    affinity:id==='wet'?1:0,at:t0,expiry:t0+4*H,hint}]]);
+  const candidates=new Map([
+    ...mk(Array.from({length:40},(_,i)=>'104.19.'+i+'.1:443'),'wet'),
+    ...mk(Array.from({length:20},(_,i)=>'172.67.'+i+'.1:443'),'hub'),
+    ...mk(Array.from({length:20},(_,i)=>'104.17.'+i+'.1:443'),'han'),
+    ...mk(Array.from({length:20},(_,i)=>'162.159.'+i+'.1:443'),'gle'),
+    ...mk(Array.from({length:20},(_,i)=>'45.10.'+i+'.1:443'),'rev','反代')
+  ]);
+  const collect=async()=>({candidates,stats:[],discovery:{}});
+  const {audit}=await round({now:t0,collect,measure:measure()});
+  const checked=Object.values(audit.checked);
+  assert.equal(checked.length,P.probeCount);
+  assert.ok(checked.filter(x=>x.type==='反代候选').length>=P.offRangeQuota-2);
+  assert.ok(checked.filter(x=>x.sourceId==='wet').length<=1);
+  assert.ok(checked.filter(x=>x.sourceId==='hub').length>=8);
+});

@@ -11,10 +11,12 @@ export const AUDIT = 'ip/cloud-audit.json';
 export const FEEDBACK = 'ip/feedback.json';
 export const BENCH = 'speed.cloudflare.com';
 export const POLICY = Object.freeze({
-  // Publish up to 12 qualified entries (never pad with failures) and probe 32
-  // candidates per round at 8-way parallelism: worst-case probe time stays
-  // ~2 waves x 4 batches x ~10s + 25s separation, far under the 16m job cap.
-  limit: 12, probeCount: 32, parallel: 8, bytes: 262144, perWave: 3, waves: 2,
+  // Publish up to 12 qualified entries (never pad with failures) and probe 48
+  // candidates per round at 12-way parallelism. Even if every candidate hits
+  // the trace/download timeouts this is only a few minutes, far under the
+  // 16m job cap; the wider net matters because cloud scores predict the
+  // user's Guangdong Unicom line only weakly.
+  limit: 12, probeCount: 48, parallel: 12, offRangeQuota: 12, reverseQuota: 3, bytes: 262144, perWave: 3, waves: 2,
   pause: 1500, separate: 25000, startMs: 900, gapMs: 650, totalMs: 3600,
   minMbps: 2, margin: 1.18, wins: 3, discoverEvery: 6 * H,
   maxAdded: 6, maxDynamic: 20, maxDynamicFetch: 8,
@@ -47,3 +49,34 @@ export const SEEDS = [
   {...github('mix', 'Joviji', 'joviji1/cf-ip', 'ip.txt'), hint:'混合'},
   {...github('ny', 'BestIp', 'nyoungo/bestIp', 'best_ips.txt'), hint:'混合'}
 ];
+
+// Empirical source trust from Samuel's real v2rayN results on Guangdong
+// Unicom (2027-01-02): CFHub/vvHan/GSlege entries were usable, while the
+// cloud-selected WeTest/CFYes/LuckyOps/Lancelot entries were almost all
+// unreachable (-1) despite top cloud scores. weight shifts candidate
+// priority and ranking; probeCap/publishCap bound how many slots a source
+// may take. Demoted sources keep a one-entry trial slot, not a ban: their
+// pools may recover, and locally validated entries from them worked before.
+// CFcdn (rev) is the reverse-proxy pool: trusted enough to reserve real
+// probe slots, still required to pass the same dual-domain validation.
+export const SOURCE_TRUST = Object.freeze({
+  hub:{weight:18,probeCap:10,publishCap:6},
+  han:{weight:18,probeCap:10,publishCap:6},
+  gle:{weight:14,probeCap:8,publishCap:5},
+  rev:{weight:12,probeCap:12,publishCap:4},
+  mix:{weight:5,probeCap:4,publishCap:3},
+  ny:{weight:5,probeCap:4,publishCap:3},
+  zhi:{weight:4,probeCap:3,publishCap:2},
+  jon:{weight:3,probeCap:2,publishCap:2},
+  pool:{weight:3,probeCap:2,publishCap:2},
+  wet:{weight:-10,probeCap:1,publishCap:1},
+  yes:{weight:-10,probeCap:1,publishCap:1},
+  lcr:{weight:-10,probeCap:1,publishCap:1},
+  ops:{weight:-10,probeCap:1,publishCap:1}
+});
+export const DEFAULT_TRUST = Object.freeze({weight:2,probeCap:2,publishCap:2});
+// Weak subnet prior from the same measurements (usable entries clustered in
+// 104.17/172.67/162.159). Deliberately small: a tie-breaker, not a filter.
+export const SUBNET_PRIOR = Object.freeze({
+  '104.17':3,'172.67':3,'162.159':2.5,'103.31':2
+});
