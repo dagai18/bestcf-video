@@ -1,5 +1,5 @@
 {
-  "note": "Samuel 2027-01-02 real playback on Guangdong Unicom: 3 usable, 3 unreachable (-1). Maintained by Muse from his reports; bot only reads this file.",
+  "note": "Samuel 2027-01-02 real playback on Guangdong Unicom: 3 usable (good), 3 unreachable -1 (avoid). Maintained by Muse from his reports; bot only reads this file.",
   "entries": [
     {
       "key": "104.17.148.114:443",
