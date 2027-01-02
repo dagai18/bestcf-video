@@ -422,3 +422,13 @@ test('候选选择给反代保底名额，降权源不 flooding 测试预算',as
   assert.ok(checked.filter(x=>x.sourceId==='wet').length<=1);
   assert.ok(checked.filter(x=>x.sourceId==='hub').length>=8);
 });
+
+test('好评条目在来源故障轮次仍保留候选资格，但仍须过探针',async()=>{
+  const state={votes:{[B]:{verdict:'good',until:t0+DAY}},
+    recent:{[B]:{seen:t0-H,rows:[{key:B,group:'hub',id:'hub',label:'CFHub',
+      affinity:1,at:t0-DAY,expiry:t0-H}]}}};
+  const {audit}=await round({now:t0,state,old:body(B,A),collect:lab([A]),
+    measure:measure()});
+  assert.ok(audit.tests[B]);
+  assert.ok(audit.entries.some(x=>x.key===B));
+});

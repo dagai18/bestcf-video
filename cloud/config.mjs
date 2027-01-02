@@ -43,9 +43,9 @@ export const SEEDS = [
   github('jon', 'Joname', 'joname1/BestCFip', 'ipv4.txt'),
   github('lcr', 'Lancelot', 'LancelotRar/best-cf-ips', 'best-cf-ip-scanned-top100.txt'),
   github('ops', 'LuckyOps', 'luckyops/cf-pool', 'add.txt'),
-  github('gle', 'GSlege', 'gslege/CloudflareIP', 'All.txt'),
+  {...github('gle', 'GSlege', 'gslege/CloudflareIP', 'All.txt'), hours:48},
   github('pool', 'CFPool', 'a57875847/cf-ip', 'cfpool.txt'),
-  {...github('rev', 'CFcdn', 'qjt0409/CFcdn', 'by-region/HK.txt'), hint:'反代'},
+  {...github('rev', 'CFcdn', 'qjt0409/CFcdn', 'by-region/HK.txt'), hint:'反代', hours:24},
   {...github('mix', 'Joviji', 'joviji1/cf-ip', 'ip.txt'), hint:'混合'},
   {...github('ny', 'BestIp', 'nyoungo/bestIp', 'best_ips.txt'), hint:'混合'}
 ];

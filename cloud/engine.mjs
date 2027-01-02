@@ -66,12 +66,16 @@ function prepare(data,state,previous,now) {
   for(const [key,rec] of Object.entries(state.recent??{})) {
     if(pool.has(key) || now-rec.seen>=P.recent) continue;
     const evidence=rec.rows.filter(r=>live.has(r.id) && r.expiry>=now);
+    // A user-verified good entry must survive its source having a bad round
+    // (CFHub network error / GSlege stale on 2027-01-02 dropped two good
+    // entries). It still has to pass this round's probe to be published.
     if(evidence.length) pool.set(key,evidence);
+    else if(state.votes[key]?.verdict==='good' && rec.rows.length) pool.set(key,rec.rows);
   }
   const catalog=new Map();
   for(const [key,rows] of pool) {
     if(!endpoint(key) || state.votes[key]?.verdict==='avoid') continue;
-    const valid=rows.filter(r=>r.expiry>=now);
+    const valid=rows.filter(r=>r.expiry>=now || state.votes[key]?.verdict==='good');
     if(valid.length) catalog.set(key,summarize(key,valid));
   }
   const choice=[],picked=new Set(),prefixes=new Set(),used=new Map(),usedGroup=new Map();
@@ -107,7 +111,8 @@ function prepare(data,state,previous,now) {
     // worked. Affinity (Unicom label) is kept small because WeTest/CFYes
     // carry the label too and still failed locally.
     const priority=a.trust + Math.min(3,a.groups.length-1)*3 + a.affinity*3 +
-      subnetPrior(a.key) + (typeof runs?.at(-1)==='number'?3:0) +
+      subnetPrior(a.key) + (typeof runs?.at(-1)==='number'?3:runs?.length?-10:0) +
+      (runs?.at(-2)===null?-5:0) +
       Math.min(4,(now-last)/H) + parseInt(hash(round+a.key).slice(0,6),16)/0x1000000*1.5;
     bins[Number(!cf(ipv4(a.key)))].push({...a,priority});
   }
