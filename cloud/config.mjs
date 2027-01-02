@@ -104,7 +104,9 @@ export const SEEDS = [
   git('farel', 'Farel实测', 'FarelRA/proxyip-tracker', 'result/tested-ips.csv', null),
   git('xgonce', 'xgonce实测', 'xgonce/Cloudflare_IP', 'result.csv', null),
   git('emilia', 'Emilia验证', 'papapapapdelesia/Emilia', 'Data/alive.txt', null),
-  git('apac', 'APAC反代', 'weduolijia/-CF-IP', 'raw.all', null, 1440)
+  git('apac', 'APAC反代', 'weduolijia/-CF-IP', 'raw.all', null, 1440),
+  git('emilia-cc', 'Emilia分国', 'papapapapdelesia/Emilia', 'Data/Country-ALIVE.txt', null, 336),
+  git('sanzang', 'sanzang混合', 'sanzang-tango/best-cf-ip', 'best-cf-ipv4.txt', null, 96)
 ];
 // Region prior for a Guangdong Unicom line: HK/TW/JP routes are usually the
 // shortest, KR/SG next, generic Asia-labelled pools last. A prior, not a

@@ -212,3 +212,12 @@ test('endpoint port filter', () => {
   assert.equal(endpoint('45.78.45.157:8004'), undefined);
   assert.equal(endpoint('10.0.0.1:443'), undefined);
 });
+
+test('parser handles comma-separated APAC feed and Emilia CSV', () => {
+  const apac = '45.78.45.157:443#HK#42ms,54.248.15.203:443#JP#58ms,188.255.156.202:443#US#180ms,104.17.1.1:443#HK#30ms';
+  const a = parseSource(feed(), apac, NOW, NOW);
+  assert.deepEqual([...a.rows.keys()].sort(), ['45.78.45.157:443', '54.248.15.203:443']);
+  const csv = '45.78.45.157,443,HK,Some ISP\n54.248.15.203,8443,JP,Other ISP\n1.2.3.4,9999,HK,Bad Port';
+  const b = parseSource(feed(), csv, NOW, NOW);
+  assert.deepEqual([...b.rows.keys()].sort(), ['45.78.45.157:443', '54.248.15.203:8443']);
+});

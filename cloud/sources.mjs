@@ -50,7 +50,13 @@ export function parseSource(s, text, modified, now) {
   check(!textStamp || fresh(textStamp, now, s.hours), 'stale');
   const rows = new Map();
   let processed = 0, matched = 0;
-  for (const raw of text.replace(/^\uFEFF/, '').trim().split(/\r?\n/)) {
+  // Some feeds (weduolijia APAC raw.all) are comma-separated entries on one
+  // line: ip:port#CC#51ms,ip:port#CC#52ms,... Split those into entries.
+  const expanded = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/).flatMap(raw => {
+    const hits = [...raw.matchAll(/(?:\d{1,3}\.){3}\d{1,3}:\d{1,5}#[A-Za-z]{2}(?:#[^,]*)?/g)];
+    return hits.length > 1 ? hits.map(h => h[0]) : [raw];
+  });
+  for (const raw of expanded) {
     const line = raw.trim();
     if (!line || line.length > 400 || line.startsWith('#')) continue;
     if (/^(?:ip|address|地址)[,，]/i.test(line)) continue;
