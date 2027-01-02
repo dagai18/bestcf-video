@@ -72,7 +72,7 @@ export const SEEDS = [
   feed('s5-sg', 'S5SG', 'https://bestcf.pages.dev/s5gy/sg.txt', 'SG'),
   feed('lzj', '辣子鸡', 'https://bestcf.pages.dev/lzj/all.txt', null),
   feed('cm', 'CM反代', 'https://bestcf.pages.dev/cmliu/all.txt', null),
-  feed('mia', 'Mia反代', 'https://bestcf.pages.dev/xinyitang3/ipv4.txt', null),
+  feed('mia', 'Mia反代', 'https://bestcf.tools12345.com/xinyitang3/ipv4.txt', null),
   feed('mjz', 'MJZ联通', 'https://cf.junzhen.qzz.io/best_ips.txt', null),
   feed('ipdb', 'IPDB反代', 'https://ipdb.api.030101.xyz/?type=bestproxy&country=true', null, 24),
   git('bury', 'burylove亚洲', 'burylove-baby/cf-ips', 'asia.txt', null),
@@ -100,11 +100,11 @@ export const SEEDS = [
   git('sdf', '地区精选', 'sdfiuhwieuh/cf-node-selector', 'out/regions_best.txt', null),
   git('chris', 'chris反代', 'chris202010/yxym', 'proxyip.txt', null),
   git('aryn', 'NiREvil每日池', 'arynsr/proxyip-daily', 'proxy-ips.txt', null),
-  git('cb', 'CB反代', 'CB-X2-Jun/cf-proxyip-lists', 'proxyip.txt', null, 336),
+  git('cb', 'CB反代', 'CB-X2-Jun/cf-proxyip-lists', 'proxyip.txt', null, 1440),
   git('farel', 'Farel实测', 'FarelRA/proxyip-tracker', 'result/tested-ips.csv', null),
   git('xgonce', 'xgonce实测', 'xgonce/Cloudflare_IP', 'result.csv', null),
   git('emilia', 'Emilia验证', 'papapapapdelesia/Emilia', 'Data/alive.txt', null),
-  git('apac', 'APAC反代', 'weduolijia/-CF-IP', 'raw.all', null, 336)
+  git('apac', 'APAC反代', 'weduolijia/-CF-IP', 'raw.all', null, 1440)
 ];
 // Region prior for a Guangdong Unicom line: HK/TW/JP routes are usually the
 // shortest, KR/SG next, generic Asia-labelled pools last. A prior, not a
