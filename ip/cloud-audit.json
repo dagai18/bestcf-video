@@ -1,22 +1,50 @@
 {
-  "at": 1798873598256,
+  "at": 1798875460930,
   "mode": "published",
-  "lastPublished": 1798873598256,
+  "lastPublished": 1798875460930,
   "discovery": {
     "skipped": true
   },
   "sources": [
     {
+      "id": "jon",
+      "status": "cooldown"
+    },
+    {
+      "id": "pool",
+      "status": "cooldown"
+    },
+    {
+      "id": "mix",
+      "status": "cooldown"
+    },
+    {
+      "id": "w9f4f9f263b73",
+      "status": "cooldown"
+    },
+    {
+      "id": "g833d6299b4b2",
+      "status": "cooldown"
+    },
+    {
+      "id": "g703dcf62a2f6",
+      "status": "cooldown"
+    },
+    {
+      "id": "w61f5824e1e8c",
+      "status": "cooldown"
+    },
+    {
       "id": "wet",
       "status": "active",
       "count": 15,
-      "updated": 1798872354000
+      "updated": 1798874459000
     },
     {
       "id": "hub",
-      "status": "network",
-      "stage": "active",
-      "count": 0
+      "status": "active",
+      "count": 6,
+      "updated": 1798875440000
     },
     {
       "id": "yes",
@@ -37,13 +65,6 @@
       "updated": 1798873210000
     },
     {
-      "id": "jon",
-      "status": "mirror",
-      "copyOf": "zhi",
-      "stage": "disabled",
-      "count": 107
-    },
-    {
       "id": "lcr",
       "status": "active",
       "count": 100,
@@ -57,15 +78,9 @@
     },
     {
       "id": "gle",
-      "status": "stale",
-      "stage": "active",
-      "count": 0
-    },
-    {
-      "id": "pool",
-      "status": "stale",
-      "stage": "disabled",
-      "count": 0
+      "status": "active",
+      "count": 100,
+      "updated": 1798828965000
     },
     {
       "id": "rev",
@@ -74,23 +89,10 @@
       "updated": 1798860487000
     },
     {
-      "id": "mix",
-      "status": "probe-cooldown",
-      "count": 15,
-      "updated": 1798866124000
-    },
-    {
       "id": "ny",
       "status": "active",
       "count": 9,
       "updated": 1798862835000
-    },
-    {
-      "id": "w9f4f9f263b73",
-      "status": "mirror",
-      "copyOf": "zhi",
-      "stage": "disabled",
-      "count": 11
     },
     {
       "id": "w2aedc692dc1f",
@@ -99,46 +101,14 @@
       "updated": 1798873211000
     },
     {
-      "id": "g833d6299b4b2",
-      "status": "stale",
-      "stage": "disabled",
-      "count": 0
-    },
-    {
-      "id": "g703dcf62a2f6",
-      "status": "stale",
-      "stage": "disabled",
-      "count": 0
-    },
-    {
       "id": "w2dd178f303c5",
       "status": "active",
       "count": 60,
       "updated": 1798862700000
-    },
-    {
-      "id": "w61f5824e1e8c",
-      "status": "format",
-      "stage": "disabled",
-      "count": 0
     }
   ],
-  "pool": 422,
+  "pool": 513,
   "checked": {
-    "104.17.148.114:443": {
-      "key": "104.17.148.114:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
-      "sourceIds": [
-        "han"
-      ],
-      "trust": 18
-    },
     "104.17.132.190:443": {
       "key": "104.17.132.190:443",
       "groups": [
@@ -151,7 +121,119 @@
       "sourceIds": [
         "han"
       ],
+      "trust": 22
+    },
+    "104.17.148.114:443": {
+      "key": "104.17.148.114:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "vvHan",
+      "sourceId": "han",
+      "sourceIds": [
+        "han"
+      ],
+      "trust": 22
+    },
+    "103.31.4.7:443": {
+      "key": "103.31.4.7:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14
+    },
+    "172.67.66.56:443": {
+      "key": "172.67.66.56:443",
+      "groups": [
+        "1molchuan.top"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "CFHub",
+      "sourceId": "hub",
+      "sourceIds": [
+        "hub"
+      ],
       "trust": 18
+    },
+    "162.159.141.246:443": {
+      "key": "162.159.141.246:443",
+      "groups": [
+        "1molchuan.top"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "CFHub",
+      "sourceId": "hub",
+      "sourceIds": [
+        "hub"
+      ],
+      "trust": 18
+    },
+    "104.17.156.117:443": {
+      "key": "104.17.156.117:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "vvHan",
+      "sourceId": "han",
+      "sourceIds": [
+        "han"
+      ],
+      "trust": 22
+    },
+    "104.17.154.173:443": {
+      "key": "104.17.154.173:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "vvHan",
+      "sourceId": "han",
+      "sourceIds": [
+        "han"
+      ],
+      "trust": 22
+    },
+    "104.17.139.208:443": {
+      "key": "104.17.139.208:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "vvHan",
+      "sourceId": "han",
+      "sourceIds": [
+        "han"
+      ],
+      "trust": 22
+    },
+    "104.17.144.78:443": {
+      "key": "104.17.144.78:443",
+      "groups": [
+        "wetest.vip"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "WeTest",
+      "sourceId": "wet",
+      "sourceIds": [
+        "wet"
+      ],
+      "trust": -10
     },
     "104.29.126.132:443": {
       "key": "104.29.126.132:443",
@@ -165,100 +247,10 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18
+      "trust": 22
     },
-    "47.86.176.143:443": {
-      "key": "47.86.176.143:443",
-      "groups": [
-        "gh/qjt0409",
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "反代候选",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev",
-        "w2dd178f303c5"
-      ],
-      "trust": 12
-    },
-    "165.99.42.86:443": {
-      "key": "165.99.42.86:443",
-      "groups": [
-        "gh/qjt0409",
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "反代候选",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev",
-        "w2dd178f303c5"
-      ],
-      "trust": 12
-    },
-    "103.225.11.147:443": {
-      "key": "103.225.11.147:443",
-      "groups": [
-        "gh/qjt0409",
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "反代候选",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev",
-        "w2dd178f303c5"
-      ],
-      "trust": 12
-    },
-    "47.238.155.3:443": {
-      "key": "47.238.155.3:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "反代候选",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12
-    },
-    "185.132.125.163:443": {
-      "key": "185.132.125.163:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "反代候选",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12
-    },
-    "129.126.211.54:443": {
-      "key": "129.126.211.54:443",
-      "groups": [
-        "gh/joviji1"
-      ],
-      "affinity": 0,
-      "type": "非CF段",
-      "source": "Joviji",
-      "sourceId": "mix",
-      "sourceIds": [
-        "mix"
-      ],
-      "trust": 5
-    },
-    "157.173.125.214:2087": {
-      "key": "157.173.125.214:2087",
+    "64.204.48.68:443": {
+      "key": "64.204.48.68:443",
       "groups": [
         "gh/nyoungo"
       ],
@@ -271,8 +263,8 @@
       ],
       "trust": 5
     },
-    "47.239.4.246:443": {
-      "key": "47.239.4.246:443",
+    "82.27.116.56:443": {
+      "key": "82.27.116.56:443",
       "groups": [
         "gh/qjt0409"
       ],
@@ -283,21 +275,49 @@
       "sourceIds": [
         "rev"
       ],
-      "trust": 12
+      "trust": 4
     },
-    "103.112.70.41:443": {
-      "key": "103.112.70.41:443",
+    "38.55.192.116:443": {
+      "key": "38.55.192.116:443",
       "groups": [
-        "gh/joviji1"
+        "gh/nyoungo"
       ],
       "affinity": 0,
       "type": "非CF段",
-      "source": "Joviji",
-      "sourceId": "mix",
+      "source": "BestIp",
+      "sourceId": "ny",
       "sourceIds": [
-        "mix"
+        "ny"
       ],
       "trust": 5
+    },
+    "149.104.24.132:443": {
+      "key": "149.104.24.132:443",
+      "groups": [
+        "gh/qjt0409"
+      ],
+      "affinity": 0,
+      "type": "反代候选",
+      "source": "CFcdn",
+      "sourceId": "rev",
+      "sourceIds": [
+        "rev"
+      ],
+      "trust": 4
+    },
+    "149.104.6.15:443": {
+      "key": "149.104.6.15:443",
+      "groups": [
+        "gh/qjt0409"
+      ],
+      "affinity": 0,
+      "type": "反代候选",
+      "source": "CFcdn",
+      "sourceId": "rev",
+      "sourceIds": [
+        "rev"
+      ],
+      "trust": 4
     },
     "45.142.106.5:443": {
       "key": "45.142.106.5:443",
@@ -313,8 +333,22 @@
       ],
       "trust": 5
     },
-    "163.53.246.183:443": {
-      "key": "163.53.246.183:443",
+    "212.189.106.70:443": {
+      "key": "212.189.106.70:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 0,
+      "type": "非CF段",
+      "source": "Web-2dd178",
+      "sourceId": "w2dd178f303c5",
+      "sourceIds": [
+        "w2dd178f303c5"
+      ],
+      "trust": 2
+    },
+    "43.198.87.58:443": {
+      "key": "43.198.87.58:443",
       "groups": [
         "gh/qjt0409"
       ],
@@ -325,89 +359,61 @@
       "sourceIds": [
         "rev"
       ],
-      "trust": 12
+      "trust": 4
     },
-    "104.17.154.173:443": {
-      "key": "104.17.154.173:443",
+    "185.249.152.178:443": {
+      "key": "185.249.152.178:443",
       "groups": [
         "tools12345.com"
       ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "affinity": 0,
+      "type": "非CF段",
+      "source": "Web-2dd178",
+      "sourceId": "w2dd178f303c5",
       "sourceIds": [
-        "han"
+        "w2dd178f303c5"
       ],
-      "trust": 18
+      "trust": 2
     },
-    "104.17.146.144:443": {
-      "key": "104.17.146.144:443",
+    "47.57.233.212:443": {
+      "key": "47.57.233.212:443",
       "groups": [
-        "tools12345.com"
+        "gh/qjt0409"
       ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "affinity": 0,
+      "type": "反代候选",
+      "source": "CFcdn",
+      "sourceId": "rev",
       "sourceIds": [
-        "han"
+        "rev"
       ],
-      "trust": 18
+      "trust": 4
     },
-    "104.17.135.210:443": {
-      "key": "104.17.135.210:443",
+    "43.161.228.229:443": {
+      "key": "43.161.228.229:443",
       "groups": [
-        "tools12345.com"
+        "gh/qjt0409"
       ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "affinity": 0,
+      "type": "反代候选",
+      "source": "CFcdn",
+      "sourceId": "rev",
       "sourceIds": [
-        "han"
+        "rev"
       ],
-      "trust": 18
+      "trust": 4
     },
-    "104.17.143.99:443": {
-      "key": "104.17.143.99:443",
+    "172.67.207.26:443": {
+      "key": "172.67.207.26:443",
       "groups": [
-        "tools12345.com"
+        "1molchuan.top"
       ],
       "affinity": 1,
       "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "source": "CFHub",
+      "sourceId": "hub",
       "sourceIds": [
-        "han"
-      ],
-      "trust": 18
-    },
-    "104.17.156.117:443": {
-      "key": "104.17.156.117:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
-      "sourceIds": [
-        "han"
-      ],
-      "trust": 18
-    },
-    "162.159.160.199:443": {
-      "key": "162.159.160.199:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
-      "sourceIds": [
-        "han"
+        "hub"
       ],
       "trust": 18
     },
@@ -423,94 +429,178 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18
+      "trust": 22
     },
-    "104.17.29.58:443": {
-      "key": "104.17.29.58:443",
+    "104.17.0.9:443": {
+      "key": "104.17.0.9:443",
       "groups": [
-        "gh/qjt0409"
+        "gh/gslege"
       ],
       "affinity": 0,
       "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
+      "source": "GSlege",
+      "sourceId": "gle",
       "sourceIds": [
-        "rev"
+        "gle"
       ],
-      "trust": 12
+      "trust": 14
     },
-    "104.17.161.41:443": {
-      "key": "104.17.161.41:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12
-    },
-    "104.17.115.151:443": {
-      "key": "104.17.115.151:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12
-    },
-    "172.64.158.106:443": {
-      "key": "172.64.158.106:443",
+    "104.17.143.99:443": {
+      "key": "104.17.143.99:443",
       "groups": [
         "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "ZhiXuan",
-      "sourceId": "zhi",
-      "sourceIds": [
-        "zhi"
-      ],
-      "trust": 4
-    },
-    "162.159.135.248:443": {
-      "key": "162.159.135.248:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "Web-2aedc6",
-      "sourceId": "w2aedc692dc1f",
-      "sourceIds": [
-        "w2aedc692dc1f"
-      ],
-      "trust": 2
-    },
-    "104.17.152.115:443": {
-      "key": "104.17.152.115:443",
-      "groups": [
-        "wetest.vip"
       ],
       "affinity": 1,
       "type": "CF段",
-      "source": "WeTest",
-      "sourceId": "wet",
+      "source": "vvHan",
+      "sourceId": "han",
       "sourceIds": [
-        "wet"
+        "han"
       ],
-      "trust": -10
+      "trust": 22
     },
-    "172.64.157.193:443": {
-      "key": "172.64.157.193:443",
+    "162.159.160.169:443": {
+      "key": "162.159.160.169:443",
+      "groups": [
+        "1molchuan.top"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "CFHub",
+      "sourceId": "hub",
+      "sourceIds": [
+        "hub"
+      ],
+      "trust": 18
+    },
+    "104.17.135.210:443": {
+      "key": "104.17.135.210:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "vvHan",
+      "sourceId": "han",
+      "sourceIds": [
+        "han"
+      ],
+      "trust": 22
+    },
+    "172.67.70.92:443": {
+      "key": "172.67.70.92:443",
+      "groups": [
+        "1molchuan.top"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "CFHub",
+      "sourceId": "hub",
+      "sourceIds": [
+        "hub"
+      ],
+      "trust": 18
+    },
+    "104.17.149.70:443": {
+      "key": "104.17.149.70:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "vvHan",
+      "sourceId": "han",
+      "sourceIds": [
+        "han"
+      ],
+      "trust": 22
+    },
+    "162.159.0.6:443": {
+      "key": "162.159.0.6:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14
+    },
+    "104.25.0.4:443": {
+      "key": "104.25.0.4:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14
+    },
+    "172.65.0.9:443": {
+      "key": "172.65.0.9:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14
+    },
+    "104.24.0.8:443": {
+      "key": "104.24.0.8:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14
+    },
+    "104.27.0.5:443": {
+      "key": "104.27.0.5:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14
+    },
+    "172.64.230.1:443": {
+      "key": "172.64.230.1:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14
+    },
+    "104.18.32.91:443": {
+      "key": "104.18.32.91:443",
       "groups": [
         "tools12345.com"
       ],
@@ -523,64 +613,8 @@
       ],
       "trust": 4
     },
-    "172.66.201.66:443": {
-      "key": "172.66.201.66:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12
-    },
-    "162.159.136.212:443": {
-      "key": "162.159.136.212:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "Web-2aedc6",
-      "sourceId": "w2aedc692dc1f",
-      "sourceIds": [
-        "w2aedc692dc1f"
-      ],
-      "trust": 2
-    },
-    "172.66.194.165:443": {
-      "key": "172.66.194.165:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12
-    },
-    "104.18.44.172:443": {
-      "key": "104.18.44.172:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "ZhiXuan",
-      "sourceId": "zhi",
-      "sourceIds": [
-        "zhi"
-      ],
-      "trust": 4
-    },
-    "104.17.36.10:443": {
-      "key": "104.17.36.10:443",
+    "104.17.166.58:443": {
+      "key": "104.17.166.58:443",
       "groups": [
         "gh/lancelotrar"
       ],
@@ -592,6 +626,20 @@
         "lcr"
       ],
       "trust": -10
+    },
+    "172.64.158.2:443": {
+      "key": "172.64.158.2:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "ZhiXuan",
+      "sourceId": "zhi",
+      "sourceIds": [
+        "zhi"
+      ],
+      "trust": 4
     },
     "104.17.32.166:443": {
       "key": "104.17.32.166:443",
@@ -607,12 +655,54 @@
       ],
       "trust": -10
     },
-    "162.159.236.194:443": {
-      "key": "162.159.236.194:443",
+    "162.159.136.212:443": {
+      "key": "162.159.136.212:443",
       "groups": [
         "tools12345.com"
       ],
-      "affinity": 1,
+      "affinity": 0,
+      "type": "CF段",
+      "source": "Web-2aedc6",
+      "sourceId": "w2aedc692dc1f",
+      "sourceIds": [
+        "w2aedc692dc1f"
+      ],
+      "trust": 2
+    },
+    "104.18.39.38:443": {
+      "key": "104.18.39.38:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "ZhiXuan",
+      "sourceId": "zhi",
+      "sourceIds": [
+        "zhi"
+      ],
+      "trust": 4
+    },
+    "104.19.121.142:443": {
+      "key": "104.19.121.142:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "Web-2aedc6",
+      "sourceId": "w2aedc692dc1f",
+      "sourceIds": [
+        "w2aedc692dc1f"
+      ],
+      "trust": 2
+    },
+    "104.17.223.75:443": {
+      "key": "104.17.223.75:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 0,
       "type": "CF段",
       "source": "CFYes",
       "sourceId": "yes",
@@ -621,22 +711,64 @@
       ],
       "trust": -10
     },
-    "103.119.2.7:443": {
-      "key": "103.119.2.7:443",
+    "152.32.192.73:443": {
+      "key": "152.32.192.73:443",
       "groups": [
-        "gh/joviji1"
+        "gh/qjt0409"
       ],
       "affinity": 0,
-      "type": "非CF段",
-      "source": "Joviji",
-      "sourceId": "mix",
+      "type": "反代候选",
+      "source": "CFcdn",
+      "sourceId": "rev",
       "sourceIds": [
-        "mix"
+        "rev"
       ],
-      "trust": 5
+      "trust": 4
     },
-    "82.108.155.163:443": {
-      "key": "82.108.155.163:443",
+    "82.22.31.122:443": {
+      "key": "82.22.31.122:443",
+      "groups": [
+        "gh/qjt0409"
+      ],
+      "affinity": 0,
+      "type": "反代候选",
+      "source": "CFcdn",
+      "sourceId": "rev",
+      "sourceIds": [
+        "rev"
+      ],
+      "trust": 4
+    },
+    "34.96.247.17:443": {
+      "key": "34.96.247.17:443",
+      "groups": [
+        "gh/qjt0409"
+      ],
+      "affinity": 0,
+      "type": "反代候选",
+      "source": "CFcdn",
+      "sourceId": "rev",
+      "sourceIds": [
+        "rev"
+      ],
+      "trust": 4
+    },
+    "45.152.67.226:443": {
+      "key": "45.152.67.226:443",
+      "groups": [
+        "gh/qjt0409"
+      ],
+      "affinity": 0,
+      "type": "反代候选",
+      "source": "CFcdn",
+      "sourceId": "rev",
+      "sourceIds": [
+        "rev"
+      ],
+      "trust": 4
+    },
+    "180.163.64.54:443": {
+      "key": "180.163.64.54:443",
       "groups": [
         "gh/nyoungo"
       ],
@@ -648,65 +780,1409 @@
         "ny"
       ],
       "trust": 5
+    }
+  },
+  "tests": {
+    "104.17.132.190:443": {
+      "ok": true,
+      "score": 99.01,
+      "worstMs": 91,
+      "gapMs": 7,
+      "firstMs": 73,
+      "samples": [
+        [
+          64,
+          5,
+          81
+        ],
+        [
+          73,
+          5,
+          91
+        ],
+        [
+          65,
+          5,
+          81
+        ],
+        [
+          70,
+          6,
+          88
+        ],
+        [
+          52,
+          5,
+          69
+        ],
+        [
+          59,
+          7,
+          77
+        ]
+      ]
     },
-    "185.242.232.41:443": {
-      "key": "185.242.232.41:443",
-      "groups": [
-        "gh/joviji1"
-      ],
-      "affinity": 0,
-      "type": "非CF段",
-      "source": "Joviji",
-      "sourceId": "mix",
-      "sourceIds": [
-        "mix"
-      ],
-      "trust": 5
+    "104.17.148.114:443": {
+      "ok": true,
+      "score": 99.01,
+      "worstMs": 85,
+      "gapMs": 9,
+      "firstMs": 68,
+      "samples": [
+        [
+          51,
+          9,
+          76
+        ],
+        [
+          68,
+          6,
+          85
+        ],
+        [
+          54,
+          5,
+          72
+        ],
+        [
+          49,
+          8,
+          72
+        ],
+        [
+          46,
+          6,
+          64
+        ],
+        [
+          53,
+          6,
+          72
+        ]
+      ]
     },
-    "139.84.164.189:443": {
-      "key": "139.84.164.189:443",
-      "groups": [
-        "gh/nyoungo"
-      ],
-      "affinity": 0,
-      "type": "非CF段",
-      "source": "BestIp",
-      "sourceId": "ny",
-      "sourceIds": [
-        "ny"
-      ],
-      "trust": 5
+    "103.31.4.7:443": {
+      "ok": true,
+      "score": 81.34,
+      "worstMs": 314,
+      "gapMs": 11,
+      "firstMs": 286,
+      "samples": [
+        [
+          286,
+          9,
+          314
+        ],
+        [
+          77,
+          9,
+          114
+        ],
+        [
+          68,
+          10,
+          105
+        ],
+        [
+          181,
+          10,
+          219
+        ],
+        [
+          62,
+          8,
+          90
+        ],
+        [
+          73,
+          11,
+          109
+        ]
+      ]
     },
-    "8.39.125.124:2083": {
-      "key": "8.39.125.124:2083",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "非CF段",
-      "source": "Web-2dd178",
-      "sourceId": "w2dd178f303c5",
-      "sourceIds": [
-        "w2dd178f303c5"
-      ],
-      "trust": 2
+    "172.67.66.56:443": {
+      "ok": true,
+      "score": 99.16,
+      "worstMs": 76,
+      "gapMs": 7,
+      "firstMs": 59,
+      "samples": [
+        [
+          55,
+          6,
+          74
+        ],
+        [
+          51,
+          6,
+          68
+        ],
+        [
+          46,
+          6,
+          63
+        ],
+        [
+          54,
+          7,
+          75
+        ],
+        [
+          53,
+          5,
+          71
+        ],
+        [
+          59,
+          5,
+          76
+        ]
+      ]
     },
-    "64.176.233.219:443": {
-      "key": "64.176.233.219:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "非CF段",
-      "source": "Web-2dd178",
-      "sourceId": "w2dd178f303c5",
-      "sourceIds": [
-        "w2dd178f303c5"
-      ],
-      "trust": 2
+    "162.159.141.246:443": {
+      "ok": true,
+      "score": 99.15,
+      "worstMs": 82,
+      "gapMs": 6,
+      "firstMs": 62,
+      "samples": [
+        [
+          54,
+          6,
+          69
+        ],
+        [
+          60,
+          5,
+          80
+        ],
+        [
+          54,
+          6,
+          70
+        ],
+        [
+          58,
+          5,
+          77
+        ],
+        [
+          58,
+          5,
+          78
+        ],
+        [
+          62,
+          6,
+          82
+        ]
+      ]
+    },
+    "104.17.156.117:443": {
+      "ok": true,
+      "score": 99.22,
+      "worstMs": 74,
+      "gapMs": 6,
+      "firstMs": 56,
+      "samples": [
+        [
+          50,
+          4,
+          69
+        ],
+        [
+          52,
+          6,
+          70
+        ],
+        [
+          50,
+          5,
+          67
+        ],
+        [
+          54,
+          6,
+          73
+        ],
+        [
+          49,
+          5,
+          66
+        ],
+        [
+          56,
+          5,
+          74
+        ]
+      ]
+    },
+    "104.17.154.173:443": {
+      "ok": true,
+      "score": 98.43,
+      "worstMs": 145,
+      "gapMs": 6,
+      "firstMs": 127,
+      "samples": [
+        [
+          57,
+          6,
+          74
+        ],
+        [
+          49,
+          5,
+          67
+        ],
+        [
+          53,
+          5,
+          72
+        ],
+        [
+          64,
+          5,
+          81
+        ],
+        [
+          127,
+          6,
+          145
+        ],
+        [
+          51,
+          6,
+          69
+        ]
+      ]
+    },
+    "104.17.139.208:443": {
+      "ok": true,
+      "score": 98.87,
+      "worstMs": 102,
+      "gapMs": 7,
+      "firstMs": 85,
+      "samples": [
+        [
+          58,
+          7,
+          79
+        ],
+        [
+          68,
+          5,
+          86
+        ],
+        [
+          85,
+          5,
+          102
+        ],
+        [
+          53,
+          5,
+          70
+        ],
+        [
+          53,
+          5,
+          71
+        ],
+        [
+          51,
+          5,
+          70
+        ]
+      ]
+    },
+    "104.17.144.78:443": {
+      "ok": true,
+      "score": 98.9,
+      "worstMs": 102,
+      "gapMs": 8,
+      "firstMs": 80,
+      "samples": [
+        [
+          71,
+          5,
+          88
+        ],
+        [
+          53,
+          5,
+          71
+        ],
+        [
+          51,
+          6,
+          69
+        ],
+        [
+          71,
+          6,
+          88
+        ],
+        [
+          48,
+          5,
+          61
+        ],
+        [
+          80,
+          8,
+          102
+        ]
+      ]
+    },
+    "104.29.126.132:443": {
+      "ok": true,
+      "score": 52.04,
+      "worstMs": 871,
+      "gapMs": 73,
+      "firstMs": 601,
+      "samples": [
+        [
+          601,
+          71,
+          871
+        ],
+        [
+          316,
+          67,
+          591
+        ],
+        [
+          320,
+          72,
+          596
+        ],
+        [
+          298,
+          71,
+          567
+        ],
+        [
+          318,
+          73,
+          609
+        ],
+        [
+          316,
+          73,
+          595
+        ]
+      ]
+    },
+    "64.204.48.68:443": {
+      "ok": true,
+      "score": 57.78,
+      "worstMs": 984,
+      "gapMs": 143,
+      "firstMs": 444,
+      "samples": [
+        [
+          440,
+          143,
+          984
+        ],
+        [
+          443,
+          133,
+          978
+        ],
+        [
+          444,
+          134,
+          982
+        ],
+        [
+          439,
+          134,
+          976
+        ],
+        [
+          436,
+          134,
+          973
+        ],
+        [
+          437,
+          134,
+          970
+        ]
+      ]
+    },
+    "82.27.116.56:443": {
+      "ok": false,
+      "reason": "trace-timeout",
+      "completed": 0
+    },
+    "38.55.192.116:443": {
+      "ok": false,
+      "reason": "down-http403",
+      "completed": 0
+    },
+    "149.104.24.132:443": {
+      "ok": false,
+      "reason": "down-sustain",
+      "completed": 0
+    },
+    "149.104.6.15:443": {
+      "ok": false,
+      "reason": "down-timeout",
+      "completed": 0
+    },
+    "45.142.106.5:443": {
+      "ok": true,
+      "score": 61.01,
+      "worstMs": 882,
+      "gapMs": 88,
+      "firstMs": 403,
+      "samples": [
+        [
+          378,
+          88,
+          873
+        ],
+        [
+          383,
+          86,
+          853
+        ],
+        [
+          350,
+          79,
+          795
+        ],
+        [
+          364,
+          80,
+          830
+        ],
+        [
+          382,
+          85,
+          877
+        ],
+        [
+          403,
+          85,
+          882
+        ]
+      ]
+    },
+    "212.189.106.70:443": {
+      "ok": false,
+      "reason": "trace-timeout",
+      "completed": 0
+    },
+    "43.198.87.58:443": {
+      "ok": false,
+      "reason": "down-sustain",
+      "completed": 0
+    },
+    "185.249.152.178:443": {
+      "ok": true,
+      "score": 58.57,
+      "worstMs": 993,
+      "gapMs": 105,
+      "firstMs": 435,
+      "samples": [
+        [
+          435,
+          100,
+          989
+        ],
+        [
+          418,
+          105,
+          981
+        ],
+        [
+          399,
+          97,
+          928
+        ],
+        [
+          427,
+          102,
+          993
+        ],
+        [
+          425,
+          102,
+          972
+        ],
+        [
+          418,
+          101,
+          977
+        ]
+      ]
+    },
+    "47.57.233.212:443": {
+      "ok": false,
+      "reason": "trace-timeout",
+      "completed": 0
+    },
+    "43.161.228.229:443": {
+      "ok": false,
+      "reason": "down-sustain",
+      "completed": 0
+    },
+    "172.67.207.26:443": {
+      "ok": true,
+      "score": 99.11,
+      "worstMs": 83,
+      "gapMs": 6,
+      "firstMs": 66,
+      "samples": [
+        [
+          65,
+          5,
+          82
+        ],
+        [
+          53,
+          6,
+          72
+        ],
+        [
+          47,
+          6,
+          65
+        ],
+        [
+          59,
+          6,
+          77
+        ],
+        [
+          66,
+          5,
+          83
+        ],
+        [
+          52,
+          5,
+          69
+        ]
+      ]
+    },
+    "104.17.137.22:443": {
+      "ok": true,
+      "score": 88.07,
+      "worstMs": 239,
+      "gapMs": 6,
+      "firstMs": 222,
+      "samples": [
+        [
+          51,
+          6,
+          70
+        ],
+        [
+          68,
+          6,
+          86
+        ],
+        [
+          74,
+          5,
+          91
+        ],
+        [
+          49,
+          6,
+          66
+        ],
+        [
+          61,
+          6,
+          78
+        ],
+        [
+          222,
+          5,
+          239
+        ]
+      ]
+    },
+    "104.17.0.9:443": {
+      "ok": true,
+      "score": 99.04,
+      "worstMs": 88,
+      "gapMs": 7,
+      "firstMs": 70,
+      "samples": [
+        [
+          49,
+          7,
+          70
+        ],
+        [
+          67,
+          6,
+          85
+        ],
+        [
+          70,
+          6,
+          88
+        ],
+        [
+          47,
+          5,
+          65
+        ],
+        [
+          60,
+          5,
+          77
+        ],
+        [
+          54,
+          5,
+          71
+        ]
+      ]
+    },
+    "104.17.143.99:443": {
+      "ok": true,
+      "score": 99.01,
+      "worstMs": 90,
+      "gapMs": 7,
+      "firstMs": 73,
+      "samples": [
+        [
+          54,
+          7,
+          77
+        ],
+        [
+          73,
+          5,
+          90
+        ],
+        [
+          64,
+          5,
+          82
+        ],
+        [
+          52,
+          5,
+          71
+        ],
+        [
+          58,
+          5,
+          76
+        ],
+        [
+          55,
+          5,
+          74
+        ]
+      ]
+    },
+    "162.159.160.169:443": {
+      "ok": true,
+      "score": 51.6,
+      "worstMs": 896,
+      "gapMs": 78,
+      "firstMs": 607,
+      "samples": [
+        [
+          491,
+          67,
+          760
+        ],
+        [
+          331,
+          78,
+          632
+        ],
+        [
+          303,
+          74,
+          581
+        ],
+        [
+          319,
+          73,
+          609
+        ],
+        [
+          607,
+          73,
+          896
+        ],
+        [
+          314,
+          74,
+          597
+        ]
+      ]
+    },
+    "104.17.135.210:443": {
+      "ok": true,
+      "score": 98.85,
+      "worstMs": 107,
+      "gapMs": 6,
+      "firstMs": 89,
+      "samples": [
+        [
+          66,
+          5,
+          84
+        ],
+        [
+          62,
+          6,
+          79
+        ],
+        [
+          55,
+          6,
+          74
+        ],
+        [
+          59,
+          6,
+          76
+        ],
+        [
+          89,
+          6,
+          107
+        ],
+        [
+          71,
+          5,
+          88
+        ]
+      ]
+    },
+    "172.67.70.92:443": {
+      "ok": true,
+      "score": 73.61,
+      "worstMs": 359,
+      "gapMs": 6,
+      "firstMs": 341,
+      "samples": [
+        [
+          63,
+          5,
+          80
+        ],
+        [
+          49,
+          5,
+          67
+        ],
+        [
+          341,
+          6,
+          359
+        ],
+        [
+          61,
+          6,
+          79
+        ],
+        [
+          51,
+          6,
+          71
+        ],
+        [
+          58,
+          5,
+          75
+        ]
+      ]
     },
     "104.17.149.70:443": {
-      "key": "104.17.149.70:443",
+      "ok": true,
+      "score": 99.05,
+      "worstMs": 90,
+      "gapMs": 6,
+      "firstMs": 71,
+      "samples": [
+        [
+          71,
+          6,
+          90
+        ],
+        [
+          43,
+          6,
+          63
+        ],
+        [
+          54,
+          6,
+          72
+        ],
+        [
+          46,
+          5,
+          63
+        ],
+        [
+          68,
+          5,
+          85
+        ],
+        [
+          55,
+          6,
+          70
+        ]
+      ]
+    },
+    "162.159.0.6:443": {
+      "ok": true,
+      "score": 96.86,
+      "worstMs": 159,
+      "gapMs": 6,
+      "firstMs": 141,
+      "samples": [
+        [
+          141,
+          6,
+          159
+        ],
+        [
+          50,
+          6,
+          69
+        ],
+        [
+          54,
+          5,
+          71
+        ],
+        [
+          64,
+          5,
+          81
+        ],
+        [
+          56,
+          5,
+          76
+        ],
+        [
+          76,
+          5,
+          92
+        ]
+      ]
+    },
+    "104.25.0.4:443": {
+      "ok": true,
+      "score": 51.81,
+      "worstMs": 581,
+      "gapMs": 7,
+      "firstMs": 562,
+      "samples": [
+        [
+          51,
+          6,
+          68
+        ],
+        [
+          47,
+          5,
+          65
+        ],
+        [
+          285,
+          6,
+          304
+        ],
+        [
+          562,
+          7,
+          581
+        ],
+        [
+          59,
+          6,
+          79
+        ],
+        [
+          64,
+          6,
+          82
+        ]
+      ]
+    },
+    "172.65.0.9:443": {
+      "ok": false,
+      "reason": "trace-network",
+      "completed": 0
+    },
+    "104.24.0.8:443": {
+      "ok": true,
+      "score": 99.08,
+      "worstMs": 87,
+      "gapMs": 6,
+      "firstMs": 69,
+      "samples": [
+        [
+          69,
+          5,
+          87
+        ],
+        [
+          66,
+          6,
+          84
+        ],
+        [
+          50,
+          6,
+          67
+        ],
+        [
+          49,
+          5,
+          67
+        ],
+        [
+          57,
+          5,
+          71
+        ],
+        [
+          49,
+          5,
+          66
+        ]
+      ]
+    },
+    "104.27.0.5:443": {
+      "ok": true,
+      "score": 98.61,
+      "worstMs": 129,
+      "gapMs": 6,
+      "firstMs": 111,
+      "samples": [
+        [
+          51,
+          5,
+          68
+        ],
+        [
+          111,
+          6,
+          129
+        ],
+        [
+          76,
+          6,
+          93
+        ],
+        [
+          48,
+          6,
+          66
+        ],
+        [
+          65,
+          5,
+          82
+        ],
+        [
+          62,
+          5,
+          80
+        ]
+      ]
+    },
+    "172.64.230.1:443": {
+      "ok": true,
+      "score": 99.07,
+      "worstMs": 88,
+      "gapMs": 6,
+      "firstMs": 70,
+      "samples": [
+        [
+          63,
+          5,
+          81
+        ],
+        [
+          63,
+          6,
+          80
+        ],
+        [
+          70,
+          5,
+          88
+        ],
+        [
+          51,
+          5,
+          70
+        ],
+        [
+          52,
+          5,
+          69
+        ],
+        [
+          47,
+          5,
+          64
+        ]
+      ]
+    },
+    "104.18.32.91:443": {
+      "ok": true,
+      "score": 99.05,
+      "worstMs": 89,
+      "gapMs": 6,
+      "firstMs": 71,
+      "samples": [
+        [
+          65,
+          5,
+          83
+        ],
+        [
+          63,
+          5,
+          80
+        ],
+        [
+          71,
+          6,
+          89
+        ],
+        [
+          55,
+          6,
+          75
+        ],
+        [
+          48,
+          6,
+          67
+        ],
+        [
+          63,
+          5,
+          80
+        ]
+      ]
+    },
+    "104.17.166.58:443": {
+      "ok": true,
+      "score": 99.05,
+      "worstMs": 88,
+      "gapMs": 6,
+      "firstMs": 71,
+      "samples": [
+        [
+          65,
+          5,
+          83
+        ],
+        [
+          53,
+          6,
+          71
+        ],
+        [
+          51,
+          6,
+          70
+        ],
+        [
+          54,
+          6,
+          71
+        ],
+        [
+          71,
+          5,
+          88
+        ],
+        [
+          46,
+          6,
+          65
+        ]
+      ]
+    },
+    "172.64.158.2:443": {
+      "ok": true,
+      "score": 90.42,
+      "worstMs": 211,
+      "gapMs": 8,
+      "firstMs": 193,
+      "samples": [
+        [
+          69,
+          6,
+          86
+        ],
+        [
+          56,
+          6,
+          75
+        ],
+        [
+          193,
+          6,
+          211
+        ],
+        [
+          62,
+          6,
+          81
+        ],
+        [
+          47,
+          8,
+          70
+        ],
+        [
+          64,
+          5,
+          81
+        ]
+      ]
+    },
+    "104.17.32.166:443": {
+      "ok": true,
+      "score": 98.66,
+      "worstMs": 98,
+      "gapMs": 21,
+      "firstMs": 71,
+      "samples": [
+        [
+          65,
+          5,
+          82
+        ],
+        [
+          50,
+          6,
+          71
+        ],
+        [
+          62,
+          6,
+          79
+        ],
+        [
+          53,
+          6,
+          73
+        ],
+        [
+          52,
+          21,
+          98
+        ],
+        [
+          71,
+          5,
+          88
+        ]
+      ]
+    },
+    "162.159.136.212:443": {
+      "ok": true,
+      "score": 99.02,
+      "worstMs": 90,
+      "gapMs": 6,
+      "firstMs": 74,
+      "samples": [
+        [
+          55,
+          6,
+          74
+        ],
+        [
+          74,
+          5,
+          90
+        ],
+        [
+          51,
+          6,
+          69
+        ],
+        [
+          66,
+          5,
+          83
+        ],
+        [
+          59,
+          5,
+          76
+        ],
+        [
+          48,
+          6,
+          65
+        ]
+      ]
+    },
+    "104.18.39.38:443": {
+      "ok": true,
+      "score": 98.93,
+      "worstMs": 99,
+      "gapMs": 9,
+      "firstMs": 75,
+      "samples": [
+        [
+          75,
+          9,
+          99
+        ],
+        [
+          49,
+          5,
+          66
+        ],
+        [
+          42,
+          5,
+          56
+        ],
+        [
+          57,
+          6,
+          74
+        ],
+        [
+          58,
+          6,
+          76
+        ],
+        [
+          56,
+          6,
+          75
+        ]
+      ]
+    },
+    "104.19.121.142:443": {
+      "ok": true,
+      "score": 99.08,
+      "worstMs": 86,
+      "gapMs": 6,
+      "firstMs": 69,
+      "samples": [
+        [
+          53,
+          5,
+          70
+        ],
+        [
+          57,
+          4,
+          76
+        ],
+        [
+          54,
+          5,
+          72
+        ],
+        [
+          69,
+          5,
+          86
+        ],
+        [
+          65,
+          6,
+          83
+        ],
+        [
+          65,
+          6,
+          82
+        ]
+      ]
+    },
+    "104.17.223.75:443": {
+      "ok": true,
+      "score": 99,
+      "worstMs": 81,
+      "gapMs": 11,
+      "firstMs": 64,
+      "samples": [
+        [
+          64,
+          6,
+          81
+        ],
+        [
+          56,
+          6,
+          73
+        ],
+        [
+          63,
+          5,
+          80
+        ],
+        [
+          50,
+          11,
+          78
+        ],
+        [
+          48,
+          6,
+          68
+        ],
+        [
+          45,
+          6,
+          62
+        ]
+      ]
+    },
+    "152.32.192.73:443": {
+      "ok": false,
+      "reason": "trace-network",
+      "completed": 0
+    },
+    "82.22.31.122:443": {
+      "ok": false,
+      "reason": "trace-timeout",
+      "completed": 0
+    },
+    "34.96.247.17:443": {
+      "ok": false,
+      "reason": "down-timeout",
+      "completed": 0
+    },
+    "45.152.67.226:443": {
+      "ok": false,
+      "reason": "down-sustain",
+      "completed": 0
+    },
+    "180.163.64.54:443": {
+      "ok": false,
+      "reason": "down-first",
+      "completed": 0
+    }
+  },
+  "qualified": [
+    {
+      "key": "104.17.156.117:443",
       "groups": [
         "tools12345.com"
       ],
@@ -717,9 +2193,11 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18
+      "trust": 22,
+      "score": 119.25,
+      "vote": 1
     },
-    "104.17.139.208:443": {
+    {
       "key": "104.17.139.208:443",
       "groups": [
         "tools12345.com"
@@ -731,1344 +2209,26 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18
+      "trust": 22,
+      "score": 118.94,
+      "vote": 1
     },
-    "104.17.210.214:443": {
-      "key": "104.17.210.214:443",
+    {
+      "key": "104.17.154.173:443",
       "groups": [
         "tools12345.com"
       ],
-      "affinity": 0,
+      "affinity": 1,
       "type": "CF段",
       "source": "vvHan",
       "sourceId": "han",
       "sourceIds": [
         "han"
       ],
-      "trust": 18
+      "trust": 22,
+      "score": 118.61,
+      "vote": 1
     },
-    "104.17.144.78:443": {
-      "key": "104.17.144.78:443",
-      "groups": [
-        "wetest.vip"
-      ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "WeTest",
-      "sourceId": "wet",
-      "sourceIds": [
-        "wet"
-      ],
-      "trust": -10
-    },
-    "162.159.197.1:443": {
-      "key": "162.159.197.1:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
-      "sourceIds": [
-        "yes",
-        "han",
-        "w2dd178f303c5"
-      ],
-      "trust": 18
-    },
-    "104.17.83.71:443": {
-      "key": "104.17.83.71:443",
-      "groups": [
-        "gh/lancelotrar"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "Lancelot",
-      "sourceId": "lcr",
-      "sourceIds": [
-        "lcr"
-      ],
-      "trust": -10
-    },
-    "172.66.198.120:443": {
-      "key": "172.66.198.120:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12
-    }
-  },
-  "tests": {
-    "104.17.148.114:443": {
-      "ok": true,
-      "score": 43.33,
-      "worstMs": 740,
-      "gapMs": 2,
-      "firstMs": 733,
-      "samples": [
-        [
-          42,
-          2,
-          48
-        ],
-        [
-          41,
-          2,
-          46
-        ],
-        [
-          238,
-          2,
-          243
-        ],
-        [
-          43,
-          2,
-          50
-        ],
-        [
-          31,
-          2,
-          35
-        ],
-        [
-          733,
-          2,
-          740
-        ]
-      ]
-    },
-    "104.17.132.190:443": {
-      "ok": true,
-      "score": 52.49,
-      "worstMs": 570,
-      "gapMs": 3,
-      "firstMs": 565,
-      "samples": [
-        [
-          48,
-          2,
-          54
-        ],
-        [
-          42,
-          3,
-          48
-        ],
-        [
-          565,
-          2,
-          570
-        ],
-        [
-          238,
-          1,
-          243
-        ],
-        [
-          43,
-          2,
-          49
-        ],
-        [
-          44,
-          3,
-          50
-        ]
-      ]
-    },
-    "104.29.126.132:443": {
-      "ok": true,
-      "score": 67.98,
-      "worstMs": 569,
-      "gapMs": 56,
-      "firstMs": 387,
-      "samples": [
-        [
-          294,
-          53,
-          504
-        ],
-        [
-          243,
-          55,
-          452
-        ],
-        [
-          233,
-          54,
-          441
-        ],
-        [
-          387,
-          52,
-          569
-        ],
-        [
-          256,
-          56,
-          472
-        ],
-        [
-          343,
-          50,
-          547
-        ]
-      ]
-    },
-    "47.86.176.143:443": {
-      "ok": false,
-      "reason": "down-timeout",
-      "completed": 0
-    },
-    "165.99.42.86:443": {
-      "ok": false,
-      "reason": "down-sustain",
-      "completed": 0
-    },
-    "103.225.11.147:443": {
-      "ok": false,
-      "reason": "down-sustain",
-      "completed": 0
-    },
-    "47.238.155.3:443": {
-      "ok": false,
-      "reason": "down-timeout",
-      "completed": 0
-    },
-    "185.132.125.163:443": {
-      "ok": false,
-      "reason": "down-sustain",
-      "completed": 0
-    },
-    "129.126.211.54:443": {
-      "ok": false,
-      "reason": "down-http403",
-      "completed": 0
-    },
-    "157.173.125.214:2087": {
-      "ok": false,
-      "reason": "down-http403",
-      "completed": 0
-    },
-    "47.239.4.246:443": {
-      "ok": false,
-      "reason": "trace-timeout",
-      "completed": 0
-    },
-    "103.112.70.41:443": {
-      "ok": false,
-      "reason": "down-timeout",
-      "completed": 5
-    },
-    "45.142.106.5:443": {
-      "ok": true,
-      "score": 64.53,
-      "worstMs": 719,
-      "gapMs": 70,
-      "firstMs": 349,
-      "samples": [
-        [
-          288,
-          63,
-          638
-        ],
-        [
-          297,
-          65,
-          678
-        ],
-        [
-          349,
-          70,
-          719
-        ],
-        [
-          285,
-          63,
-          635
-        ],
-        [
-          298,
-          69,
-          672
-        ],
-        [
-          300,
-          60,
-          663
-        ]
-      ]
-    },
-    "163.53.246.183:443": {
-      "ok": false,
-      "reason": "trace-timeout",
-      "completed": 0
-    },
-    "104.17.154.173:443": {
-      "ok": true,
-      "score": 99.41,
-      "worstMs": 52,
-      "gapMs": 2,
-      "firstMs": 48,
-      "samples": [
-        [
-          41,
-          2,
-          48
-        ],
-        [
-          36,
-          2,
-          43
-        ],
-        [
-          48,
-          1,
-          52
-        ],
-        [
-          40,
-          1,
-          45
-        ],
-        [
-          43,
-          1,
-          47
-        ],
-        [
-          40,
-          2,
-          44
-        ]
-      ]
-    },
-    "104.17.146.144:443": {
-      "ok": false,
-      "reason": "down-first",
-      "completed": 1
-    },
-    "104.17.135.210:443": {
-      "ok": true,
-      "score": 87.23,
-      "worstMs": 248,
-      "gapMs": 7,
-      "firstMs": 244,
-      "samples": [
-        [
-          43,
-          2,
-          48
-        ],
-        [
-          33,
-          2,
-          38
-        ],
-        [
-          244,
-          1,
-          248
-        ],
-        [
-          46,
-          7,
-          58
-        ],
-        [
-          41,
-          1,
-          47
-        ],
-        [
-          32,
-          2,
-          37
-        ]
-      ]
-    },
-    "104.17.143.99:443": {
-      "ok": true,
-      "score": 82.89,
-      "worstMs": 306,
-      "gapMs": 3,
-      "firstMs": 301,
-      "samples": [
-        [
-          35,
-          2,
-          40
-        ],
-        [
-          301,
-          2,
-          306
-        ],
-        [
-          43,
-          1,
-          48
-        ],
-        [
-          59,
-          2,
-          65
-        ],
-        [
-          40,
-          2,
-          47
-        ],
-        [
-          41,
-          3,
-          50
-        ]
-      ]
-    },
-    "104.17.156.117:443": {
-      "ok": true,
-      "score": 99.38,
-      "worstMs": 56,
-      "gapMs": 3,
-      "firstMs": 49,
-      "samples": [
-        [
-          40,
-          2,
-          46
-        ],
-        [
-          34,
-          3,
-          40
-        ],
-        [
-          35,
-          2,
-          40
-        ],
-        [
-          42,
-          2,
-          48
-        ],
-        [
-          49,
-          2,
-          56
-        ],
-        [
-          36,
-          3,
-          42
-        ]
-      ]
-    },
-    "162.159.160.199:443": {
-      "ok": true,
-      "score": 55.97,
-      "worstMs": 713,
-      "gapMs": 57,
-      "firstMs": 504,
-      "samples": [
-        [
-          245,
-          56,
-          456
-        ],
-        [
-          241,
-          54,
-          448
-        ],
-        [
-          238,
-          53,
-          444
-        ],
-        [
-          504,
-          54,
-          713
-        ],
-        [
-          251,
-          57,
-          467
-        ],
-        [
-          238,
-          54,
-          449
-        ]
-      ]
-    },
-    "104.17.137.22:443": {
-      "ok": true,
-      "score": 91.54,
-      "worstMs": 200,
-      "gapMs": 2,
-      "firstMs": 194,
-      "samples": [
-        [
-          45,
-          2,
-          51
-        ],
-        [
-          37,
-          2,
-          42
-        ],
-        [
-          36,
-          2,
-          40
-        ],
-        [
-          42,
-          2,
-          46
-        ],
-        [
-          194,
-          2,
-          200
-        ],
-        [
-          40,
-          2,
-          45
-        ]
-      ]
-    },
-    "104.17.29.58:443": {
-      "ok": true,
-      "score": 84.38,
-      "worstMs": 296,
-      "gapMs": 2,
-      "firstMs": 291,
-      "samples": [
-        [
-          280,
-          2,
-          287
-        ],
-        [
-          41,
-          2,
-          47
-        ],
-        [
-          45,
-          1,
-          52
-        ],
-        [
-          41,
-          2,
-          47
-        ],
-        [
-          291,
-          2,
-          296
-        ],
-        [
-          41,
-          2,
-          47
-        ]
-      ]
-    },
-    "104.17.161.41:443": {
-      "ok": true,
-      "score": 45.84,
-      "worstMs": 712,
-      "gapMs": 2,
-      "firstMs": 708,
-      "samples": [
-        [
-          574,
-          2,
-          580
-        ],
-        [
-          57,
-          2,
-          64
-        ],
-        [
-          304,
-          1,
-          308
-        ],
-        [
-          58,
-          2,
-          63
-        ],
-        [
-          708,
-          2,
-          712
-        ],
-        [
-          39,
-          2,
-          46
-        ]
-      ]
-    },
-    "104.17.115.151:443": {
-      "ok": true,
-      "score": 99.35,
-      "worstMs": 53,
-      "gapMs": 5,
-      "firstMs": 47,
-      "samples": [
-        [
-          47,
-          2,
-          53
-        ],
-        [
-          39,
-          5,
-          49
-        ],
-        [
-          42,
-          2,
-          48
-        ],
-        [
-          44,
-          2,
-          49
-        ],
-        [
-          41,
-          2,
-          48
-        ],
-        [
-          36,
-          2,
-          41
-        ]
-      ]
-    },
-    "172.64.158.106:443": {
-      "ok": false,
-      "reason": "down-first",
-      "completed": 0
-    },
-    "162.159.135.248:443": {
-      "ok": true,
-      "score": 89.86,
-      "worstMs": 217,
-      "gapMs": 3,
-      "firstMs": 211,
-      "samples": [
-        [
-          35,
-          2,
-          40
-        ],
-        [
-          211,
-          2,
-          217
-        ],
-        [
-          41,
-          3,
-          48
-        ],
-        [
-          49,
-          2,
-          56
-        ],
-        [
-          62,
-          2,
-          68
-        ],
-        [
-          105,
-          1,
-          110
-        ]
-      ]
-    },
-    "104.17.152.115:443": {
-      "ok": true,
-      "score": 82.48,
-      "worstMs": 308,
-      "gapMs": 3,
-      "firstMs": 303,
-      "samples": [
-        [
-          44,
-          3,
-          52
-        ],
-        [
-          52,
-          3,
-          60
-        ],
-        [
-          40,
-          2,
-          46
-        ],
-        [
-          46,
-          1,
-          50
-        ],
-        [
-          118,
-          2,
-          123
-        ],
-        [
-          303,
-          2,
-          308
-        ]
-      ]
-    },
-    "172.64.157.193:443": {
-      "ok": true,
-      "score": 65.73,
-      "worstMs": 418,
-      "gapMs": 4,
-      "firstMs": 413,
-      "samples": [
-        [
-          39,
-          1,
-          45
-        ],
-        [
-          43,
-          3,
-          50
-        ],
-        [
-          33,
-          2,
-          38
-        ],
-        [
-          41,
-          4,
-          48
-        ],
-        [
-          413,
-          2,
-          418
-        ],
-        [
-          40,
-          2,
-          47
-        ]
-      ]
-    },
-    "172.66.201.66:443": {
-      "ok": true,
-      "score": 91.42,
-      "worstMs": 201,
-      "gapMs": 3,
-      "firstMs": 194,
-      "samples": [
-        [
-          43,
-          2,
-          49
-        ],
-        [
-          194,
-          2,
-          201
-        ],
-        [
-          35,
-          3,
-          42
-        ],
-        [
-          39,
-          2,
-          43
-        ],
-        [
-          40,
-          1,
-          45
-        ],
-        [
-          38,
-          2,
-          44
-        ]
-      ]
-    },
-    "162.159.136.212:443": {
-      "ok": true,
-      "score": 89.6,
-      "worstMs": 220,
-      "gapMs": 3,
-      "firstMs": 213,
-      "samples": [
-        [
-          43,
-          3,
-          51
-        ],
-        [
-          47,
-          2,
-          54
-        ],
-        [
-          47,
-          3,
-          55
-        ],
-        [
-          36,
-          2,
-          42
-        ],
-        [
-          213,
-          2,
-          220
-        ],
-        [
-          43,
-          1,
-          48
-        ]
-      ]
-    },
-    "172.66.194.165:443": {
-      "ok": true,
-      "score": 91.82,
-      "worstMs": 197,
-      "gapMs": 3,
-      "firstMs": 192,
-      "samples": [
-        [
-          39,
-          2,
-          45
-        ],
-        [
-          45,
-          1,
-          50
-        ],
-        [
-          35,
-          2,
-          40
-        ],
-        [
-          192,
-          1,
-          197
-        ],
-        [
-          49,
-          3,
-          57
-        ],
-        [
-          40,
-          2,
-          44
-        ]
-      ]
-    },
-    "104.18.44.172:443": {
-      "ok": true,
-      "score": 70.81,
-      "worstMs": 378,
-      "gapMs": 2,
-      "firstMs": 374,
-      "samples": [
-        [
-          44,
-          2,
-          48
-        ],
-        [
-          36,
-          1,
-          40
-        ],
-        [
-          50,
-          2,
-          55
-        ],
-        [
-          172,
-          2,
-          176
-        ],
-        [
-          35,
-          2,
-          41
-        ],
-        [
-          374,
-          2,
-          378
-        ]
-      ]
-    },
-    "104.17.36.10:443": {
-      "ok": true,
-      "score": 83.71,
-      "worstMs": 260,
-      "gapMs": 190,
-      "firstMs": 67,
-      "samples": [
-        [
-          67,
-          190,
-          260
-        ],
-        [
-          44,
-          2,
-          48
-        ],
-        [
-          46,
-          2,
-          51
-        ],
-        [
-          37,
-          2,
-          41
-        ],
-        [
-          37,
-          3,
-          43
-        ],
-        [
-          35,
-          2,
-          39
-        ]
-      ]
-    },
-    "104.17.32.166:443": {
-      "ok": true,
-      "score": 85.24,
-      "worstMs": 280,
-      "gapMs": 4,
-      "firstMs": 274,
-      "samples": [
-        [
-          46,
-          2,
-          52
-        ],
-        [
-          41,
-          2,
-          46
-        ],
-        [
-          274,
-          2,
-          280
-        ],
-        [
-          36,
-          3,
-          41
-        ],
-        [
-          37,
-          4,
-          46
-        ],
-        [
-          215,
-          2,
-          221
-        ]
-      ]
-    },
-    "162.159.236.194:443": {
-      "ok": true,
-      "score": 39.8,
-      "worstMs": 826,
-      "gapMs": 2,
-      "firstMs": 821,
-      "samples": [
-        [
-          821,
-          1,
-          826
-        ],
-        [
-          641,
-          2,
-          646
-        ],
-        [
-          46,
-          2,
-          52
-        ],
-        [
-          44,
-          2,
-          49
-        ],
-        [
-          44,
-          2,
-          50
-        ],
-        [
-          49,
-          1,
-          55
-        ]
-      ]
-    },
-    "103.119.2.7:443": {
-      "ok": false,
-      "reason": "trace-http403",
-      "completed": 0
-    },
-    "82.108.155.163:443": {
-      "ok": false,
-      "reason": "down-sustain",
-      "completed": 0
-    },
-    "185.242.232.41:443": {
-      "ok": false,
-      "reason": "trace-http403",
-      "completed": 0
-    },
-    "139.84.164.189:443": {
-      "ok": false,
-      "reason": "down-sustain",
-      "completed": 0
-    },
-    "8.39.125.124:2083": {
-      "ok": true,
-      "score": 98.73,
-      "worstMs": 114,
-      "gapMs": 3,
-      "firstMs": 107,
-      "samples": [
-        [
-          58,
-          2,
-          64
-        ],
-        [
-          107,
-          2,
-          114
-        ],
-        [
-          38,
-          2,
-          44
-        ],
-        [
-          33,
-          2,
-          39
-        ],
-        [
-          35,
-          3,
-          44
-        ],
-        [
-          42,
-          2,
-          45
-        ]
-      ]
-    },
-    "64.176.233.219:443": {
-      "ok": false,
-      "reason": "down-sustain",
-      "completed": 0
-    },
-    "104.17.149.70:443": {
-      "ok": true,
-      "score": 82.9,
-      "worstMs": 306,
-      "gapMs": 3,
-      "firstMs": 300,
-      "samples": [
-        [
-          300,
-          3,
-          306
-        ],
-        [
-          35,
-          2,
-          41
-        ],
-        [
-          69,
-          1,
-          73
-        ],
-        [
-          40,
-          2,
-          46
-        ],
-        [
-          42,
-          1,
-          47
-        ],
-        [
-          38,
-          2,
-          43
-        ]
-      ]
-    },
-    "104.17.139.208:443": {
-      "ok": true,
-      "score": 99.26,
-      "worstMs": 67,
-      "gapMs": 2,
-      "firstMs": 62,
-      "samples": [
-        [
-          34,
-          2,
-          39
-        ],
-        [
-          34,
-          2,
-          39
-        ],
-        [
-          41,
-          2,
-          47
-        ],
-        [
-          37,
-          2,
-          45
-        ],
-        [
-          62,
-          2,
-          67
-        ],
-        [
-          47,
-          2,
-          54
-        ]
-      ]
-    },
-    "104.17.210.214:443": {
-      "ok": true,
-      "score": 81.72,
-      "worstMs": 312,
-      "gapMs": 2,
-      "firstMs": 306,
-      "samples": [
-        [
-          39,
-          2,
-          46
-        ],
-        [
-          47,
-          2,
-          54
-        ],
-        [
-          41,
-          2,
-          45
-        ],
-        [
-          41,
-          2,
-          45
-        ],
-        [
-          306,
-          2,
-          312
-        ],
-        [
-          42,
-          1,
-          46
-        ]
-      ]
-    },
-    "104.17.144.78:443": {
-      "ok": true,
-      "score": 99.1,
-      "worstMs": 81,
-      "gapMs": 2,
-      "firstMs": 76,
-      "samples": [
-        [
-          36,
-          2,
-          41
-        ],
-        [
-          76,
-          2,
-          81
-        ],
-        [
-          35,
-          2,
-          39
-        ],
-        [
-          39,
-          2,
-          46
-        ],
-        [
-          36,
-          2,
-          41
-        ],
-        [
-          44,
-          2,
-          49
-        ]
-      ]
-    },
-    "162.159.197.1:443": {
-      "ok": true,
-      "score": 98.8,
-      "worstMs": 108,
-      "gapMs": 2,
-      "firstMs": 103,
-      "samples": [
-        [
-          34,
-          2,
-          40
-        ],
-        [
-          38,
-          2,
-          44
-        ],
-        [
-          50,
-          1,
-          55
-        ],
-        [
-          39,
-          2,
-          45
-        ],
-        [
-          103,
-          2,
-          108
-        ],
-        [
-          58,
-          1,
-          63
-        ]
-      ]
-    },
-    "104.17.83.71:443": {
-      "ok": false,
-      "reason": "down-first",
-      "completed": 1
-    },
-    "172.66.198.120:443": {
-      "ok": true,
-      "score": 84.34,
-      "worstMs": 297,
-      "gapMs": 2,
-      "firstMs": 291,
-      "samples": [
-        [
-          35,
-          2,
-          43
-        ],
-        [
-          36,
-          2,
-          42
-        ],
-        [
-          43,
-          1,
-          48
-        ],
-        [
-          38,
-          2,
-          43
-        ],
-        [
-          39,
-          2,
-          45
-        ],
-        [
-          291,
-          2,
-          297
-        ]
-      ]
-    }
-  },
-  "qualified": [
     {
       "key": "104.17.132.190:443",
       "groups": [
@@ -2081,8 +2241,8 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 76.13,
+      "trust": 22,
+      "score": 114.29,
       "vote": 1
     },
     {
@@ -2097,107 +2257,73 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 66.83,
+      "trust": 22,
+      "score": 111.19,
       "vote": 1
     },
     {
-      "key": "104.17.154.173:443",
+      "key": "172.67.66.56:443",
       "groups": [
-        "tools12345.com"
+        "1molchuan.top"
       ],
       "affinity": 1,
       "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "source": "CFHub",
+      "sourceId": "hub",
       "sourceIds": [
-        "han"
+        "hub"
       ],
       "trust": 18,
-      "score": 113.41,
-      "vote": 0
+      "score": 112.66,
+      "vote": 1
     },
     {
-      "key": "104.17.156.117:443",
+      "key": "162.159.141.246:443",
       "groups": [
-        "tools12345.com"
+        "1molchuan.top"
       ],
       "affinity": 1,
       "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "source": "CFHub",
+      "sourceId": "hub",
       "sourceIds": [
-        "han"
+        "hub"
       ],
       "trust": 18,
-      "score": 113.38,
-      "vote": 0
+      "score": 112.17,
+      "vote": 1
     },
     {
-      "key": "104.17.139.208:443",
+      "key": "104.17.144.78:443",
       "groups": [
-        "tools12345.com"
+        "wetest.vip"
       ],
       "affinity": 1,
       "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "source": "WeTest",
+      "sourceId": "wet",
       "sourceIds": [
-        "han"
+        "wet"
       ],
-      "trust": 18,
-      "score": 113.26,
-      "vote": 0
+      "trust": -10,
+      "score": 102.94,
+      "vote": 1
     },
     {
-      "key": "162.159.197.1:443",
+      "key": "103.31.4.7:443",
       "groups": [
-        "tools12345.com"
+        "gh/gslege"
       ],
       "affinity": 0,
       "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "source": "GSlege",
+      "sourceId": "gle",
       "sourceIds": [
-        "yes",
-        "han",
-        "w2dd178f303c5"
+        "gle"
       ],
-      "trust": 18,
-      "score": 110.3,
-      "vote": 0
-    },
-    {
-      "key": "104.17.137.22:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
-      "sourceIds": [
-        "han"
-      ],
-      "trust": 18,
-      "score": 105.54,
-      "vote": 0
-    },
-    {
-      "key": "104.17.115.151:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 108.35,
-      "vote": 0
+      "trust": 14,
+      "score": 76.11,
+      "vote": 1
     },
     {
       "key": "104.17.135.210:443",
@@ -2211,8 +2337,8 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 101.23,
+      "trust": 22,
+      "score": 116.7,
       "vote": 0
     },
     {
@@ -2227,8 +2353,8 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 96.9,
+      "trust": 22,
+      "score": 116.06,
       "vote": 0
     },
     {
@@ -2243,120 +2369,152 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 96.89,
+      "trust": 22,
+      "score": 116.03,
       "vote": 0
     },
     {
-      "key": "104.17.210.214:443",
+      "key": "104.17.137.22:443",
       "groups": [
         "tools12345.com"
       ],
-      "affinity": 0,
+      "affinity": 1,
       "type": "CF段",
       "source": "vvHan",
       "sourceId": "han",
       "sourceIds": [
         "han"
       ],
+      "trust": 22,
+      "score": 108.71,
+      "vote": 0
+    },
+    {
+      "key": "104.17.0.9:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 112.04,
+      "vote": 0
+    },
+    {
+      "key": "104.24.0.8:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 106.08,
+      "vote": 0
+    },
+    {
+      "key": "172.64.230.1:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 106.07,
+      "vote": 0
+    },
+    {
+      "key": "162.159.0.6:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 104.86,
+      "vote": 0
+    },
+    {
+      "key": "104.27.0.5:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 105.61,
+      "vote": 0
+    },
+    {
+      "key": "172.67.70.92:443",
+      "groups": [
+        "1molchuan.top"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "CFHub",
+      "sourceId": "hub",
+      "sourceIds": [
+        "hub"
+      ],
       "trust": 18,
-      "score": 93.72,
+      "score": 90.13,
       "vote": 0
     },
     {
-      "key": "172.66.194.165:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 97.82,
-      "vote": 0
-    },
-    {
-      "key": "172.66.201.66:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 97.42,
-      "vote": 0
-    },
-    {
-      "key": "104.17.29.58:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 93.38,
-      "vote": 0
-    },
-    {
-      "key": "8.39.125.124:2083",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "非CF段",
-      "source": "Web-2dd178",
-      "sourceId": "w2dd178f303c5",
-      "sourceIds": [
-        "w2dd178f303c5"
-      ],
-      "trust": 2,
-      "score": 99.73,
-      "vote": 0
-    },
-    {
-      "key": "172.66.198.120:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 90.34,
-      "vote": 0
-    },
-    {
-      "key": "162.159.135.248:443",
+      "key": "104.18.32.91:443",
       "groups": [
         "tools12345.com"
       ],
       "affinity": 0,
       "type": "CF段",
-      "source": "Web-2aedc6",
-      "sourceId": "w2aedc692dc1f",
+      "source": "ZhiXuan",
+      "sourceId": "zhi",
       "sourceIds": [
-        "w2aedc692dc1f"
+        "zhi"
       ],
-      "trust": 2,
-      "score": 93.36,
+      "trust": 4,
+      "score": 101.05,
+      "vote": 0
+    },
+    {
+      "key": "104.18.39.38:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "ZhiXuan",
+      "sourceId": "zhi",
+      "sourceIds": [
+        "zhi"
+      ],
+      "trust": 4,
+      "score": 100.93,
       "vote": 0
     },
     {
@@ -2372,55 +2530,55 @@
         "w2aedc692dc1f"
       ],
       "trust": 2,
-      "score": 93.1,
+      "score": 100.28,
       "vote": 0
     },
     {
-      "key": "104.17.144.78:443",
+      "key": "104.19.121.142:443",
       "groups": [
-        "wetest.vip"
+        "tools12345.com"
       ],
-      "affinity": 1,
+      "affinity": 0,
       "type": "CF段",
-      "source": "WeTest",
-      "sourceId": "wet",
+      "source": "Web-2aedc6",
+      "sourceId": "w2aedc692dc1f",
       "sourceIds": [
-        "wet"
+        "w2aedc692dc1f"
+      ],
+      "trust": 2,
+      "score": 100.08,
+      "vote": 0
+    },
+    {
+      "key": "104.17.166.58:443",
+      "groups": [
+        "gh/lancelotrar"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "Lancelot",
+      "sourceId": "lcr",
+      "sourceIds": [
+        "lcr"
       ],
       "trust": -10,
-      "score": 99.1,
+      "score": 100.05,
       "vote": 0
     },
     {
-      "key": "104.29.126.132:443",
+      "key": "104.17.223.75:443",
       "groups": [
         "tools12345.com"
       ],
-      "affinity": 1,
-      "type": "非CF段",
-      "source": "vvHan",
-      "sourceId": "han",
-      "sourceIds": [
-        "han"
-      ],
-      "trust": 18,
-      "score": 78.98,
-      "vote": 0
-    },
-    {
-      "key": "162.159.160.199:443",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 1,
+      "affinity": 0,
       "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "source": "CFYes",
+      "sourceId": "yes",
       "sourceIds": [
-        "han"
+        "yes"
       ],
-      "trust": 18,
-      "score": 69.47,
+      "trust": -10,
+      "score": 100,
       "vote": 0
     },
     {
@@ -2436,43 +2594,11 @@
         "ops"
       ],
       "trust": -10,
-      "score": 83.24,
+      "score": 98.18,
       "vote": 0
     },
     {
-      "key": "104.17.152.115:443",
-      "groups": [
-        "wetest.vip"
-      ],
-      "affinity": 1,
-      "type": "CF段",
-      "source": "WeTest",
-      "sourceId": "wet",
-      "sourceIds": [
-        "wet"
-      ],
-      "trust": -10,
-      "score": 82.48,
-      "vote": 0
-    },
-    {
-      "key": "104.17.36.10:443",
-      "groups": [
-        "gh/lancelotrar"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "Lancelot",
-      "sourceId": "lcr",
-      "sourceIds": [
-        "lcr"
-      ],
-      "trust": -10,
-      "score": 81.71,
-      "vote": 0
-    },
-    {
-      "key": "104.18.44.172:443",
+      "key": "172.64.158.2:443",
       "groups": [
         "tools12345.com"
       ],
@@ -2484,7 +2610,55 @@
         "zhi"
       ],
       "trust": 4,
-      "score": 72.81,
+      "score": 92.42,
+      "vote": 0
+    },
+    {
+      "key": "104.29.126.132:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 1,
+      "type": "非CF段",
+      "source": "vvHan",
+      "sourceId": "han",
+      "sourceIds": [
+        "han"
+      ],
+      "trust": 22,
+      "score": 68.99,
+      "vote": 0
+    },
+    {
+      "key": "162.159.160.169:443",
+      "groups": [
+        "1molchuan.top"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "CFHub",
+      "sourceId": "hub",
+      "sourceIds": [
+        "hub"
+      ],
+      "trust": 18,
+      "score": 63.6,
+      "vote": 0
+    },
+    {
+      "key": "104.25.0.4:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 58.81,
       "vote": 0
     },
     {
@@ -2500,56 +2674,56 @@
         "ny"
       ],
       "trust": 5,
-      "score": 67.03,
+      "score": 65.16,
       "vote": 0
     },
     {
-      "key": "172.64.157.193:443",
+      "key": "64.204.48.68:443",
+      "groups": [
+        "gh/nyoungo"
+      ],
+      "affinity": 0,
+      "type": "非CF段",
+      "source": "BestIp",
+      "sourceId": "ny",
+      "sourceIds": [
+        "ny"
+      ],
+      "trust": 5,
+      "score": 60.28,
+      "vote": 0
+    },
+    {
+      "key": "185.249.152.178:443",
       "groups": [
         "tools12345.com"
       ],
       "affinity": 0,
-      "type": "CF段",
-      "source": "ZhiXuan",
-      "sourceId": "zhi",
+      "type": "非CF段",
+      "source": "Web-2dd178",
+      "sourceId": "w2dd178f303c5",
       "sourceIds": [
-        "zhi"
+        "w2dd178f303c5"
       ],
-      "trust": 4,
-      "score": 67.73,
+      "trust": 2,
+      "score": 59.57,
       "vote": 0
     },
     {
-      "key": "104.17.161.41:443",
+      "key": "172.67.207.26:443",
       "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 54.84,
-      "vote": 0
-    },
-    {
-      "key": "162.159.236.194:443",
-      "groups": [
-        "tools12345.com"
+        "1molchuan.top"
       ],
       "affinity": 1,
       "type": "CF段",
-      "source": "CFYes",
-      "sourceId": "yes",
+      "source": "CFHub",
+      "sourceId": "hub",
       "sourceIds": [
-        "yes"
+        "hub"
       ],
-      "trust": -10,
-      "score": 39.3,
-      "vote": 0
+      "trust": 18,
+      "score": 113.62,
+      "vote": -1
     }
   ],
   "entries": [
@@ -2565,12 +2739,12 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 76.13,
+      "trust": 22,
+      "score": 114.29,
       "vote": 1
     },
     {
-      "key": "104.17.148.114:443",
+      "key": "104.17.156.117:443",
       "groups": [
         "tools12345.com"
       ],
@@ -2581,8 +2755,24 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 66.83,
+      "trust": 22,
+      "score": 119.25,
+      "vote": 1
+    },
+    {
+      "key": "104.17.139.208:443",
+      "groups": [
+        "tools12345.com"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "vvHan",
+      "sourceId": "han",
+      "sourceIds": [
+        "han"
+      ],
+      "trust": 22,
+      "score": 118.94,
       "vote": 1
     },
     {
@@ -2597,12 +2787,12 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 113.41,
-      "vote": 0
+      "trust": 22,
+      "score": 118.61,
+      "vote": 1
     },
     {
-      "key": "104.17.156.117:443",
+      "key": "104.17.148.114:443",
       "groups": [
         "tools12345.com"
       ],
@@ -2613,123 +2803,41 @@
       "sourceIds": [
         "han"
       ],
-      "trust": 18,
-      "score": 113.38,
-      "vote": 0
+      "trust": 22,
+      "score": 111.19,
+      "vote": 1
     },
     {
-      "key": "104.17.139.208:443",
+      "key": "172.67.66.56:443",
       "groups": [
-        "tools12345.com"
+        "1molchuan.top"
       ],
       "affinity": 1,
       "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "source": "CFHub",
+      "sourceId": "hub",
       "sourceIds": [
-        "han"
+        "hub"
       ],
       "trust": 18,
-      "score": 113.26,
-      "vote": 0
+      "score": 112.66,
+      "vote": 1
     },
     {
-      "key": "162.159.197.1:443",
+      "key": "162.159.141.246:443",
       "groups": [
-        "tools12345.com"
+        "1molchuan.top"
       ],
-      "affinity": 0,
+      "affinity": 1,
       "type": "CF段",
-      "source": "vvHan",
-      "sourceId": "han",
+      "source": "CFHub",
+      "sourceId": "hub",
       "sourceIds": [
-        "yes",
-        "han",
-        "w2dd178f303c5"
+        "hub"
       ],
       "trust": 18,
-      "score": 110.3,
-      "vote": 0
-    },
-    {
-      "key": "104.17.115.151:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 108.35,
-      "vote": 0
-    },
-    {
-      "key": "172.66.194.165:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 97.82,
-      "vote": 0
-    },
-    {
-      "key": "172.66.201.66:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 97.42,
-      "vote": 0
-    },
-    {
-      "key": "104.17.29.58:443",
-      "groups": [
-        "gh/qjt0409"
-      ],
-      "affinity": 0,
-      "type": "CF段",
-      "source": "CFcdn",
-      "sourceId": "rev",
-      "sourceIds": [
-        "rev"
-      ],
-      "trust": 12,
-      "score": 93.38,
-      "vote": 0
-    },
-    {
-      "key": "8.39.125.124:2083",
-      "groups": [
-        "tools12345.com"
-      ],
-      "affinity": 0,
-      "type": "非CF段",
-      "source": "Web-2dd178",
-      "sourceId": "w2dd178f303c5",
-      "sourceIds": [
-        "w2dd178f303c5"
-      ],
-      "trust": 2,
-      "score": 99.73,
-      "vote": 0
+      "score": 112.17,
+      "vote": 1
     },
     {
       "key": "104.17.144.78:443",
@@ -2744,10 +2852,74 @@
         "wet"
       ],
       "trust": -10,
-      "score": 99.1,
+      "score": 102.94,
+      "vote": 1
+    },
+    {
+      "key": "103.31.4.7:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 76.11,
+      "vote": 1
+    },
+    {
+      "key": "104.17.0.9:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 112.04,
+      "vote": 0
+    },
+    {
+      "key": "172.67.207.26:443",
+      "groups": [
+        "1molchuan.top"
+      ],
+      "affinity": 1,
+      "type": "CF段",
+      "source": "CFHub",
+      "sourceId": "hub",
+      "sourceIds": [
+        "hub"
+      ],
+      "trust": 18,
+      "score": 113.62,
+      "vote": -1
+    },
+    {
+      "key": "104.24.0.8:443",
+      "groups": [
+        "gh/gslege"
+      ],
+      "affinity": 0,
+      "type": "CF段",
+      "source": "GSlege",
+      "sourceId": "gle",
+      "sourceIds": [
+        "gle"
+      ],
+      "trust": 14,
+      "score": 106.08,
       "vote": 0
     }
   ],
   "previousCount": 12,
-  "feedbackApplied": 16
+  "feedbackApplied": 25
 }
