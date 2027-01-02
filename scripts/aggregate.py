@@ -324,30 +324,30 @@ PANEL_DENY = {"64.49.28.173:443", "129.146.46.164:443",
 # 用LOCAL_RANK_FACTOR折扣降位, 不删除(晚高峰可能恢复)。
 # 注意: Romaluo昨晚测速最快但主人反馈加载卡顿+CF真人验证频繁, 播放报告
 # 优先于测速, 若再卡应降其排名而非只看带宽。
-LOCAL_TOP = {  # ip:port -> (本地持续Mbps, 源)
-    "14.198.167.222:8443": (19.4, "Romaluo-混合池"),
-    "154.26.190.226:8443": (11.1, "天诚2-反代"),
-    "188.255.156.202:443": (9.5, "Cdngogo-反代"),
-    "68.64.178.42:443": (8.3, "GuardSkill-反代精选"),
-    "188.255.156.209:443": (8.9, "Cdngogo-反代"),
-    "154.7.181.45:443": (7.5, "sdfiuhwieuh-地区精选"),
-    "45.136.13.153:443": (10.0, "burylove-亚洲反代"),
-    "139.84.135.130:443": (5.7, "Bigshark-反代"),
-    "108.160.135.122:443": (4.6, "LZ-联通反代"),
-    "140.115.53.51:443": (4.0, "天诚-反代"),
-    "207.148.99.230:443": (3.8, "Wwuyi123-反代"),
-    "167.179.95.9:443": (3.1, "qjt0409-JP反代"),
+LOCAL_TOP = {  # ip:port -> (本地持续Mbps, 源, 实测日期) 日期用于衰减/过期
+    "14.198.167.222:8443": (19.4, "Romaluo-混合池", "2027-01-02"),
+    "154.26.190.226:8443": (11.1, "天诚2-反代", "2027-01-01"),
+    "188.255.156.202:443": (9.5, "Cdngogo-反代", "2027-01-02"),
+    "68.64.178.42:443": (8.3, "GuardSkill-反代精选", "2027-01-01"),
+    "188.255.156.209:443": (8.9, "Cdngogo-反代", "2027-01-02"),
+    "154.7.181.45:443": (7.5, "sdfiuhwieuh-地区精选", "2027-01-01"),
+    "45.136.13.153:443": (10.0, "burylove-亚洲反代", "2027-01-02"),
+    "139.84.135.130:443": (5.7, "Bigshark-反代", "2027-01-01"),
+    "108.160.135.122:443": (4.6, "LZ-联通反代", "2027-01-01"),
+    "140.115.53.51:443": (4.0, "天诚-反代", "2027-01-01"),
+    "207.148.99.230:443": (3.8, "Wwuyi123-反代", "2027-01-01"),
+    "167.179.95.9:443": (3.1, "qjt0409-JP反代", "2027-01-01"),
     # 本地快的官方CF IP也混排(主人: 不是反代也可以, 按本地带宽排不限类型)
-    "104.16.0.145:443": (10.6, "NiREvil-海外延迟"),
-    "104.19.116.111:443": (11.0, "CFYes-三网"),
-    "104.16.87.66:443": (9.8, "LancelotRar-扫描Top50"),
-    "104.17.117.15:443": (5.7, "IPDB-官方优选"),
-    "162.159.198.1:8443": (5.7, "BestCF-优选域名全量"),
-    "104.16.152.242:443": (5.7, "WeTest-三网"),
-    "104.17.108.183:443": (5.5, "IPDB-官方优选"),
-    "104.16.147.127:443": (5.4, "NiREvil-海外延迟"),
-    "104.17.100.170:443": (5.3, "WeTest-三网"),
-    "104.17.147.94:443": (5.1, "IPDB-官方优选"),
+    "104.16.0.145:443": (10.6, "NiREvil-海外延迟", "2027-01-02"),
+    "104.19.116.111:443": (11.0, "CFYes-三网", "2027-01-02"),
+    "104.16.87.66:443": (9.8, "LancelotRar-扫描Top50", "2027-01-02"),
+    "104.17.117.15:443": (5.7, "IPDB-官方优选", "2027-01-01"),
+    "162.159.198.1:8443": (5.7, "BestCF-优选域名全量", "2027-01-01"),
+    "104.16.152.242:443": (5.7, "WeTest-三网", "2027-01-01"),
+    "104.17.108.183:443": (5.5, "IPDB-官方优选", "2027-01-01"),
+    "104.16.147.127:443": (5.4, "NiREvil-海外延迟", "2027-01-01"),
+    "104.17.100.170:443": (5.3, "WeTest-三网", "2027-01-01"),
+    "104.17.147.94:443": (5.1, "IPDB-官方优选", "2027-01-01"),
 }
 LOCAL_RANK_FACTOR = {  # 昨晚快/流畅但今早不可用: 降位保留, 待晚高峰复测
     "154.26.190.226:8443": 0.45,   # 天诚2 晚11.1且播放流畅, 早不可用
@@ -367,8 +367,43 @@ LOCAL_SRC_W = {  # 本地快源加权 / 慢源降权(美国类本地普遍1-2Mbp
 }
 LOCAL_SRC_DISABLE = {"CB-X2-Jun-反代", "RX-SG反代", "FarelRA-实测池",
                      "PAzzxb-家宽反代", "qjt0409-HK反代"}  # 本地全灭
+# ---- 本地画像衰减(主人2027-01-02: 不要死板认为某个源一直好) ----
+# 本地数据只是先验, 不是永久钉死: 置顶加成半衰期3天、10天过期(不再注入,
+# 回到runner实测排名竞争); 源权重半衰期7天向1.0回归; runner本轮实测弱
+# (<34mb/s)的本地条目加成再折半, runner强实测的新条目可推翻旧置顶。
+# 新本地数据进来时更新数值+日期即可刷新先验。
+LOCAL_PROFILE_DATE = "2027-01-02"
+LOCAL_PIN_HALF_LIFE_D = 3.0
+LOCAL_PIN_EXPIRE_D = 10.0
+LOCAL_SRC_HALF_LIFE_D = 7.0
+def _age_days(date_str):
+    try:
+        d = datetime.strptime(date_str, "%Y-%m-%d").date()
+    except Exception:
+        return 999.0
+    return max(0.0, (datetime.now(timezone.utc).date() - d).days)
+def local_decay(measured_date):
+    age = _age_days(measured_date)
+    if age > LOCAL_PIN_EXPIRE_D:
+        return 0.0
+    return 0.5 ** (age / LOCAL_PIN_HALF_LIFE_D)
+def local_boost(k, runner_speed=None, injected=False):
+    mbps, _src, measured = LOCAL_TOP[k]
+    decay = local_decay(measured)
+    if decay <= 0:
+        return 0.0
+    boost = (1500.0 + mbps * 120.0) * decay * LOCAL_RANK_FACTOR.get(k, 1.0)
+    if injected:
+        boost *= 0.85  # 本轮runner没测到, 不确定性折扣
+    elif runner_speed is not None and runner_speed < 34:
+        boost *= 0.5   # runner实测弱, 新证据推翻一部分先验
+    return boost
 def local_src_w(source):
-    return LOCAL_SRC_W.get(source, 1.0)
+    w = LOCAL_SRC_W.get(source, 1.0)
+    if w == 1.0:
+        return 1.0
+    decay = 0.5 ** (_age_days(LOCAL_PROFILE_DATE) / LOCAL_SRC_HALF_LIFE_D)
+    return 1.0 + (w - 1.0) * decay
 
 def panel_score(r):
     # 排名第一权重=实测持续带宽+稳定性(多轮历史/粘性/广东探针耗时),
@@ -683,7 +718,7 @@ def build_panel(proxy_cands, stable_picked):
             continue
         if r["source"] in LOCAL_SRC_DISABLE:
             continue
-        if (r.get("probe_speed") or 0) < 34 and k not in LOCAL_TOP:
+        if (r.get("probe_speed") or 0) < 34 and not (k in LOCAL_TOP and local_decay(LOCAL_TOP[k][2]) > 0):
             continue
         streak, speeds = streak_stats(rounds, k)
         r = dict(r, streak=streak,
@@ -694,18 +729,21 @@ def build_panel(proxy_cands, stable_picked):
             hist_factor *= 1.3
         sticky = sticky_bonus(prev_pos.get(k)) if prev_pos.get(k, 99) < 10 else 1.0
         r["panel_rank"] = panel_score(r) * hist_factor * sticky
-        if k in LOCAL_TOP:  # 本地实测前列置顶, 按本地Mbps排序
-            r["local_mbps"] = LOCAL_TOP[k][0]
-            r["panel_rank"] = 100000 + LOCAL_TOP[k][0] * LOCAL_RANK_FACTOR.get(k, 1.0) * 1000
+        if k in LOCAL_TOP:  # 本地先验加成(衰减中), 与runner实测分相加竞争
+            boost = local_boost(k, runner_speed=r.get("probe_speed") or 0)
+            if boost > 0:
+                r["local_mbps"] = LOCAL_TOP[k][0]
+                r["panel_rank"] += boost
         pool.append(r)
-    # 本地前列本轮未被runner测到/源未收录也置顶(本地实测比runner可信)
+    # 本地前列本轮未被runner测到也注入(未过期才注入, 过期自动消失不钉死)
     in_pool = {f'{r["host"]}:{r["port"]}' for r in pool}
-    for k, (mbps, src) in LOCAL_TOP.items():
-        if k not in in_pool and k not in PANEL_DENY:
+    for k, (mbps, src, _measured) in LOCAL_TOP.items():
+        boost = local_boost(k, injected=True)
+        if boost > 0 and k not in in_pool and k not in PANEL_DENY:
             host, _, port = k.rpartition(":")
             pool.append({"host": host, "port": port, "source": src,
                          "probe_speed": mbps, "local_mbps": mbps,
-                         "streak": 0, "panel_rank": 100000 + mbps * LOCAL_RANK_FACTOR.get(k, 1.0) * 1000})
+                         "streak": 0, "panel_rank": boost})
     pool.sort(key=lambda x: -x["panel_rank"])
     picked, seen, per_source, per_24 = [], set(), {}, {}
     trial_picked = [0]
