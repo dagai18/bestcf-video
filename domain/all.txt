@@ -1,14 +1,1 @@
-www.shopify.com:443#优选域名-官方-VPS789监测+域名全量+官方种子+精选迷你
-store.ubi.com:443#优选域名-官方-VPS789监测+域名全量+官方种子+精选迷你
-jobsdb.com:443#优选域名-监测-VPS789监测+亚洲域名+域名全量
-staticdelivery.nexusmods.com:443#优选域名-官方-VPS789监测+官方种子
-saas.sin.fan:443#优选域名-维护-域名全量+精选迷你+维护种子
-cf.090227.xyz:443#优选域名-维护-域名全量+精选迷你+维护种子
-yg1.ygkkk.dpdns.org:443#优选域名-精选-YGKKK维护+域名全量+精选迷你
-kickstarter.com:443#优选域名-监测-VPS789监测
-serviceshub.samsclub.com:443#优选域名-精选-域名全量+精选迷你
-www.bis.gov:443#优选域名-监测-VPS789监测
-ikankeji.com:443#优选域名-监测-VPS789监测
-www.allianz.com:443#优选域名-精选-域名全量+精选迷你
-cf.468123.xyz:443#优选域名-监测-VPS789监测
-cfplus.255520.xyz:443#优选域名-监测-VPS789监测
+172.67.69.209:443#CFv4-模板A-本机双测-172.67.69.209

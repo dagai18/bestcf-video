@@ -1,45 +1,33 @@
 {
- "version": 1,
- "ema": {
-  "www.shopify.com": 82.0,
-  "cu.877774.xyz": 56.75,
-  "store.ubi.com": 74.91,
-  "staticdelivery.nexusmods.com": 49.79,
-  "jobsdb.com": 48.61,
-  "saas.sin.fan": 47.49,
-  "cloudflare.182682.xyz": 41.21,
-  "cf.090227.xyz": 43.71,
-  "yg1.ygkkk.dpdns.org": 40.55,
-  "www.asda.com": 30.68,
-  "www.mfyx.cn": 30.0,
-  "kickstarter.com": 33.5,
-  "serviceshub.samsclub.com": 33.44,
-  "www.bis.gov": 33.13,
-  "ikankeji.com": 31.97,
-  "www.allianz.com": 31.79,
-  "cf.468123.xyz": 31.6,
-  "cfplus.255520.xyz": 31.23
- },
- "rounds": {
-  "www.shopify.com": 6,
-  "cu.877774.xyz": 1,
-  "store.ubi.com": 6,
-  "staticdelivery.nexusmods.com": 6,
-  "jobsdb.com": 6,
-  "saas.sin.fan": 6,
-  "cloudflare.182682.xyz": 1,
-  "cf.090227.xyz": 6,
-  "yg1.ygkkk.dpdns.org": 6,
-  "www.asda.com": 1,
-  "www.mfyx.cn": 1,
-  "kickstarter.com": 6,
-  "serviceshub.samsclub.com": 6,
-  "www.bis.gov": 6,
-  "ikankeji.com": 5,
-  "www.allianz.com": 5,
-  "cf.468123.xyz": 5,
-  "cfplus.255520.xyz": 5
- },
- "last_top": "www.shopify.com",
- "updated": "2027-01-02 03:07 UTC"
+  "challenger": "",
+  "cloud_order": [],
+  "cloud_records": {},
+  "failed": {
+    "104.16.222.187": 1798862355,
+    "104.17.151.51": 1798862355,
+    "104.18.91.62": 1798862355,
+    "172.64.145.202": 1798862355,
+    "172.66.44.110": 1798862355,
+    "172.66.47.146": 1798862355,
+    "172.67.70.92": 1798862355
+  },
+  "local_failed_at": 0,
+  "mode": "local",
+  "order": [
+    "172.67.69.209"
+  ],
+  "profile": "fcc0fca8083d",
+  "published": "172.67.69.209:443#CFv4-模板A-本机双测-172.67.69.209\n",
+  "published_at": 1798862373,
+  "records": {
+    "172.67.69.209": {
+      "at": 1798862355,
+      "ema": 48.85,
+      "n": 1,
+      "src": "template"
+    }
+  },
+  "seen": 1798862355,
+  "started": true,
+  "version": 2
 }
