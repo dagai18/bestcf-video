@@ -1,29 +1,65 @@
 name: update-bestcf-video
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
+    inputs:
+      report:
+        description: 'Windows observation JSON. Leave empty to refresh sources.'
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: write
+concurrency:
+  group: bestcf-video-main
+  queue: max
 jobs:
   aggregate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: "3.12"
-      - name: Aggregate public speed-tested sources
-        run: python scripts/aggregate.py
-      - name: Commit if changed
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test publication and local-probe logic offline
+        run: |
+          python scripts/aggregate.py --self-test
+          node scripts/test_worker.mjs
+      - name: Refresh, consume local report and verify all nine paths
+        env:
+          LOCAL_REPORT: ${{ inputs.report }}
+        run: |
+          python scripts/aggregate.py | tee "$RUNNER_TEMP/bestcf-summary"
+          cat "$RUNNER_TEMP/bestcf-summary" >> "$GITHUB_STEP_SUMMARY"
+          python scripts/aggregate.py --verify
+        shell: bash
+      - name: Commit changed data only
+        id: publish
+        shell: bash
         run: |
           git config user.name "bestcf-video-bot"
           git config user.email "actions@users.noreply.github.com"
+          mkdir -p ip domain
           git add ip domain
-          git diff --cached --quiet || git commit -m "chore: refresh preferred IPs $(date -u +%F' '%H:%M) UTC"
-          git push
-      - name: Purge jsDelivr CDN cache
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          if ! git diff --cached --quiet -- ip/fresh.txt; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          git commit -m "chore: refresh video candidates and validated entries"
+          git push origin HEAD:main
+      - name: Invalidate jsDelivr lists after a changed publication
+        if: steps.publish.outputs.changed == 'true'
+        shell: bash
         run: |
-            for f in ip/proxy.txt ip/cf.txt ip/video.txt ip/all.txt ip/unicom.txt domain/all.txt; do
-            curl -s "https://purge.jsdelivr.net/gh/dagai18/bestcf-video@main/$f" > /dev/null || true
-            done
+          for f in ip/{fresh,panel,video,cf,proxy,all,unicom,proxy-stable}.txt domain/all.txt; do
+            curl --fail --silent --show-error --max-time 8 --output /dev/null \
+              "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@main/$f" || echo "::warning::CDN purge failed for $f"
+          done
