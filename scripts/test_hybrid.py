@@ -80,6 +80,44 @@ class TestHybrid(unittest.TestCase):
         self.assertIn("-本机双测-", self.text())
         self.assertNotIn("-云端-", self.text())
 
+
+    def feed_many(self, ts=NOW):
+        """Seed pool big enough to fill backups: hub carries 12 extra IPs."""
+        base = feed_at(ts)
+        extra = ["104.17.3.1", "104.18.4.1", "172.65.5.1", "172.66.6.1",
+                 "162.158.7.1", "141.101.66.1", "198.41.130.1", "103.21.244.1",
+                 "103.22.200.1", "104.24.10.1", "172.68.11.1", "162.159.12.1"]
+        hub = json.dumps({"updated_at": ts, "pools": [{"isp": "unicom", "family": 4,
+                          "published": True,
+                          "ips": [{"ip": ip} for ip in [C, D] + extra]}]})
+        return lambda url: hub if url == a.CFG["hub"]["url"] else base(url)
+
+    def test_local_one_filled_with_cloud_backup(self):
+        h = self.runat(msg([row(A)]), get=self.feed_many())
+        lines = self.text().strip().splitlines()
+        self.assertEqual(h["mode"], "local")
+        self.assertEqual(len(lines), 8)
+        self.assertIn("-本机双测-", lines[0])
+        self.assertTrue(all("-云端备份-" in line for line in lines[1:]))
+        self.assertEqual(sum(line.startswith(A + ":443") for line in lines), 1)
+        self.assertEqual(len({(self.root / n).read_bytes() for n in a.FILES}), 1)
+
+    def test_local_four_still_filled_to_eight(self):
+        h = self.runat(msg([row(A), row(B), row(C, "hub"), row(D, "hub")]),
+                       get=self.feed_many())
+        lines = self.text().strip().splitlines()
+        self.assertEqual(len(h["order"]), 4)
+        self.assertEqual(len(lines), 8)
+        self.assertTrue(all("-本机双测-" in line for line in lines[:4]))
+        self.assertTrue(all("-云端备份-" in line for line in lines[4:]))
+
+    def test_backup_excludes_local_failed(self):
+        failed_ip = "104.17.3.1"  # in the hub pool, failed locally this round
+        self.runat(msg([row(A), row(failed_ip, "hub", passes=0)]),
+                   get=self.feed_many())
+        self.assertNotIn(failed_ip + ":443", self.text())
+        self.assertIn("-云端备份-", self.text())
+
     def test_local_expired_falls_back_to_cloud(self):
         self.runat(msg([row(A)]))
         later = NOW + a.TTL + 3600

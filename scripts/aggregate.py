@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Hybrid publisher.
 
-Local Windows probe results (fresh, <=12h) rank first.  Without a fresh
-local pass, a cloud list is published from dated Unicom candidate pools
+Local Windows probe results (fresh, <=12h) rank first (max 4), followed
+by cloud-checked backup entries (remark 云端备份) filling the list to
+max 8, so a single local winner dying never leaves the user with no
+alternative.  Without a fresh local pass, a cloud list is published
+from dated Unicom candidate pools
 after a TLS + /cdn-cgi/trace liveness gate on the runner.  The cloud list
 never ranks by runner latency/speed and never replaces a known local
 failure batch.  A previously published list is never cleared: if every
@@ -420,9 +423,20 @@ def cloud_check(ip, timeout=4):
     return False
 
 
-def cloud_rank(h, state, items, now, nets, check=cloud_check):
-    """Score by tier/consensus/freshness/stickiness; gate by cloud_check."""
+def cloud_rank(h, state, items, now, nets, check=cloud_check, limit=None,
+               exclude=(), reserve_prefixes=()):
+    """Score by tier/consensus/freshness/stickiness; gate by cloud_check.
+
+    limit caps how many entries to pick (backup fill behind local entries
+    passes the remaining slots).  exclude drops IPs already published as
+    local entries; reserve_prefixes holds their /24s so backups stay
+    diverse from the local entries too.  Locally failed IPs (12h) are
+    always excluded.
+    """
+    if limit is None:
+        limit = P.get("cloud_max_nodes", 8)
     failed = {ip for ip, at in h.get("failed", {}).items() if now - at <= TTL}
+    failed |= set(exclude)
     prev = h.get("cloud_order", [])
     records = h.get("cloud_records", {})
 
@@ -448,7 +462,7 @@ def cloud_rank(h, state, items, now, nets, check=cloud_check):
     with ThreadPoolExecutor(10) as ex:
         # Check in score order, in batches, until enough pass or budget ends.
         idx = 0
-        while idx < len(candidates) and checked < 40 and len(passed) < P.get("cloud_max_nodes", 8) + 4:
+        while idx < len(candidates) and checked < 40 and len(passed) < limit + 4:
             batch = candidates[idx:idx + 10]
             idx += len(batch)
             for item, ok in zip(batch, ex.map(check, [i["ip"] for i in batch])):
@@ -460,8 +474,10 @@ def cloud_rank(h, state, items, now, nets, check=cloud_check):
                 if ok:
                     passed.append(item)
     result, trial = [], 0
-    while passed and len(result) < P.get("cloud_max_nodes", 8):
+    taken24 = set(reserve_prefixes)
+    while passed and len(result) < limit:
         rest = [i for i in passed if i not in result
+                and i["ip"].rsplit(".", 1)[0] not in taken24
                 and all(i["ip"].rsplit(".", 1)[0] != x["ip"].rsplit(".", 1)[0] for x in result)
                 and not (i["tier"] == "trial" and trial >= P.get("trial_cloud_cap", 2))]
         if not rest:
@@ -489,8 +505,8 @@ def label_of(state, src):
     return re.sub(r"[^\w\u4e00-\u9fff-]", "", rec.get("label", src))[:40] or src
 
 
-def render_cloud(state, items):
-    return "".join(f"{i['ip']}:443#CFv4-{label_of(state, i['src'])}-云端-{i['ip']}\n" for i in items)
+def render_cloud(state, items, tag="云端"):
+    return "".join(f"{i['ip']}:443#CFv4-{label_of(state, i['src'])}-{tag}-{i['ip']}\n" for i in items)
 
 
 # ------------------------------------------------------------------ local
@@ -707,7 +723,29 @@ def run(root, now, report=None, dry=False, get=fetch, scheduled=False,
     mode = ""
     if local_fresh:
         mode = "local"
-        h["published"] = render(h, state)
+        # Local winners first, then cloud-checked backups fill to the
+        # cloud cap.  A lone local entry died within the hour on
+        # 2027-01-02 while the PC was off; never publish it alone again.
+        # The 12h local validity stays: with backups behind it, shortening
+        # it would only discard the best evidence sooner and hand the top
+        # slot to an unverified cloud entry.
+        slots = P.get("cloud_max_nodes", 8) - len(local_order)
+        backup = []
+        if slots > 0:
+            backup = cloud_rank(h, state, items, now, nets, check, limit=slots,
+                                exclude=set(local_order),
+                                reserve_prefixes={ip.rsplit(".", 1)[0] for ip in local_order})
+            if backup:
+                h["cloud_order"] = [i["ip"] for i in backup]
+                for i in backup:
+                    rec = h["cloud_records"].setdefault(i["ip"], {"n": 0})
+                    rec["n"] = min(rec.get("n", 0) + 1, 12)
+                    rec["at"] = now
+                    rec["src"] = i["src"]
+            else:
+                print("::warning::no cloud backup passed; local entries only this round")
+        print(f"local={len(local_order)} cloud_backup={len(backup)}")
+        h["published"] = render(h, state) + render_cloud(state, backup, tag="云端备份")
         h["published_at"] = now
     elif h.get("local_failed_at") and now - h["local_failed_at"] <= TTL:
         mode = "local-all-fail-retain"
