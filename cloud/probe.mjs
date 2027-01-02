@@ -1,58 +1,64 @@
-import { POLICY as P, BENCH } from './config.mjs';
+import { POLICY as P, BENCH_HOST, BENCH_PATH } from './config.mjs';
 import { endpoint, check, request, cause, pool, sleep } from './net.mjs';
 
-export const TRACE = 'www.cloudflare.com';
-export function traceOK(r) {
-  const text=r.body.toString('utf8');
-  check(r.headers['cf-ray'] && /^text\/plain\b/i.test(r.headers['content-type']) &&
-    /^h=www\.cloudflare\.com\r?$/m.test(text) &&
-    /^colo=[A-Z]{3}\r?$/m.test(text) && /^tls=TLSv1\.[23]\r?$/m.test(text),'trace');
-  // Trace also contains the runner address. Never log or retain the raw response.
-}
+// One sustained-download sample through the candidate entry. The candidate
+// must forward TLS for a Cloudflare-hosted public domain (valid cert for the
+// SNI, cf-ray present) and deliver the whole bench file. This proves it
+// forwards into Cloudflare; it cannot prove the user's Worker or his
+// Guangdong Unicom route, which only his playback can judge.
 export function segment(r) {
-  check(r.headers['cf-ray'] && /^application\/octet-stream\b/i.test(r.headers['content-type']) &&
-    !r.headers['cf-mitigated'] && !/^\s*<(?:!doctype|html|script)/i.test(r.body.toString('ascii',0,80)),'content');
-  check(r.body.length===P.bytes,'length');
-  check(r.first>=0 && r.first<=P.startMs,'first');
-  check(r.gap>=0 && r.gap<=P.gapMs,'gap');
-  check(r.total>0 && r.total>=r.first && r.total<=P.totalMs,'duration');
-  check(P.bytes*8/(1000*Math.ceil(r.total))>=P.minMbps,'sustain');
-  return [Math.ceil(r.first), Math.ceil(r.gap), Math.ceil(r.total)];
+  check(r.headers['cf-ray'] && /javascript/i.test(r.headers['content-type'] ?? '') &&
+    !r.headers['cf-mitigated'] && !/^\s*<(?:!doctype|html|script)/i.test(r.body.toString('ascii', 0, 80)), 'content');
+  check(r.body.length >= P.minBytes && r.body.length <= P.maxBytes, 'length');
+  check(r.first >= 0 && r.first <= P.firstMs, 'first');
+  check(r.gap >= 0 && r.gap <= P.gapMs, 'gap');
+  check(r.total > 0 && r.total >= r.first && r.total <= P.totalMs, 'duration');
+  return [Math.ceil(r.first), Math.ceil(r.gap), Math.ceil(r.total), r.body.length];
 }
-
-// Higher is better. Performance above a modest ceiling doesn't win extra points.
+const mbps = s => s[3] * 8 / (1000 * s[2]);
+// Higher is better. Low-percentile (worst-sample) sustained rate dominates,
+// then median rate, then stall gap and first byte. Latency alone never wins:
+// the user's complaint was slow opening despite low measured delay.
 export function metrics(samples) {
-  check(samples.length===P.waves*P.perWave,'incomplete');
-  const times=samples.map(s=>s[2]).sort((a,b)=>a-b);
-  const worst=times.at(-1), mid=(times[2]+times[3])/2;
-  const gap=Math.max(...samples.map(s=>s[1])), first=Math.max(...samples.map(s=>s[0]));
-  const tail=Math.min(1,300/worst);
-  const even=Math.min(1,Math.max(150,mid)/worst);
-  const score=+(100*(0.48*tail+0.25*even+0.17*(1-gap/P.gapMs)+
-    0.10*(1-first/P.startMs))).toFixed(2);
-  return {ok:true, score, worstMs:worst, gapMs:gap, firstMs:first, samples};
+  check(samples.length === P.waves * P.perWave, 'incomplete');
+  const rates = samples.map(mbps).sort((a, b) => a - b);
+  const worstRate = rates[0], medianRate = (rates[2] + rates[3]) / 2;
+  check(medianRate >= P.medianMbps, 'sustain');
+  check(worstRate >= P.worstMbps, 'sustain-worst');
+  const gap = Math.max(...samples.map(s => s[1]));
+  const first = Math.max(...samples.map(s => s[0]));
+  const cap = x => Math.min(1, x / 8); // above ~8 Mbps runner-side, no extra credit
+  const score = +(100 * (0.45 * cap(worstRate) + 0.30 * cap(medianRate) +
+    0.15 * (1 - gap / P.gapMs) + 0.10 * (1 - first / P.firstMs))).toFixed(2);
+  return {
+    ok: true, score,
+    worstMbps: +worstRate.toFixed(2), medianMbps: +medianRate.toFixed(2),
+    gapMs: gap, firstMs: first, samples
+  };
 }
-export async function probe(keys, {send=request,wait=sleep}={}) {
-  const records=keys.map(key=>({key,samples:[]}));
-  for(let wave=0;wave<P.waves;wave++) {
-    const live=records.filter(x=>!x.reason);
+export async function probe(keys, { send = request, wait = sleep } = {}) {
+  const records = keys.map(key => ({ key, samples: [] }));
+  for (let wave = 0; wave < P.waves; wave++) {
+    const live = records.filter(x => !x.reason);
     if (!live.length) break;
-    if(wave) await wait(P.separate);
-    await pool(live,P.parallel,async rec=>{
-      let phase='trace';
+    if (wave) await wait(P.separate);
+    await pool(live, P.parallel, async rec => {
       try {
-        const target=endpoint(rec.key);
-        check(target,'target');
-        traceOK(await send({...target,host:TRACE,path:'/cdn-cgi/trace',limit:4096,timeout:4000}));
-        phase='down';
-        for(let i=0;i<P.perWave;i++) {
-          if(i) await wait(P.pause);
-          rec.samples.push(segment(await send({...target,host:BENCH,
-            path:'/__down?bytes='+P.bytes,limit:P.bytes,timeout:P.totalMs})));
+        const target = endpoint(rec.key);
+        check(target, 'target');
+        for (let i = 0; i < P.perWave; i++) {
+          if (i) await wait(P.pause);
+          rec.samples.push(segment(await send({
+            ...target, host: BENCH_HOST, path: BENCH_PATH,
+            limit: P.maxBytes, timeout: P.totalMs + 2000
+          })));
         }
-      } catch(e) {rec.reason=phase+'-'+cause(e);}
+      } catch (e) { rec.reason = 'down-' + cause(e); }
     });
   }
-  return Object.fromEntries(records.map(r=>[r.key,r.reason?
-    {ok:false,reason:r.reason,completed:r.samples.length}:metrics(r.samples)]));
+  return Object.fromEntries(records.map(r => {
+    if (r.reason) return [r.key, { ok: false, reason: r.reason, completed: r.samples.length }];
+    try { return [r.key, metrics(r.samples)]; }
+    catch (e) { return [r.key, { ok: false, reason: 'down-' + cause(e), completed: r.samples.length }]; }
+  }));
 }

@@ -1,30 +1,49 @@
+// Asia-optimized CDN reverse-proxy preferred IPs only.
+// Rebuilt from scratch 2027-01-02 at the user's request: no legacy sources,
+// weights, feedback or CF-range entries are carried over. Candidates must be
+// non-Cloudflare-range addresses from public reverse-proxy lists labelled
+// (or curated) for Asia, and must prove in cloud validation that they forward
+// TLS for a Cloudflare-hosted public domain with sustained download.
 export const H = 3600_000, DAY = 24 * H;
 export const REPO = 'dagai18/bestcf-video';
+// Same publication paths as before so existing links keep working.
 export const PATHS = [
   'ip/fresh.txt', 'ip/panel.txt', 'ip/video.txt', 'ip/cf.txt', 'ip/proxy.txt',
   'ip/all.txt', 'ip/unicom.txt', 'ip/proxy-stable.txt', 'domain/all.txt'
 ];
 export const STATE = 'ip/cloud-state.json';
 export const AUDIT = 'ip/cloud-audit.json';
-// Maintainer-written playback feedback (good/slow/avoid with expiry). The bot
-// only reads it; see fileFeedback in engine.mjs. Never put secrets here.
 export const FEEDBACK = 'ip/feedback.json';
-export const BENCH = 'speed.cloudflare.com';
+// Validation target: a large immutable file on a Cloudflare-hosted public
+// domain. A genuine reverse-proxy entry forwards any Cloudflare SNI, so it
+// must present a valid cert for this host and deliver the file repeatedly.
+// speed.cloudflare.com is avoided: it rate-limits / 403s under repeated use.
+export const BENCH_HOST = 'cdnjs.cloudflare.com';
+export const BENCH_PATH = '/ajax/libs/three.js/r128/three.min.js';
 export const POLICY = Object.freeze({
-  // Publish up to 12 qualified entries (never pad with failures) and probe 48
-  // candidates per round at 12-way parallelism. Even if every candidate hits
-  // the trace/download timeouts this is only a few minutes, far under the
-  // 16m job cap; the wider net matters because cloud scores predict the
-  // user's Guangdong Unicom line only weakly.
-  limit: 12, probeCount: 48, parallel: 12, offRangeQuota: 12, reverseQuota: 3, bytes: 262144, perWave: 3, waves: 2,
-  pause: 1500, separate: 25000, startMs: 900, gapMs: 650, totalMs: 3600,
-  minMbps: 2, margin: 1.18, wins: 3, discoverEvery: 6 * H,
-  maxAdded: 6, maxDynamic: 20, maxDynamicFetch: 8,
+  limit: 12,            // publish up to 12 qualified entries, never pad
+  minPublish: 4,        // fewer qualified than this: keep the old list
+  probeCount: 64,       // candidates validated per round
+  parallel: 12,
+  perWave: 3, waves: 2, // 6 sustained downloads per candidate
+  pause: 1200, separate: 20000,
+  minBytes: 400_000,    // bench file must arrive substantially whole
+  maxBytes: 900_000,
+  firstMs: 2500,        // worst first-byte across samples
+  gapMs: 1200,          // worst inter-chunk gap (stall detector)
+  totalMs: 4000,        // worst single-download duration
+  medianMbps: 1.2,      // median sustained rate floor (runner vantage)
+  worstMbps: 0.6,       // low-percentile sustained rate floor
+  margin: 1.15, wins: 3, // sticky leader hysteresis
+  discoverEvery: 6 * H, maxAdded: 6, maxDynamic: 20, maxDynamicFetch: 8,
   minRows: 2, overlap: 0.8, strikeLimit: 3, cool: 12 * H, lifetime: 14 * DAY,
-  trialInterval: H / 3, recent: 4 * H, duplicate: H / 3
+  trialInterval: H / 3, recent: 6 * H, duplicate: H / 3,
+  probeCap: 8, publishCap: 4
 });
-// Classification only. Never enumerate ranges or assume a non-CF address is a proxy.
+// Standard Cloudflare TLS ports only.
 export const PORTS = [443, 2053, 2083, 2087, 2096, 8443, 9443, 10443];
+// Cloudflare official ranges: addresses inside are CF entries, not reverse
+// proxies, and are excluded from this system entirely.
 export const BLOCKS = [
   '173.245.48.0/20','103.21.244.0/22','103.22.200.0/22','103.31.4.0/22',
   '141.101.64.0/18','108.162.192.0/18','190.93.240.0/20','188.114.96.0/20',
@@ -32,54 +51,63 @@ export const BLOCKS = [
   '104.24.0.0/14','172.64.0.0/13','131.0.72.0/22'
 ];
 export const ghURL = (repo, path) => 'https://raw.githubusercontent.com/' + repo + '/HEAD/' + path;
-const github = (id, label, repo, path) =>
-  ({ id, label, kind: 'git', repo, path, url: ghURL(repo, path), hours: 12 });
-export const SEEDS = [
-  {id:'wet', label:'WeTest', kind:'wet', hours:4, url:'https://www.wetest.vip/page/cloudflare/address_v4.html'},
-  {id:'hub', label:'CFHub', kind:'hub', hours:2, url:'https://cfhub.1molchuan.top/api/v1/pools'},
-  {id:'yes', label:'CFYes', kind:'feed', hours:6, url:'https://bestcf.tools12345.com/cfyes/ipv4.txt'},
-  {id:'han', label:'vvHan', kind:'feed', hours:6, url:'https://bestcf.tools12345.com/vvhan/ipv4.txt'},
-  {id:'zhi', label:'ZhiXuan', kind:'feed', hours:6, url:'https://bestcf.tools12345.com/zhixuanwang/ipv4-onlyip.txt'},
-  github('jon', 'Joname', 'joname1/BestCFip', 'ipv4.txt'),
-  github('lcr', 'Lancelot', 'LancelotRar/best-cf-ips', 'best-cf-ip-scanned-top100.txt'),
-  github('ops', 'LuckyOps', 'luckyops/cf-pool', 'add.txt'),
-  {...github('gle', 'GSlege', 'gslege/CloudflareIP', 'All.txt'), hours:48},
-  github('pool', 'CFPool', 'a57875847/cf-ip', 'cfpool.txt'),
-  {...github('rev', 'CFcdn', 'qjt0409/CFcdn', 'by-region/HK.txt'), hint:'反代', hours:24},
-  {...github('mix', 'Joviji', 'joviji1/cf-ip', 'ip.txt'), hint:'混合'},
-  {...github('ny', 'BestIp', 'nyoungo/bestIp', 'best_ips.txt'), hint:'混合'}
-];
+const git = (id, label, repo, path, region, hours = 96) =>
+  ({ id, label, kind: 'git', repo, path, url: ghURL(repo, path), region, hours });
+const feed = (id, label, url, region, hours = 48) =>
+  ({ id, label, kind: 'feed', url, region, hours });
 
-// Empirical source trust from Samuel's real v2rayN results on Guangdong
-// Unicom (2027-01-02): CFHub/vvHan/GSlege entries were usable, while the
-// cloud-selected WeTest/CFYes/LuckyOps/Lancelot entries were almost all
-// unreachable (-1) despite top cloud scores. weight shifts candidate
-// priority and ranking; probeCap/publishCap bound how many slots a source
-// may take. Demoted sources keep a one-entry trial slot, not a ban: their
-// pools may recover, and locally validated entries from them worked before.
-// CFcdn (rev) is the reverse-proxy pool: it keeps reserved probe slots for
-// true off-range candidates, but its CF-range entries were all unreachable
-// locally on 2027-01-02, so engine.mjs demotes rev+CF段 to trial status.
-// vvHan/104.17 entries were the most usable, hence the higher weight, but
-// publish caps keep any single source from owning the whole list.
-export const SOURCE_TRUST = Object.freeze({
-  hub:{weight:18,probeCap:10,publishCap:5},
-  han:{weight:22,probeCap:10,publishCap:5},
-  gle:{weight:14,probeCap:8,publishCap:4},
-  rev:{weight:4,probeCap:12,publishCap:3},
-  mix:{weight:5,probeCap:4,publishCap:3},
-  ny:{weight:5,probeCap:4,publishCap:3},
-  zhi:{weight:4,probeCap:3,publishCap:2},
-  jon:{weight:3,probeCap:2,publishCap:2},
-  pool:{weight:3,probeCap:2,publishCap:2},
-  wet:{weight:-10,probeCap:1,publishCap:1},
-  yes:{weight:-10,probeCap:1,publishCap:1},
-  lcr:{weight:-10,probeCap:1,publishCap:1},
-  ops:{weight:-10,probeCap:1,publishCap:1}
-});
-export const DEFAULT_TRUST = Object.freeze({weight:2,probeCap:2,publishCap:2});
-// Weak subnet prior from the same measurements (usable entries clustered in
-// 104.17/172.67/162.159). Deliberately small: a tie-breaker, not a filter.
-export const SUBNET_PRIOR = Object.freeze({
-  '104.17':6,'172.67':1.5,'162.159':1,'103.31':2
-});
+// Seed pool: public Asia reverse-proxy lists. `region` is the source-level
+// label; per-line region tags override it, and lines explicitly labelled
+// outside Asia are dropped. Mixed lists (region null) only contribute lines
+// with an explicit Asia tag. Generic curated Asia/Unicom lists use 'AS'.
+export const SEEDS = [
+  feed('tc-hk', '天诚HK', 'https://bestcf.pages.dev/tiancheng/hk.txt', 'HK'),
+  feed('tc-jp', '天诚JP', 'https://bestcf.pages.dev/tiancheng/jp.txt', 'JP'),
+  feed('tc-kr', '天诚KR', 'https://bestcf.pages.dev/tiancheng/kr.txt', 'KR'),
+  feed('tc-sg', '天诚SG', 'https://bestcf.pages.dev/tiancheng/sg.txt', 'SG'),
+  feed('tc-tw', '天诚TW', 'https://bestcf.pages.dev/tiancheng/tw.txt', 'TW'),
+  feed('tc2', '天诚2', 'https://bestcf.pages.dev/tiancheng2/all.txt', null),
+  feed('s5-hk', 'S5HK', 'https://bestcf.pages.dev/s5gy/hk.txt', 'HK'),
+  feed('s5-jp', 'S5JP', 'https://bestcf.pages.dev/s5gy/jp.txt', 'JP'),
+  feed('s5-sg', 'S5SG', 'https://bestcf.pages.dev/s5gy/sg.txt', 'SG'),
+  feed('lzj', '辣子鸡', 'https://bestcf.pages.dev/lzj/all.txt', null),
+  feed('cm', 'CM反代', 'https://bestcf.pages.dev/cmliu/all.txt', null),
+  feed('mia', 'Mia反代', 'https://bestcf.pages.dev/xinyitang3/ipv4.txt', null),
+  feed('mjz', 'MJZ联通', 'https://cf.junzhen.qzz.io/best_ips.txt', null),
+  feed('ipdb', 'IPDB反代', 'https://ipdb.api.030101.xyz/?type=bestproxy&country=true', null, 24),
+  git('bury', 'burylove亚洲', 'burylove-baby/cf-ips', 'asia.txt', null),
+  git('dudu-hk', 'duduskyingHK', 'duduskying/bestcf-IP', 'hk.txt', 'HK'),
+  git('dudu-jp', 'duduskyingJP', 'duduskying/bestcf-IP', 'jp.txt', 'JP'),
+  git('dudu-sg', 'duduskyingSG', 'duduskying/bestcf-IP', 'sg.txt', 'SG'),
+  git('dudu-tw', 'duduskyingTW', 'duduskying/bestcf-IP', 'tw.txt', 'TW'),
+  git('ww-hk', '万物HK', 'wanwushequ/ProxyIP', 'HK.txt', 'HK'),
+  git('ww-jp', '万物JP', 'wanwushequ/ProxyIP', 'JP.txt', 'JP'),
+  git('ww-sg', '万物SG', 'wanwushequ/ProxyIP', 'SG.txt', 'SG'),
+  git('ww-kr', '万物KR', 'wanwushequ/ProxyIP', 'KR.txt', 'KR'),
+  git('ww-tw', '万物TW', 'wanwushequ/ProxyIP', 'TW.txt', 'TW'),
+  git('cfcdn-hk', 'CFcdnHK', 'qjt0409/CFcdn', 'by-region/HK.txt', 'HK'),
+  git('cfcdn-jp', 'CFcdnJP', 'qjt0409/CFcdn', 'by-region/JP.txt', 'JP'),
+  git('qq-hk', '千启HK', 'qianqikang900-lang/proxyip', 'proxyip-HK.txt', 'HK'),
+  git('qq-sg', '千启SG', 'qianqikang900-lang/proxyip', 'proxyip-SG.txt', 'SG'),
+  git('rx-jp', 'RXJP', 'rxsweet/scan-proxyip', 'Master/proxy-scaner/proxy_list/proxyList_JP.txt', 'JP'),
+  git('rx-sg', 'RXSG', 'rxsweet/scan-proxyip', 'Master/proxy-scaner/proxy_list/proxyList_SG.txt', 'SG'),
+  git('lz', 'LZ联通', 'love-ztm/cfip', 'ubest_ips.txt', 'AS'),
+  git('guard', 'GuardSkill', 'GuardSkill/CFOpt', 'proxyip-best.txt', 'AS'),
+  git('cdngogo', 'Cdngogo', 'cdngogo/CFIP', 'best_ips.txt', 'AS'),
+  git('bigshark', 'Bigshark', 'bigshark1024/cfip', 'best_ips.txt', 'AS'),
+  git('romaluo', 'Romaluo', 'Romaluo/cf-ip', 'IP.txt', null),
+  git('wwuyi', 'Wwuyi', 'Wwuyi123/CF-Proxyip', 'ips_with_country/allowed_ips_with_country.txt', null),
+  git('sdf', '地区精选', 'sdfiuhwieuh/cf-node-selector', 'out/regions_best.txt', null),
+  git('chris', 'chris反代', 'chris202010/yxym', 'proxyip.txt', 'AS'),
+  git('aryn', 'NiREvil每日池', 'arynsr/proxyip-daily', 'proxy-ips.txt', null),
+  git('cb', 'CB反代', 'CB-X2-Jun/cf-proxyip-lists', 'proxyip.txt', null),
+  git('farel', 'Farel实测', 'FarelRA/proxyip-tracker', 'result/tested-ips.csv', null),
+  git('xgonce', 'xgonce实测', 'xgonce/Cloudflare_IP', 'result.csv', null),
+  git('emilia', 'Emilia验证', 'papapapapdelesia/Emilia', 'Data/alive.txt', null),
+  git('apac', 'APAC反代', 'weduolijia/-CF-IP', 'raw.all', null)
+];
+// Region prior for a Guangdong Unicom line: HK/TW/JP routes are usually the
+// shortest, KR/SG next, generic Asia-labelled pools last. A prior, not a
+// filter; sustained-download validation decides who publishes.
+export const REGION_WEIGHT = Object.freeze({ HK: 10, TW: 10, JP: 9, KR: 8, SG: 8, AS: 5 });
+export const ASIA_REGIONS = Object.freeze(Object.keys(REGION_WEIGHT));
