@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "history": {
+    "172.67.207.26:443": {
+      "runs": [
+        99.19
+      ],
+      "at": 1798870870229
+    },
+    "172.64.229.98:443": {
+      "runs": [
+        null
+      ],
+      "at": 1798870870229
+    },
+    "172.64.83.52:443": {
+      "runs": [
+        99.05
+      ],
+      "at": 1798870870229
+    },
+    "104.29.124.69:443": {
+      "runs": [
+        59.07
+      ],
+      "at": 1798870870229
+    },
+    "162.159.160.205:443": {
+      "runs": [
+        null
+      ],
+      "at": 1798870870229
+    },
+    "45.152.65.100:443": {
+      "runs": [
+        null
+      ],
+      "at": 1798870870229
+    },
+    "172.64.152.135:443": {
+      "runs": [
+        81.44
+      ],
+      "at": 1798870870229
+    },
+    "195.133.52.177:443": {
+      "runs": [
+        null
+      ],
+      "at": 1798870870229
+    },
+    "103.31.4.7:443": {
+      "runs": [
+        88.32
+      ],
+      "at": 1798870870229
+    },
+    "34.97.101.147:443": {
+      "runs": [
+        null
+      ],
+      "at": 1798870870229
+    },
+    "104.27.115.53:443": {
+      "runs": [
+        98.92
+      ],
+      "at": 1798870870229
+    },
+    "45.38.60.153:443": {
+      "runs": [
+        null
+      ],
+      "at": 1798870870229
+    },
+    "104.17.148.114:443": {
+      "runs": [
+        98.98
+      ],
+      "at": 1798870870229
+    },
+    "43.156.93.124:443": {
+      "runs": [
+        null
+      ],
+      "at": 1798870870229
+    },
+    "172.67.251.117:443": {
+      "runs": [
+        45.41
+      ],
+      "at": 1798870870229
+    },
+    "180.163.64.54:443": {
+      "runs": [
+        null
+      ],
+      "at": 1798870870229
+    }
+  },
+  "votes": {},
+  "health": {
+    "wet": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "19299cf697f1",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 1,
+      "misses": 1
+    },
+    "hub": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "d1a11e419975",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 0,
+      "misses": 0
+    },
+    "yes": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "a31a113ae79c",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 0,
+      "misses": 0
+    },
+    "han": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "3cbfe5690274",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 0,
+      "misses": 0
+    },
+    "zhi": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "cd7b410d97da",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 1,
+      "misses": 1
+    },
+    "jon": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 0,
+      "fails": 1,
+      "fingerprint": "c3c7f3def63a",
+      "changed": 1798870870229,
+      "checked": 1798870870229
+    },
+    "lcr": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "92dc7705746c",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 0,
+      "misses": 0
+    },
+    "ops": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "9bea3ffe98b3",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 0,
+      "misses": 0
+    },
+    "gle": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "9b133cfcf78c",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 0,
+      "misses": 0
+    },
+    "pool": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 0,
+      "fails": 1,
+      "checked": 1798870870229
+    },
+    "rev": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "0ac47cb05102",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 1,
+      "misses": 2
+    },
+    "mix": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "705acb8fa620",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 1,
+      "misses": 2
+    },
+    "ny": {
+      "added": 1798870870229,
+      "stage": "active",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "ab339dcc8b1e",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0,
+      "dry": 1,
+      "misses": 2
+    },
+    "w9f4f9f263b73": {
+      "added": 1798870870229,
+      "stage": "trial",
+      "passes": 0,
+      "fails": 1,
+      "fingerprint": "d23295fcde71",
+      "changed": 1798870870229,
+      "checked": 1798870870229
+    },
+    "w2aedc692dc1f": {
+      "added": 1798870870229,
+      "stage": "trial",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "8552f4fc1c04",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0
+    },
+    "g833d6299b4b2": {
+      "added": 1798870870229,
+      "stage": "trial",
+      "passes": 0,
+      "fails": 1,
+      "checked": 1798870870229
+    },
+    "g703dcf62a2f6": {
+      "added": 1798870870229,
+      "stage": "trial",
+      "passes": 0,
+      "fails": 1,
+      "checked": 1798870870229
+    },
+    "w2dd178f303c5": {
+      "added": 1798870870229,
+      "stage": "trial",
+      "passes": 1,
+      "fails": 0,
+      "fingerprint": "d206ba015a12",
+      "changed": 1798870870229,
+      "checked": 1798870870229,
+      "lastOK": 1798870870229,
+      "retry": 0
+    },
+    "w61f5824e1e8c": {
+      "added": 1798870870229,
+      "stage": "trial",
+      "passes": 0,
+      "fails": 1,
+      "checked": 1798870870229
+    }
+  },
+  "dynamic": [
+    {
+      "kind": "web",
+      "url": "https://bestcf.tools12345.com/gslege/Cfxyz.txt",
+      "id": "w9f4f9f263b73",
+      "hours": 8,
+      "label": "Web-9f4f9f"
+    },
+    {
+      "kind": "web",
+      "url": "https://bestcf.tools12345.com/ircf/ipv4.txt",
+      "id": "w2aedc692dc1f",
+      "hours": 8,
+      "label": "Web-2aedc6"
+    },
+    {
+      "id": "g833d6299b4b2",
+      "kind": "git",
+      "repo": "lu-lingyun/CloudflareST",
+      "path": "open_ips.txt",
+      "url": "https://raw.githubusercontent.com/lu-lingyun/CloudflareST/HEAD/open_ips.txt",
+      "label": "GH-lu-lingyun-833d",
+      "hours": 12
+    },
+    {
+      "id": "g703dcf62a2f6",
+      "kind": "git",
+      "repo": "ymyuuu/IPDB",
+      "path": "BestCF/bestcfv4.txt",
+      "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/HEAD/BestCF/bestcfv4.txt",
+      "label": "GH-ymyuuu-703d",
+      "hours": 12
+    },
+    {
+      "kind": "web",
+      "url": "https://bestcf.tools12345.com/tiancheng/all.txt",
+      "id": "w2dd178f303c5",
+      "hours": 8,
+      "label": "Web-2dd178"
+    },
+    {
+      "kind": "web",
+      "url": "https://bestcf.tools12345.com/nirevil/ipv6.txt",
+      "id": "w61f5824e1e8c",
+      "hours": 8,
+      "label": "Web-61f582"
+    }
+  ],
+  "searchAt": 1798870870229,
+  "cursor": 1,
+  "recent": {
+    "172.67.207.26:443": {
+      "seen": 1798870870229,
+      "rows": [
+        {
+          "key": "172.67.207.26:443",
+          "affinity": 1,
+          "at": 1798870640000,
+          "id": "hub",
+          "label": "CFHub",
+          "group": "1molchuan.top",
+          "expiry": 1798877840000
+        }
+      ]
+    },
+    "172.64.83.52:443": {
+      "seen": 1798870870229,
+      "rows": [
+        {
+          "key": "172.64.83.52:443",
+          "affinity": 1,
+          "at": 1798860780000,
+          "id": "yes",
+          "label": "CFYes",
+          "group": "tools12345.com",
+          "expiry": 1798882380000
+        }
+      ]
+    },
+    "104.27.115.53:443": {
+      "seen": 1798870870229,
+      "rows": [
+        {
+          "key": "104.27.115.53:443",
+          "affinity": 0,
+          "at": 1798859350000,
+          "id": "ops",
+          "label": "LuckyOps",
+          "group": "gh/luckyops",
+          "expiry": 1798902550000
+        }
+      ]
+    },
+    "103.31.4.7:443": {
+      "seen": 1798870870229,
+      "rows": [
+        {
+          "key": "103.31.4.7:443",
+          "affinity": 0,
+          "at": 1798828965000,
+          "id": "gle",
+          "label": "GSlege",
+          "group": "gh/gslege",
+          "expiry": 1798872165000
+        }
+      ]
+    },
+    "104.17.148.114:443": {
+      "seen": 1798870870229,
+      "rows": [
+        {
+          "key": "104.17.148.114:443",
+          "affinity": 1,
+          "at": 1798860600000,
+          "id": "han",
+          "label": "vvHan",
+          "group": "tools12345.com",
+          "expiry": 1798882200000
+        }
+      ]
+    },
+    "172.64.152.135:443": {
+      "seen": 1798870870229,
+      "rows": [
+        {
+          "key": "172.64.152.135:443",
+          "affinity": 0,
+          "at": 1798858140000,
+          "id": "lcr",
+          "label": "Lancelot",
+          "group": "gh/lancelotrar",
+          "expiry": 1798901340000
+        }
+      ]
+    }
+  },
+  "lastRun": 1798870870229,
+  "lastMode": "published",
+  "lastPublished": 1798870870229
+}
