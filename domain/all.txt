@@ -6,6 +6,7 @@ www.shopify.com:443#视频优选 | 2源共识 | VPS789-TOP50域名
 1.cloudflare.19931110.xyz:443#视频优选 | VPS789-TOP50域名
 11.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 131.youxuan.cf.090227.xyz:443#视频优选 | VPS789-TOP50域名
+8.cf.3666888.xyz:443#视频优选 | VPS789-TOP50域名
 academy.7shifts.com:443#视频优选 | VPS789-TOP50域名
 auctions.ihg.com.cn:443#视频优选 | BestCF-优选域名全量
 bestcf.030101.xyz:443#视频优选 | BestCF-优选域名全量
@@ -117,7 +118,6 @@ www.vastnovel.com:443#视频优选 | VPS789-TOP50域名
 www.visa.cn:443#视频优选 | BestCF-优选域名全量
 www.wilshire.com:443#视频优选 | BestCF-优选域名全量
 www.wto.org:443#视频优选 | BestCF-优选域名全量
-www.xiaoshuofen.com:443#视频优选 | VPS789-TOP50域名
 www.zendesk.com:443#视频优选 | BestCF-优选域名全量
 yg1.ygkkk.dpdns.org:443#视频优选 | BestCF-优选域名全量
 yg13.ygkkk.dpdns.org:443#视频优选 | VPS789-TOP50域名
