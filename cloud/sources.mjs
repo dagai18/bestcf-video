@@ -41,11 +41,13 @@ function stampOf(text, now) {
 // ports with an Asia region (per-line tag or source-level label) survive.
 export function parseSource(s, text, modified, now) {
   check(!/<(?:html|script|body|!doctype)\b/i.test(text), 'format');
-  const stamp = Math.max(stampOf(text, now), Number.isFinite(modified) ? modified : 0);
-  // A list with a visible timestamp must be fresh; a list without one is
-  // given the benefit of the doubt once and then policed by the unchanged-
-  // fingerprint health check in sources().
-  check(!stamp || fresh(stamp, now, s.hours), 'stale');
+  const textStamp = stampOf(text, now);
+  const stamp = Math.max(textStamp, Number.isFinite(modified) ? modified : 0);
+  // A list with a visible in-text timestamp must be fresh. A stale
+  // Last-Modified header alone proves nothing (several feeds regenerate
+  // content behind a fixed header), so those are policed by the unchanged-
+  // fingerprint health check in sources() instead.
+  check(!textStamp || fresh(textStamp, now, s.hours), 'stale');
   const rows = new Map();
   let processed = 0, matched = 0;
   for (const raw of text.replace(/^\uFEFF/, '').trim().split(/\r?\n/)) {

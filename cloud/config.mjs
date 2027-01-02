@@ -89,22 +89,22 @@ export const SEEDS = [
   git('cfcdn-jp', 'CFcdnJP', 'qjt0409/CFcdn', 'by-region/JP.txt', 'JP'),
   git('qq-hk', '千启HK', 'qianqikang900-lang/proxyip', 'proxyip-HK.txt', 'HK'),
   git('qq-sg', '千启SG', 'qianqikang900-lang/proxyip', 'proxyip-SG.txt', 'SG'),
-  git('rx-jp', 'RXJP', 'rxsweet/scan-proxyip', 'Master/proxy-scaner/proxy_list/proxyList_JP.txt', 'JP'),
-  git('rx-sg', 'RXSG', 'rxsweet/scan-proxyip', 'Master/proxy-scaner/proxy_list/proxyList_SG.txt', 'SG'),
-  git('lz', 'LZ联通', 'love-ztm/cfip', 'ubest_ips.txt', 'AS'),
-  git('guard', 'GuardSkill', 'GuardSkill/CFOpt', 'proxyip-best.txt', 'AS'),
-  git('cdngogo', 'Cdngogo', 'cdngogo/CFIP', 'best_ips.txt', 'AS'),
-  git('bigshark', 'Bigshark', 'bigshark1024/cfip', 'best_ips.txt', 'AS'),
+  git('rx-jp', 'RXJP', 'rxsweet/scan-proxyip', 'proxy-scaner/proxy_list/proxyList_JP.txt', 'JP', 336),
+  git('rx-sg', 'RXSG', 'rxsweet/scan-proxyip', 'proxy-scaner/proxy_list/proxyList_SG.txt', 'SG', 336),
+  git('lz', 'LZ联通', 'love-ztm/cfip', 'ubest_ips.txt', null),
+  git('guard', 'GuardSkill', 'GuardSkill/CFOpt', 'proxyip-best.txt', null),
+  git('cdngogo', 'Cdngogo', 'cdngogo/CFIP', 'best_ips.txt', null),
+  git('bigshark', 'Bigshark', 'bigshark1024/cfip', 'best_ips.txt', null),
   git('romaluo', 'Romaluo', 'Romaluo/cf-ip', 'IP.txt', null),
   git('wwuyi', 'Wwuyi', 'Wwuyi123/CF-Proxyip', 'ips_with_country/allowed_ips_with_country.txt', null),
   git('sdf', '地区精选', 'sdfiuhwieuh/cf-node-selector', 'out/regions_best.txt', null),
-  git('chris', 'chris反代', 'chris202010/yxym', 'proxyip.txt', 'AS'),
+  git('chris', 'chris反代', 'chris202010/yxym', 'proxyip.txt', null),
   git('aryn', 'NiREvil每日池', 'arynsr/proxyip-daily', 'proxy-ips.txt', null),
-  git('cb', 'CB反代', 'CB-X2-Jun/cf-proxyip-lists', 'proxyip.txt', null),
+  git('cb', 'CB反代', 'CB-X2-Jun/cf-proxyip-lists', 'proxyip.txt', null, 336),
   git('farel', 'Farel实测', 'FarelRA/proxyip-tracker', 'result/tested-ips.csv', null),
   git('xgonce', 'xgonce实测', 'xgonce/Cloudflare_IP', 'result.csv', null),
   git('emilia', 'Emilia验证', 'papapapapdelesia/Emilia', 'Data/alive.txt', null),
-  git('apac', 'APAC反代', 'weduolijia/-CF-IP', 'raw.all', null)
+  git('apac', 'APAC反代', 'weduolijia/-CF-IP', 'raw.all', null, 336)
 ];
 // Region prior for a Guangdong Unicom line: HK/TW/JP routes are usually the
 // shortest, KR/SG next, generic Asia-labelled pools last. A prior, not a
