@@ -396,8 +396,8 @@ test('源信任权重压过云分，降权源只占试用名额，反代合格�
     item('23.46.9.1:443',69,'rev','反代候选')
   ];
   const order=rank(rows,[],{},t0);
-  assert.equal(order[0].sourceId,'hub');
-  assert.ok(order.some(x=>x.sourceId==='han'));
+  assert.equal(order[0].sourceId,'han');
+  assert.ok(order.some(x=>x.sourceId==='hub'));
   assert.equal(order.filter(x=>x.type==='反代候选').length,2);
   // Demoted WeTest entries appear only at the tail, after trusted/reverse.
   const firstWet=order.findIndex(x=>x.sourceId==='wet');

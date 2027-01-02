@@ -1,21 +1,130 @@
 {
-  "note": "Samuel real v2rayN results on Guangdong Unicom, 2027-01-02 14:26 and 14:58. Usable: CFHub/vvHan/GSlege entries. 172.67.207.26 worked at 248ms then degraded to 826ms, so slow not good. -1 unreachable entries are avoid; 141.101.113.10 at 1405ms is slow. Maintained by Muse; bot only reads this file.",
+  "note": "Samuel real v2rayN results on Guangdong Unicom, 2027-01-02 14:26 and 14:58. Usable: CFHub/vvHan/GSlege entries. 172.67.207.26 worked at 248ms then degraded to 826ms, so slow not good. -1 unreachable entries are avoid; 141.101.113.10 at 1405ms is slow. Maintained by Muse; bot only reads this file. 15:15 round: vvHan 104.17 entries 180-240ms usable, WeTest 104.17.144.78 usable 218ms; CFcdn CF-range entries all -1, 162.159.197.1 vvHan -1.",
   "entries": [
-    {"key": "104.17.148.114:443", "verdict": "good", "until": 1799478000000},
-    {"key": "103.31.4.7:443", "verdict": "good", "until": 1799478000000},
-    {"key": "104.17.132.190:443", "verdict": "good", "until": 1799478000000},
-    {"key": "172.67.66.56:443", "verdict": "good", "until": 1799478000000},
-    {"key": "162.159.141.246:443", "verdict": "good", "until": 1799478000000},
-    {"key": "172.67.207.26:443", "verdict": "slow", "until": 1799132400000},
-    {"key": "141.101.113.10:443", "verdict": "slow", "until": 1799132400000},
-    {"key": "172.64.83.52:443", "verdict": "avoid", "until": 1799132400000},
-    {"key": "104.27.115.53:443", "verdict": "avoid", "until": 1799132400000},
-    {"key": "172.64.152.135:443", "verdict": "avoid", "until": 1799132400000},
-    {"key": "104.19.150.20:443", "verdict": "avoid", "until": 1799132400000},
-    {"key": "173.245.49.217:443", "verdict": "avoid", "until": 1799132400000},
-    {"key": "104.16.242.25:443", "verdict": "avoid", "until": 1799132400000},
-    {"key": "172.64.67.117:443", "verdict": "avoid", "until": 1799132400000},
-    {"key": "172.64.157.125:443", "verdict": "avoid", "until": 1799132400000},
-    {"key": "162.159.254.84:443", "verdict": "avoid", "until": 1799132400000}
+    {
+      "key": "104.17.148.114:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "103.31.4.7:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "104.17.132.190:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "172.67.66.56:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "162.159.141.246:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "172.67.207.26:443",
+      "verdict": "slow",
+      "until": 1799132400000
+    },
+    {
+      "key": "141.101.113.10:443",
+      "verdict": "slow",
+      "until": 1799132400000
+    },
+    {
+      "key": "172.64.83.52:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "104.27.115.53:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "172.64.152.135:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "104.19.150.20:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "173.245.49.217:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "104.16.242.25:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "172.64.67.117:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "172.64.157.125:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "162.159.254.84:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "104.17.156.117:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "104.17.154.173:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "104.17.139.208:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "104.17.144.78:443",
+      "verdict": "good",
+      "until": 1799478000000
+    },
+    {
+      "key": "162.159.197.1:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "104.17.115.151:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "172.66.194.165:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "172.66.201.66:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    },
+    {
+      "key": "104.17.29.58:443",
+      "verdict": "avoid",
+      "until": 1799132400000
+    }
   ]
 }

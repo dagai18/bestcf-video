@@ -46,19 +46,20 @@ export function fileFeedback(text,state,now) {
 }
 const prefix=key=>key.split('.').slice(0,3).join('.');
 const ipv4=key=>key.split(':')[0];
-export const trustOf=id=>SOURCE_TRUST[id]??DEFAULT_TRUST;
+export const trustOf=(id,type)=>id==='rev'&&type==='CF段'
+  ?{weight:-10,probeCap:1,publishCap:1}:(SOURCE_TRUST[id]??DEFAULT_TRUST);
 export const subnetPrior=key=>SUBNET_PRIOR[key.split('.').slice(0,2).join('.')]??0;
 function summarize(key,rows) {
   const groups=[...new Set(rows.map(r=>r.group))];
   const affinity=Math.max(...rows.map(x=>x.affinity));
   // Attribute a multi-source candidate to its most trusted source, so an IP
   // listed by both a demoted pool and CFHub counts as CFHub evidence.
-  const best=[...rows].sort((a,b)=>trustOf(b.id).weight-trustOf(a.id).weight ||
-    b.affinity-a.affinity || a.id.localeCompare(b.id))[0];
   const type=cf(ipv4(key))?'CF段':rows.some(x=>x.hint==='中转')?'中转候选':
     rows.some(x=>x.hint==='反代')?'反代候选':'非CF段';
+  const best=[...rows].sort((a,b)=>trustOf(b.id,type).weight-trustOf(a.id,type).weight ||
+    b.affinity-a.affinity || a.id.localeCompare(b.id))[0];
   return {key,groups,affinity,type,source:best.label,sourceId:best.id,
-    sourceIds:[...new Set(rows.map(r=>r.id))],trust:trustOf(best.id).weight};
+    sourceIds:[...new Set(rows.map(r=>r.id))],trust:trustOf(best.id,type).weight};
 }
 function prepare(data,state,previous,now) {
   const pool=new Map(data.candidates);
@@ -128,7 +129,7 @@ function prepare(data,state,previous,now) {
     for(let i=0;i<bin.length;i++) {
       const item=bin[i];
       if(picked.has(ipv4(item.key)) || prefixes.has(prefix(item.key))) continue;
-      if(!relax && (used.get(item.sourceId)??0)>=trustOf(item.sourceId).probeCap) continue;
+      if(!relax && (used.get(item.sourceId)??0)>=trustOf(item.sourceId,item.type).probeCap) continue;
       const value=item.priority-(used.get(item.sourceId)??0)*1.2-
         Math.max(0,...item.groups.map(g=>usedGroup.get(g)??0))*0.5;
       if(value>best) {idx=i;best=value;}
@@ -155,7 +156,7 @@ export function rank(qualified,previous,state,now) {
   // Leader selection uses trust-adjusted score, not raw cloud score: a
   // demoted pool's cloud winner must not take the top slot on metrics that
   // already proved meaningless on the user's line.
-  const rankScore=x=>x.score+(x.trust??trustOf(x.sourceId).weight)*0.8+subnetPrior(x.key);
+  const rankScore=x=>x.score+(x.trust??trustOf(x.sourceId,x.type).weight)*0.8+subnetPrior(x.key);
   qualified.sort((a,b)=>b.vote-a.vote || rankScore(b)-rankScore(a) || a.key.localeCompare(b.key));
   const current=qualified.find(x=>x.key===previous[0]);
   const leader=qualified[0];
@@ -206,7 +207,7 @@ export function rank(qualified,previous,state,now) {
   while(chosen.length<P.limit) {
     const groups=new Set(chosen.flatMap(x=>x.groups));
     const next=qualified.filter(x=>free(x) &&
-      (perSource.get(x.sourceId)??0)<trustOf(x.sourceId).publishCap)
+      (perSource.get(x.sourceId)??0)<trustOf(x.sourceId,x.type).publishCap)
       .sort((a,b)=>value(b)+(b.groups.some(g=>!groups.has(g))?3:0)-
         (value(a)+(a.groups.some(g=>!groups.has(g))?3:0)))[0];
     if(!next) break;

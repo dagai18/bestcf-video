@@ -57,13 +57,16 @@ export const SEEDS = [
 // priority and ranking; probeCap/publishCap bound how many slots a source
 // may take. Demoted sources keep a one-entry trial slot, not a ban: their
 // pools may recover, and locally validated entries from them worked before.
-// CFcdn (rev) is the reverse-proxy pool: trusted enough to reserve real
-// probe slots, still required to pass the same dual-domain validation.
+// CFcdn (rev) is the reverse-proxy pool: it keeps reserved probe slots for
+// true off-range candidates, but its CF-range entries were all unreachable
+// locally on 2027-01-02, so engine.mjs demotes rev+CF段 to trial status.
+// vvHan/104.17 entries were the most usable, hence the higher weight, but
+// publish caps keep any single source from owning the whole list.
 export const SOURCE_TRUST = Object.freeze({
-  hub:{weight:18,probeCap:10,publishCap:6},
-  han:{weight:18,probeCap:10,publishCap:6},
-  gle:{weight:14,probeCap:8,publishCap:5},
-  rev:{weight:12,probeCap:12,publishCap:4},
+  hub:{weight:18,probeCap:10,publishCap:5},
+  han:{weight:22,probeCap:10,publishCap:5},
+  gle:{weight:14,probeCap:8,publishCap:4},
+  rev:{weight:4,probeCap:12,publishCap:3},
   mix:{weight:5,probeCap:4,publishCap:3},
   ny:{weight:5,probeCap:4,publishCap:3},
   zhi:{weight:4,probeCap:3,publishCap:2},
@@ -78,5 +81,5 @@ export const DEFAULT_TRUST = Object.freeze({weight:2,probeCap:2,publishCap:2});
 // Weak subnet prior from the same measurements (usable entries clustered in
 // 104.17/172.67/162.159). Deliberately small: a tie-breaker, not a filter.
 export const SUBNET_PRIOR = Object.freeze({
-  '104.17':3,'172.67':3,'162.159':2.5,'103.31':2
+  '104.17':6,'172.67':1.5,'162.159':1,'103.31':2
 });
