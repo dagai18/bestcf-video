@@ -23,12 +23,23 @@ const REGION_PATTERNS = [
   ['AU', /澳大利亚|澳洲|悉尼|australia|sydney|(?:^|[\s#|,/-])au(?:$|[\s#|,/-])|syd/i],
   ['NZ', /新西兰|新西蘭|奥克兰|new zealand|auckland|(?:^|[\s#|,/-])nz(?:$|[\s#|,/-])|akl/i]
 ];
-// Explicit non-Asia labels are dropped even from Asia-curated lists: the user
-// asked for Asia-optimized entries, and US/EU residential pools measured
-// ~1 Mbps on his line historically.
-const NON_ASIA = /(?:^|[\s#|,/-])(?:us|usa|de|nl|gb|uk|fr|ca|br|it|es|pl|se|ch|at|be|dk|fi|no|ie|pt|cz|hu|ro|bg|hr|sk|si|lt|lv|ee|gr|tr|ru|ua|za|mx|ar|cl|co|pe)(?:$|[\s#|,/-])|美国|德国|荷兰|英国|法国|加拿大|巴西/i;
+// Far-region labels are recognised (not dropped) so those entries can earn
+// a place on sustained-download merit under stricter floors in engine.mjs.
+const FAR_PATTERNS = [
+  ['US', /美国|美國|united states|(?:^|[\s#|,/-])(?:us|usa)(?:$|[\s#|,/-])/i],
+  ['CA', /加拿大|canada|(?:^|[\s#|,/-])ca(?:$|[\s#|,/-])/i],
+  ['DE', /德国|德國|germany|(?:^|[\s#|,/-])de(?:$|[\s#|,/-])/i],
+  ['NL', /荷兰|荷蘭|netherlands|(?:^|[\s#|,/-])nl(?:$|[\s#|,/-])/i],
+  ['GB', /英国|英國|united kingdom|(?:^|[\s#|,/-])(?:gb|uk)(?:$|[\s#|,/-])/i],
+  ['FR', /法国|法國|france|(?:^|[\s#|,/-])fr(?:$|[\s#|,/-])/i],
+  ['BR', /巴西|brazil|(?:^|[\s#|,/-])br(?:$|[\s#|,/-])/i]
+];
+const FAR_CODES = ['ES','IT','PL','SE','CH','AT','BE','DK','FI','NO','IE','PT','CZ','HU','RO','BG','HR','SK','SI','LT','LV','EE','GR','TR','UA','ZA','MX','AR','CL','CO','PE'];
 export function regionOf(label, fallback) {
-  if (NON_ASIA.test(label)) return null;
+  for (const [region, pattern] of FAR_PATTERNS)
+    if (pattern.test(label)) return region;
+  const code = label.match(/(?:#|,|\|)\s*([A-Z]{2})(?=$|[\s#|,/-])/);
+  if (code && FAR_CODES.includes(code[1].toUpperCase())) return code[1].toUpperCase();
   for (const [region, pattern] of REGION_PATTERNS)
     if (pattern.test(label)) return region;
   return fallback ?? null;

@@ -1,4 +1,4 @@
-import { POLICY as P, DAY, H, REGION_WEIGHT } from './config.mjs';
+import { POLICY as P, DAY, H, REGION_WEIGHT, CORE_ASIA, NEARBY } from './config.mjs';
 import { check, endpoint, cf, hash } from './net.mjs';
 import { metrics, probe } from './probe.mjs';
 import { sources, accountForFailures } from './sources.mjs';
@@ -166,9 +166,8 @@ export function rank(qualified, previous, state, now) {
   }
   return chosen;
 }
-const CORE_ASIA = new Set(['HK', 'TW', 'JP', 'MO', 'KR', 'SG', 'MY', 'PH', 'ID', 'VN', 'TH', 'IN']);
 export function line(x) {
-  const scope = CORE_ASIA.has(x.region) ? '亚洲' : '周边';
+  const scope = CORE_ASIA.includes(x.region) ? '亚洲' : NEARBY.includes(x.region) ? '周边' : '远区';
   return x.key + '#反代-' + scope + '-' + x.region + '-' + x.source + '-' + ipv4(x.key);
 }
 function evaluate(c, test, state, now) {
@@ -177,6 +176,11 @@ function evaluate(c, test, state, now) {
   h.runs = [...h.runs, test?.ok ? test.score : null].slice(-10);
   if (!test?.ok) return;
   const ok = h.runs.filter(x => x !== null);
+  // Far-region entries must prove sustained bandwidth, not a cloud peak:
+  // higher median/worst floors and at least two successful rounds. US
+  // residential pools historically collapsed to ~1 Mbps on the user's line.
+  const far = !CORE_ASIA.includes(c.region) && !NEARBY.includes(c.region);
+  if (far && !(test.medianMbps >= 4 && test.worstMbps >= 3 && ok.length >= 2)) return;
   const stable = ok.reduce((a, b) => a + b, 0) / ok.length;
   const reliability = (ok.length + 2) / (h.runs.length + 2);
   const score = +((0.63 * test.score + 0.37 * stable) * reliability +

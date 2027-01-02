@@ -25,7 +25,6 @@ test('parser keeps Asia non-CF endpoints, drops CF range and non-Asia', () => {
   const text = [
     '45.78.45.157:443#天诚 | HK | 45.78.45.157:443',
     '104.17.156.117:443#HK',
-    '188.255.156.202:443#US',
     '82.139.194.116:8443#DE',
     '54.46.29.202:8004#HK',
     '8.212.12.98#HK',
@@ -33,7 +32,7 @@ test('parser keeps Asia non-CF endpoints, drops CF range and non-Asia', () => {
     '1.2.3.4:443#no region here'
   ].join('\n');
   const { rows } = parseSource(feed(), text, NOW, NOW);
-  assert.deepEqual([...rows.keys()].sort(), ['193.123.166.233:443', '45.78.45.157:443', '8.212.12.98:443']);
+  assert.deepEqual([...rows.keys()].sort(), ['193.123.166.233:443', '45.78.45.157:443', '8.212.12.98:443', '82.139.194.116:8443']);
   assert.equal(rows.get('45.78.45.157:443').region, 'HK');
   assert.equal(rows.get('193.123.166.233:443').region, 'JP');
 });
@@ -49,7 +48,7 @@ test('parser uses source region fallback and rejects stale stamped lists', () =>
 test('regionOf prioritizes explicit tags and drops non-Asia', () => {
   assert.equal(regionOf('#港岛茶记 | HK', null), 'HK');
   assert.equal(regionOf('#韩国 KR', null), 'KR');
-  assert.equal(regionOf('#US', 'HK'), null);
+  assert.equal(regionOf('#US', 'HK'), 'US');
   assert.equal(regionOf('#亚洲联通', null), null);
   assert.equal(regionOf('#AU', null), 'AU');
   assert.equal(regionOf('#俄罗斯远东', null), 'RU');
@@ -219,8 +218,25 @@ test('endpoint port filter', () => {
 test('parser handles comma-separated APAC feed and Emilia CSV', () => {
   const apac = '45.78.45.157:443#HK#42ms,54.248.15.203:443#JP#58ms,188.255.156.202:443#US#180ms,104.17.1.1:443#HK#30ms';
   const a = parseSource(feed(), apac, NOW, NOW);
-  assert.deepEqual([...a.rows.keys()].sort(), ['45.78.45.157:443', '54.248.15.203:443']);
+  assert.deepEqual([...a.rows.keys()].sort(), ['188.255.156.202:443', '45.78.45.157:443', '54.248.15.203:443']);
   const csv = '45.78.45.157,443,HK,Some ISP\n54.248.15.203,8443,JP,Other ISP\n1.2.3.4,9999,HK,Bad Port';
   const b = parseSource(feed(), csv, NOW, NOW);
   assert.deepEqual([...b.rows.keys()].sort(), ['45.78.45.157:443', '54.248.15.203:8443']);
+});
+
+
+test('far-region entries need sustained floors and two good rounds', async () => {
+  const entries = [
+    ['45.78.45.157:443', 'HK', 'a'], ['47.86.176.143:443', 'HK', 'b'],
+    ['54.248.15.203:443', 'JP', 'c'], ['89.34.227.117:443', 'SG', 'd'],
+    ['188.255.156.202:443', 'US', 'e']
+  ];
+  const state = { version: 2 };
+  const collect = async () => fakeData(entries);
+  const measure = async keys => Object.fromEntries(keys.map(k => [k, okTest()]));
+  const first = await round({ now: NOW, old: '', state, collect, measure });
+  assert.ok(!first.body.includes('188.255.156.202'), 'US held back in round 1');
+  const second = await round({ now: NOW + 3600_000, old: first.body, state, collect, measure });
+  assert.ok(second.body.includes('188.255.156.202'), 'US admitted after two sustained rounds');
+  assert.match(second.body, /反代-远区-US/);
 });

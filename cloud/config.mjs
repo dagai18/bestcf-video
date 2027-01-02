@@ -111,13 +111,21 @@ export const SEEDS = [
 // Region prior for a Guangdong Unicom line: HK/TW/JP routes are usually the
 // shortest, KR/SG next, generic Asia-labelled pools last. A prior, not a
 // filter; sustained-download validation decides who publishes.
-// Core Asia first; nearby regions (Russian Far East, Central Asia, AU/NZ)
-// may enter only on sustained-download merit at a lower prior. Far regions
-// (US/Europe/...) are excluded in the parser, and a generic "Asia/Unicom"
-// label without a specific region is not evidence enough to publish.
+// Core Asia first, nearby regions next. Far regions (US/Europe/...) may
+// enter only on sustained-download merit: engine.mjs holds them to higher
+// median/worst-rate floors plus multi-round stability, because US
+// residential pools measured ~1 Mbps on the user's line historically while
+// cloud peak speed looked fine. A generic "Asia/Unicom" label without a
+// specific region is not evidence enough to publish.
 export const REGION_WEIGHT = Object.freeze({
   HK: 10, TW: 10, JP: 9, MO: 9, KR: 8, SG: 8,
   MY: 7, PH: 6, ID: 6, VN: 6, TH: 6, IN: 5,
-  RU: 5, KZ: 5, AU: 4, NZ: 3
+  RU: 5, KZ: 5, AU: 4, NZ: 3,
+  US: 2, CA: 2, DE: 1, NL: 1, GB: 1, FR: 1, ES: 1, IT: 1, PL: 1, SE: 1,
+  CH: 1, AT: 1, BE: 1, DK: 1, FI: 1, NO: 1, IE: 1, PT: 1, CZ: 1, HU: 1,
+  RO: 1, BG: 1, HR: 1, SK: 1, SI: 1, LT: 1, LV: 1, EE: 1, GR: 1, TR: 1,
+  UA: 1, ZA: 0, MX: 0, AR: 0, CL: 0, CO: 0, PE: 0, BR: 0
 });
+export const CORE_ASIA = Object.freeze(['HK', 'TW', 'JP', 'MO', 'KR', 'SG', 'MY', 'PH', 'ID', 'VN', 'TH', 'IN']);
+export const NEARBY = Object.freeze(['RU', 'KZ', 'AU', 'NZ']);
 export const ASIA_REGIONS = Object.freeze(Object.keys(REGION_WEIGHT));
