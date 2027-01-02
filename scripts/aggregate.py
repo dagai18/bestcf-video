@@ -325,25 +325,21 @@ PANEL_DENY = {"64.49.28.173:443", "129.146.46.164:443",
 # 注意: Romaluo昨晚测速最快但主人反馈加载卡顿+CF真人验证频繁, 播放报告
 # 优先于测速, 若再卡应降其排名而非只看带宽。
 LOCAL_TOP = {  # ip:port -> (本地持续Mbps, 源, 实测日期) 日期用于衰减/过期
-    "14.198.167.222:8443": (19.4, "Romaluo-混合池", "2027-01-02"),
-    "154.26.190.226:8443": (11.1, "天诚2-反代", "2027-01-01"),
-    "188.255.156.202:443": (9.5, "Cdngogo-反代", "2027-01-02"),
-    "68.64.178.42:443": (8.3, "GuardSkill-反代精选", "2027-01-01"),
-    "188.255.156.209:443": (8.9, "Cdngogo-反代", "2027-01-02"),
-    "154.7.181.45:443": (7.5, "sdfiuhwieuh-地区精选", "2027-01-01"),
-    "45.136.13.153:443": (10.0, "burylove-亚洲反代", "2027-01-02"),
-    "139.84.135.130:443": (5.7, "Bigshark-反代", "2027-01-01"),
-    "108.160.135.122:443": (4.6, "LZ-联通反代", "2027-01-01"),
-    "140.115.53.51:443": (4.0, "天诚-反代", "2027-01-01"),
-    "207.148.99.230:443": (3.8, "Wwuyi123-反代", "2027-01-01"),
-    "167.179.95.9:443": (3.1, "qjt0409-JP反代", "2027-01-01"),
-    # panel全反代(主人2027-01-02): CF官方IP不进panel, 本地CF数据只作参考不置顶
+    # panel全CF(主人2027-01-02: 反代太不稳定, 全部弄CF的); 本地CF实测置顶
+    "104.19.116.111:443": (11.0, "CFYes-三网", "2027-01-02"),
+    "104.16.0.145:443": (10.6, "NiREvil-海外延迟", "2027-01-02"),
+    "104.16.87.66:443": (9.8, "LancelotRar-扫描Top50", "2027-01-02"),
+    "104.17.117.15:443": (5.7, "IPDB-官方优选", "2027-01-01"),
+    "162.159.198.1:8443": (5.7, "BestCF-优选域名全量", "2027-01-01"),
+    "104.16.152.242:443": (5.7, "WeTest-三网", "2027-01-01"),
+    "104.17.108.183:443": (5.5, "IPDB-官方优选", "2027-01-01"),
+    "104.16.147.127:443": (5.4, "NiREvil-海外延迟", "2027-01-01"),
+    "104.17.100.170:443": (5.3, "WeTest-三网", "2027-01-01"),
+    "104.17.147.94:443": (5.1, "IPDB-官方优选", "2027-01-01"),
+    "104.16.0.50:443": (4.6, "NiREvil-海外延迟", "2027-01-01"),
+    "104.18.35.97:2096": (1.9, "JieChaoCC-自动优选", "2027-01-01"),
 }
-LOCAL_RANK_FACTOR = {  # 昨晚快/流畅但今早不可用: 降位保留, 待晚高峰复测
-    "154.26.190.226:8443": 0.45,   # 天诚2 晚11.1且播放流畅, 早不可用
-    "68.64.178.42:443": 0.5,       # GuardSkill 晚8.3, 早失败
-    "154.7.181.45:443": 0.5,       # sdfiuhwieuh 晚7.5, 早超时
-}
+LOCAL_RANK_FACTOR = {}  # CF条目暂无降位记录
 LOCAL_SRC_W = {  # 本地快源加权 / 慢源降权(美国类本地普遍1-2Mbps)
     "天诚2-反代": 1.5, "Cdngogo-反代": 2.5, "Romaluo-混合池": 3.5,
     "GuardSkill-反代精选": 1.2, "Mia-反代": 1.6, "sdfiuhwieuh-地区精选": 1.2,
@@ -689,8 +685,8 @@ def ensure_asian_in_top(rows, top=5, need=2):
     rest = displaced + [r for r in tail if r not in pulled]
     return keep + asian_head + pulled + rest
 
-def build_panel(proxy_cands, stable_picked):
-    """全部反代IP 28条: 反代池25MB实测通过者按持续带宽+连活历史排名。
+def build_panel(cf_cands, stable_picked):
+    """全部CF IP 28条: CF池25MB实测通过者按持续带宽+本地画像衰减加成排名。
     不用广东/Globalping探针筛选排序(2027-01-01晚主人明确别搞探针)。"""
     rounds = []
     hist_path = ROOT / "ip/proxy-history.json"
@@ -702,12 +698,12 @@ def build_panel(proxy_cands, stable_picked):
     stable_keys = {f'{r["host"]}:{r["port"]}' for r in (stable_picked or [])}
     prev_pos = prev_panel_positions()
     cf_nets = [ipaddress.ip_network(x) for x in CF_FALLBACK]
-    def is_cf_host(host):  # panel全反代: CF官方网段硬排除
+    def is_cf_host(host):  # panel全CF: 只收CF官方网段, 反代硬排除
         return bool(IPV4.match(host)) and any(ipaddress.ip_address(host) in n for n in cf_nets)
     pool = []
-    for r in proxy_cands:
+    for r in cf_cands:
         k = f'{r["host"]}:{r["port"]}'
-        if r["port"] not in PANEL_PORTS or k in PANEL_DENY or is_cf_host(r["host"]):
+        if r["port"] not in PANEL_PORTS or k in PANEL_DENY or not is_cf_host(r["host"]):
             continue
         if r["source"] in LOCAL_SRC_DISABLE:
             continue
@@ -732,7 +728,7 @@ def build_panel(proxy_cands, stable_picked):
     in_pool = {f'{r["host"]}:{r["port"]}' for r in pool}
     for k, (mbps, src, _measured) in LOCAL_TOP.items():
         boost = local_boost(k, injected=True)
-        if boost > 0 and k not in in_pool and k not in PANEL_DENY:
+        if boost > 0 and k not in in_pool and k not in PANEL_DENY and is_cf_host(k.rpartition(":")[0]):
             host, _, port = k.rpartition(":")
             pool.append({"host": host, "port": port, "source": src,
                          "probe_speed": mbps, "local_mbps": mbps,
@@ -766,17 +762,17 @@ def build_panel(proxy_cands, stable_picked):
         tag = " | 稳定" if k in stable_keys else (f' | 连活{r.get("streak",0)}轮' if r.get("streak",0) >= 4 else "")
         speed = (f'本地实测{r["local_mbps"]}mb/s' if r.get("local_mbps")
                  else f'实测{r["probe_speed"]}mb/s')
-        kind = '本地优选-面板' if r.get('local_mbps') else '反代优选-面板'
+        kind = '本地优选-面板' if r.get('local_mbps') else 'CF优选-面板'
         lines.append(f'{k}#{kind}{tag} | {speed} | {r["source"]}')
     out = ROOT / "ip/panel.txt"
     if len(lines) < PANEL_MAX // 2 and out.exists() and out.read_text(encoding="utf-8").strip():
-        print("面板榜本轮反代通过太少, 保留上一版不清空", file=sys.stderr)
+        print("面板榜本轮CF通过太少, 保留上一版不清空", file=sys.stderr)
         return []
     out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     srcs = {}
     for r in picked:
         srcs[r["source"]] = srcs.get(r["source"], 0) + 1
-    print(f"面板榜完成: {len(lines)} 条全反代(无探针) 来源{srcs} -> ip/panel.txt")
+    print(f"面板榜完成: {len(lines)} 条全CF(无探针) 来源{srcs} -> ip/panel.txt")
     return picked
 
 # ---- 自动发现/淘汰中转源(2027-01-01主人要求: GitHub自己搜新源加进来、
@@ -1367,10 +1363,11 @@ def main():
     # 旧版对同一批CF紧接着重测25MB, 触发speed.cloudflare.com限流,
     # 2027-01-01凌晨120条只过1条, cf.txt只剩1条, panel的CF配额随之塌陷。
     ips_probed = [r for r in combined if r.get("kind") != "proxy"]
-    if len(ips_probed) < 30:
-        rest = [r for r in round_robin(ips, len(ips)) if not r.get("probed")]
+    if len(ips_probed) < 120:  # panel全CF需要足够候选, 本地快源优先补测
+        ips_by_local = sorted(ips, key=lambda r: -local_src_w(r["source"]))
+        rest = [r for r in round_robin(ips_by_local, len(ips_by_local)) if not r.get("probed")]
         for i in range(0, len(rest), 60):
-            if len(ips_probed) >= 30:
+            if len(ips_probed) >= 120:
                 break
             ips_probed += probe_all(rest[i:i+60], limit=60)
         ips_probed.sort(key=probe_key)
@@ -1411,8 +1408,8 @@ def main():
     else:
         print("反代榜本轮无通过者, 保留上一版", file=sys.stderr)
     stable_picked = build_stable(ppicked)
-    # 面板榜全部反代IP: 直接用反代池本轮25MB实测通过者, 无探针筛选排序
-    panel_picked = build_panel(proxy_probed, stable_picked) or []
+    # 面板榜全部CF IP(主人2027-01-02): CF池实测+本地画像衰减, 无探针
+    panel_picked = build_panel(ips_probed, []) or []
     for r in panel_picked:
         st = hist["sources"].get(r["source"])
         if st is not None:
