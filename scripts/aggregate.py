@@ -315,26 +315,32 @@ PANEL_PORTS = {"443","8443","2053","2083","2087","2096"}  # 只收标准HTTPS端
 PANEL_DENY = {"64.49.28.173:443", "129.146.46.164:443",
               "141.98.198.177:443", "107.149.184.240:8443"}
 
-# ---- 主人本地实测画像(2027-01-01 22:25 广东联通晚高峰, 110候选广泛测速) ----
+# ---- 主人本地实测画像(广东联通: 2027-01-01 22:25晚高峰110候选广泛测速
+# + 23:10快速测速 + 2027-01-02 08:23早上快速测速) ----
 # runner国外测速与主人线路排名完全相反(美国住宅runner测754mb/s本地仅1.1),
 # 故本地数据权重最高: 前列IP置顶, 源按本地表现加权/降权, 全灭源停用进panel。
+# 早上普遍比晚高峰快(Romaluo晚10.4->早19.4), 数值取最近一次实测;
+# 昨晚流畅但今早不可用者(天诚2/GuardSkill/sdfiuhwieuh)保留原实测值,
+# 用LOCAL_RANK_FACTOR折扣降位, 不删除(晚高峰可能恢复)。
+# 注意: Romaluo昨晚测速最快但主人反馈加载卡顿+CF真人验证频繁, 播放报告
+# 优先于测速, 若再卡应降其排名而非只看带宽。
 LOCAL_TOP = {  # ip:port -> (本地持续Mbps, 源)
+    "14.198.167.222:8443": (19.4, "Romaluo-混合池"),
     "154.26.190.226:8443": (11.1, "天诚2-反代"),
     "188.255.156.202:443": (9.5, "Cdngogo-反代"),
-    "14.198.167.222:8443": (9.5, "Romaluo-混合池"),
     "68.64.178.42:443": (8.3, "GuardSkill-反代精选"),
-    "188.255.156.209:443": (8.3, "Mia-反代"),
+    "188.255.156.209:443": (8.9, "Cdngogo-反代"),
     "154.7.181.45:443": (7.5, "sdfiuhwieuh-地区精选"),
-    "45.136.13.153:443": (6.7, "burylove-亚洲反代"),
+    "45.136.13.153:443": (10.0, "burylove-亚洲反代"),
     "139.84.135.130:443": (5.7, "Bigshark-反代"),
     "108.160.135.122:443": (4.6, "LZ-联通反代"),
     "140.115.53.51:443": (4.0, "天诚-反代"),
     "207.148.99.230:443": (3.8, "Wwuyi123-反代"),
     "167.179.95.9:443": (3.1, "qjt0409-JP反代"),
     # 本地快的官方CF IP也混排(主人: 不是反代也可以, 按本地带宽排不限类型)
-    "104.16.0.145:443": (6.9, "NiREvil-海外延迟"),
-    "104.19.116.111:443": (6.2, "CFYes-三网"),
-    "104.16.87.66:443": (5.8, "LancelotRar-扫描Top50"),
+    "104.16.0.145:443": (10.6, "NiREvil-海外延迟"),
+    "104.19.116.111:443": (11.0, "CFYes-三网"),
+    "104.16.87.66:443": (9.8, "LancelotRar-扫描Top50"),
     "104.17.117.15:443": (5.7, "IPDB-官方优选"),
     "162.159.198.1:8443": (5.7, "BestCF-优选域名全量"),
     "104.16.152.242:443": (5.7, "WeTest-三网"),
@@ -343,16 +349,21 @@ LOCAL_TOP = {  # ip:port -> (本地持续Mbps, 源)
     "104.17.100.170:443": (5.3, "WeTest-三网"),
     "104.17.147.94:443": (5.1, "IPDB-官方优选"),
 }
+LOCAL_RANK_FACTOR = {  # 昨晚快/流畅但今早不可用: 降位保留, 待晚高峰复测
+    "154.26.190.226:8443": 0.45,   # 天诚2 晚11.1且播放流畅, 早不可用
+    "68.64.178.42:443": 0.5,       # GuardSkill 晚8.3, 早失败
+    "154.7.181.45:443": 0.5,       # sdfiuhwieuh 晚7.5, 早超时
+}
 LOCAL_SRC_W = {  # 本地快源加权 / 慢源降权(美国类本地普遍1-2Mbps)
-    "天诚2-反代": 3.0, "Cdngogo-反代": 2.5, "Romaluo-混合池": 2.5,
-    "GuardSkill-反代精选": 2.0, "Mia-反代": 2.0, "sdfiuhwieuh-地区精选": 2.0,
-    "burylove-亚洲反代": 1.8, "LuoLi-洛璃亚洲": 1.8,
+    "天诚2-反代": 1.5, "Cdngogo-反代": 2.5, "Romaluo-混合池": 3.5,
+    "GuardSkill-反代精选": 1.2, "Mia-反代": 1.6, "sdfiuhwieuh-地区精选": 1.2,
+    "burylove-亚洲反代": 2.2, "LuoLi-洛璃亚洲": 1.8,
     "duduskying-HK反代": 1.8, "duduskying-JP反代": 1.8, "duduskying-SG反代": 1.8, "duduskying-TW反代": 1.8, "Joname-聚合优选": 1.2, "Bigshark-反代": 1.6, "LZ-联通反代": 1.5,
     "天诚-反代": 1.3, "Wwuyi123-反代": 1.2,
     "wshdliu-美国住宅": 0.2, "LeilaoMi-美国精选": 0.2, "KafeMars-美国反代": 0.25,
     "千启-SG反代": 0.5, "辣子鸡-反代": 0.5, "S5公益-反代": 0.5,
     "S5公益-SG反代": 0.4, "chris202010-反代": 0.6, "xgonce-实测池": 0.6,
-    "CM-反代": 0.7, "MJZ-电信反代": 0.8, "NiREvil-海外延迟": 1.6, "IPDB-官方优选": 1.6, "WeTest-三网": 1.4, "CFYes-三网": 1.3, "LancelotRar-扫描Top50": 1.4,
+    "CM-反代": 0.7, "MJZ-电信反代": 0.8, "NiREvil-海外延迟": 2.2, "IPDB-官方优选": 1.8, "WeTest-三网": 1.8, "CFYes-三网": 2.2, "LancelotRar-扫描Top50": 2.0, "BestCF-优选域名全量": 1.6,
 }
 LOCAL_SRC_DISABLE = {"CB-X2-Jun-反代", "RX-SG反代", "FarelRA-实测池",
                      "PAzzxb-家宽反代", "qjt0409-HK反代"}  # 本地全灭
@@ -685,7 +696,7 @@ def build_panel(proxy_cands, stable_picked):
         r["panel_rank"] = panel_score(r) * hist_factor * sticky
         if k in LOCAL_TOP:  # 本地实测前列置顶, 按本地Mbps排序
             r["local_mbps"] = LOCAL_TOP[k][0]
-            r["panel_rank"] = 100000 + LOCAL_TOP[k][0] * 1000
+            r["panel_rank"] = 100000 + LOCAL_TOP[k][0] * LOCAL_RANK_FACTOR.get(k, 1.0) * 1000
         pool.append(r)
     # 本地前列本轮未被runner测到/源未收录也置顶(本地实测比runner可信)
     in_pool = {f'{r["host"]}:{r["port"]}' for r in pool}
@@ -694,7 +705,7 @@ def build_panel(proxy_cands, stable_picked):
             host, _, port = k.rpartition(":")
             pool.append({"host": host, "port": port, "source": src,
                          "probe_speed": mbps, "local_mbps": mbps,
-                         "streak": 0, "panel_rank": 100000 + mbps * 1000})
+                         "streak": 0, "panel_rank": 100000 + mbps * LOCAL_RANK_FACTOR.get(k, 1.0) * 1000})
     pool.sort(key=lambda x: -x["panel_rank"])
     picked, seen, per_source, per_24 = [], set(), {}, {}
     trial_picked = [0]
