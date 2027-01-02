@@ -4,8 +4,8 @@ on:
     - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
-      report:
-        description: 'Windows observation JSON. Leave empty to refresh sources.'
+      feedback:
+        description: '可留空。15 分钟播放反馈只填 当前名单的IP:端口 首帧秒数 卡顿次数。禁止填写订阅或密钥。'
         required: false
         type: string
         default: ''
@@ -13,53 +13,57 @@ permissions:
   contents: write
 concurrency:
   group: bestcf-video-main
-  queue: max
+  cancel-in-progress: false
 jobs:
   aggregate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          python-version: '3.12'
-      - name: Test publication and local-probe logic offline
-        run: |
-          python scripts/aggregate.py --self-test
-          node scripts/test_worker.mjs
-      - name: Refresh, consume local report and verify all nine paths
+          node-version: '24'
+          package-manager-cache: false
+      - name: Offline self-check
+        run: node --test tests/cloud.test.mjs
+      - name: Collect public lists and verify cloud endpoints
+        id: refresh
         env:
-          LOCAL_REPORT: ${{ inputs.report }}
-        run: |
-          python scripts/aggregate.py | tee "$RUNNER_TEMP/bestcf-summary"
-          cat "$RUNNER_TEMP/bestcf-summary" >> "$GITHUB_STEP_SUMMARY"
-          python scripts/aggregate.py --verify
-        shell: bash
-      - name: Commit changed data only
+          GH_TOKEN: ${{ github.token }}
+          PLAYBACK: ${{ inputs.feedback }}
+        run: node cloud/run.mjs
+      - name: Verify and push one data-only commit
+        if: steps.refresh.outputs.mode != 'skipped'
         id: publish
         shell: bash
         run: |
+          set -euo pipefail
+          node cloud/run.mjs --verify
           git config user.name "bestcf-video-bot"
           git config user.email "actions@users.noreply.github.com"
-          mkdir -p ip domain
-          git add ip domain
-          if git diff --cached --quiet; then
-            echo "No changes"
-            exit 0
+          git add -- ip/cloud-state.json ip/cloud-audit.json
+          if [[ "${{ steps.refresh.outputs.mode }}" == "published" ]]; then
+            git add -- ip/{fresh,panel,video,cf,proxy,all,unicom,proxy-stable}.txt domain/all.txt
+            if ! git diff --cached --quiet -- ip/fresh.txt; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+            fi
           fi
-          if ! git diff --cached --quiet -- ip/fresh.txt; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-          git commit -m "chore: refresh video candidates and validated entries"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: cloud validation ${{ steps.refresh.outputs.mode }}"
           git push origin HEAD:main
-      - name: Invalidate jsDelivr lists after a changed publication
+      - name: Refresh existing CDN aliases on change
         if: steps.publish.outputs.changed == 'true'
         shell: bash
         run: |
           for f in ip/{fresh,panel,video,cf,proxy,all,unicom,proxy-stable}.txt domain/all.txt; do
-            curl --fail --silent --show-error --max-time 8 --output /dev/null \
+            curl --fail --silent --show-error --max-time 6 --output /dev/null \
               "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@main/$f" || echo "::warning::CDN purge failed for $f"
           done
+      - name: Flag insufficient coverage after saving diagnostics
+        if: steps.refresh.outputs.mode == 'held'
+        run: |
+          echo "::error::Fewer than two qualified entries. All subscription files were left untouched."
+          exit 1
